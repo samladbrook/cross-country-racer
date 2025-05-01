@@ -32,22 +32,22 @@
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                  <Label text="Name">
+                  <Label fx:id="nameLabel" text="Name">
                      <GridPane.margin>
                         <Insets left="5.0" />
                      </GridPane.margin>
                   </Label>
-                  <Label text="Races Remaining:" GridPane.columnIndex="1">
+                  <Label fx:id="racesRemainingLabel" text="Races Remaining:" GridPane.columnIndex="1">
                      <GridPane.margin>
                         <Insets left="5.0" />
                      </GridPane.margin>
                   </Label>
-                  <Label text="Season Length:" GridPane.columnIndex="2">
+                  <Label fx:id="seasonLengthLabel" text="Season Length:" GridPane.columnIndex="2">
                      <GridPane.margin>
                         <Insets left="5.0" />
                      </GridPane.margin>
                   </Label>
-                  <Label text="Bank Balance:" GridPane.columnIndex="3">
+                  <Label fx:id="bankBalenceLabel" text="Bank Balance:" GridPane.columnIndex="3">
                      <GridPane.margin>
                         <Insets left="5.0" />
                      </GridPane.margin>
@@ -72,7 +72,7 @@
                       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                     </rowConstraints>
                      <children>
-                        <Button mnemonicParsing="false" prefHeight="220.0" prefWidth="300.0" text="Shop" GridPane.halignment="LEFT" GridPane.valignment="TOP">
+                        <Button fx:id="shopButton" mnemonicParsing="false" prefHeight="220.0" prefWidth="300.0" text="Shop" GridPane.halignment="LEFT" GridPane.valignment="TOP">
                            <GridPane.margin>
                               <Insets bottom="30.0" left="30.0" right="15.0" top="30.0" />
                            </GridPane.margin>
@@ -80,7 +80,7 @@
                               <Font size="26.0" />
                            </font>
                         </Button>
-                        <Button mnemonicParsing="false" prefHeight="220.0" prefWidth="300.0" text="Garage" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.valignment="TOP">
+                        <Button fx:id="garageButton" mnemonicParsing="false" prefHeight="220.0" prefWidth="300.0" text="Garage" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.valignment="TOP">
                            <GridPane.margin>
                               <Insets bottom="30.0" left="15.0" right="30.0" top="30.0" />
                            </GridPane.margin>
@@ -90,7 +90,7 @@
                         </Button>
                      </children>
                   </GridPane>
-                  <Button maxWidth="600.0" mnemonicParsing="false" prefHeight="140.0" text="Race Selection" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.valignment="TOP">
+                  <Button fx:id="raceSelectionButton" maxWidth="600.0" mnemonicParsing="false" prefHeight="140.0" text="Race Selection" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.valignment="TOP">
                      <GridPane.margin>
                         <Insets bottom="30.0" left="30.0" right="30.0" />
                      </GridPane.margin>

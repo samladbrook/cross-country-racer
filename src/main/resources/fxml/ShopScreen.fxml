@@ -29,22 +29,22 @@
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                  <Label text="Name">
+                  <Label fx:id="nameLabel" text="Name">
                      <GridPane.margin>
                         <Insets left="5.0" />
                      </GridPane.margin>
                   </Label>
-                  <Label text="Races Remaining:" GridPane.columnIndex="1">
+                  <Label fx:id="racesRemainingLabel" text="Races Remaining:" GridPane.columnIndex="1">
                      <GridPane.margin>
                         <Insets left="5.0" />
                      </GridPane.margin>
                   </Label>
-                  <Label text="Season Length:" GridPane.columnIndex="2">
+                  <Label fx:id="seasonLengthLabel" text="Season Length:" GridPane.columnIndex="2">
                      <GridPane.margin>
                         <Insets left="5.0" />
                      </GridPane.margin>
                   </Label>
-                  <Label text="Bank Balance:" GridPane.columnIndex="3">
+                  <Label fx:id="bankBalenceLabel" text="Bank Balance:" GridPane.columnIndex="3">
                      <GridPane.margin>
                         <Insets left="5.0" />
                      </GridPane.margin>
