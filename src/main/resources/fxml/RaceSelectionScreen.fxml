@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
 
-<GridPane fx:controller="seng201.team0.gui.RaceSelectionScreenController" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/23.0.1">
+<GridPane fx:controller="seng201.team0.gui.RaceSelectionScreenController" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
   <columnConstraints>
     <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
   </columnConstraints>
@@ -46,8 +46,8 @@
                <children>
                   <GridPane GridPane.rowIndex="1">
                      <columnConstraints>
-                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="95.0" minWidth="10.0" prefWidth="80.0" />
-                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="133.0" minWidth="10.0" prefWidth="120.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="95.0" minWidth="10.0" prefWidth="85.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="133.0" minWidth="10.0" prefWidth="115.0" />
                      </columnConstraints>
                      <rowConstraints>
                         <RowConstraints maxHeight="27.0" minHeight="10.0" prefHeight="22.0" vgrow="SOMETIMES" />
@@ -59,32 +59,32 @@
                         <RowConstraints maxHeight="140.0" minHeight="10.0" prefHeight="32.0" vgrow="SOMETIMES" />
                      </rowConstraints>
                      <children>
-                        <Label fx:id="race1EntriesLabel" text="Entries:" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
+                        <Label fx:id="race1EntriesLabel" text="Entries: " GridPane.halignment="RIGHT" GridPane.rowIndex="1">
                            <GridPane.margin>
                               <Insets left="10.0" />
                            </GridPane.margin>
                         </Label>
-                        <Label fx:id="race1HoursLabel" text="Hours:" GridPane.halignment="RIGHT">
+                        <Label fx:id="race1HoursLabel" text="Hours: " GridPane.halignment="RIGHT">
                            <GridPane.margin>
                               <Insets left="10.0" />
                            </GridPane.margin>
                         </Label>
-                        <Label fx:id="race1PrizeMoneyLabel" text="Prize Money:" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
+                        <Label fx:id="race1PrizeMoneyLabel" text="Prize Money: " GridPane.halignment="RIGHT" GridPane.rowIndex="2">
                            <GridPane.margin>
                               <Insets left="10.0" />
                            </GridPane.margin>
                         </Label>
-                        <Label fx:id="race1DistanceLabel" text="Distance:" GridPane.halignment="RIGHT" GridPane.rowIndex="4">
+                        <Label fx:id="race1DistanceLabel" text="Distance: " GridPane.halignment="RIGHT" GridPane.rowIndex="4">
                            <GridPane.margin>
                               <Insets left="10.0" />
                            </GridPane.margin>
                         </Label>
-                        <Label fx:id="race1FuelLabel" text="Fuel Stops:" GridPane.halignment="RIGHT" GridPane.rowIndex="5">
+                        <Label fx:id="race1FuelLabel" text="Fuel Stops: " GridPane.halignment="RIGHT" GridPane.rowIndex="5">
                            <GridPane.margin>
                               <Insets left="10.0" />
                            </GridPane.margin>
                         </Label>
-                        <Label fx:id="race1DifficultyLabel" text="Difficulty:" GridPane.halignment="RIGHT" GridPane.rowIndex="6">
+                        <Label fx:id="race1DifficultyLabel" text="Difficulty: " GridPane.halignment="RIGHT" GridPane.rowIndex="6">
                            <GridPane.margin>
                               <Insets left="10.0" />
                            </GridPane.margin>
@@ -94,7 +94,13 @@
                               <Insets left="10.0" />
                            </GridPane.margin>
                         </ChoiceBox>
-                        <Label fx:id="race1RoutesLabel" text="Routes:" GridPane.halignment="RIGHT" GridPane.rowIndex="3" />
+                        <Label fx:id="race1RoutesLabel" text="Routes: " GridPane.halignment="RIGHT" GridPane.rowIndex="3" />
+                        <Label fx:id="hours1Label" text="x" GridPane.columnIndex="1" />
+                        <Label fx:id="entries1Label" text="x" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <Label fx:id="prizeMoney1Label" text="x" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <Label fx:id="distance1Label" text="x" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                        <Label fx:id="fuel1Label" text="x" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                        <Label fx:id="difficulty1Label" text="x" GridPane.columnIndex="1" GridPane.rowIndex="6" />
                      </children>
                   </GridPane>
                   <Label fx:id="raceName1Label" text="RaceName" GridPane.halignment="CENTER">
@@ -115,8 +121,8 @@
                <children>
                   <GridPane GridPane.rowIndex="1">
                      <columnConstraints>
-                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="95.0" minWidth="10.0" prefWidth="80.0" />
-                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="133.0" minWidth="10.0" prefWidth="120.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="95.0" minWidth="10.0" prefWidth="85.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="133.0" minWidth="10.0" prefWidth="115.0" />
                      </columnConstraints>
                      <rowConstraints>
                         <RowConstraints maxHeight="27.0" minHeight="10.0" prefHeight="22.0" vgrow="SOMETIMES" />
@@ -128,45 +134,51 @@
                         <RowConstraints maxHeight="140.0" minHeight="10.0" prefHeight="32.0" vgrow="SOMETIMES" />
                      </rowConstraints>
                      <children>
-                        <Label fx:id="race1EntriesLabel1" text="Entries:" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
+                        <Label fx:id="race2EntriesLabel" text="Entries: " GridPane.halignment="RIGHT" GridPane.rowIndex="1">
                            <GridPane.margin>
                               <Insets left="10.0" />
                            </GridPane.margin>
                         </Label>
-                        <Label fx:id="race1HoursLabel1" text="Hours:" GridPane.halignment="RIGHT">
+                        <Label fx:id="race2HoursLabel" text="Hours: " GridPane.halignment="RIGHT">
                            <GridPane.margin>
                               <Insets left="10.0" />
                            </GridPane.margin>
                         </Label>
-                        <Label fx:id="race1PrizeMoneyLabel1" text="Prize Money:" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
+                        <Label fx:id="race1PrizeMoneyLabel1" text="Prize Money: " GridPane.halignment="RIGHT" GridPane.rowIndex="2">
                            <GridPane.margin>
                               <Insets left="10.0" />
                            </GridPane.margin>
                         </Label>
-                        <Label fx:id="race1DistanceLabel1" text="Distance:" GridPane.halignment="RIGHT" GridPane.rowIndex="4">
+                        <Label fx:id="race2DistanceLabel" text="Distance: " GridPane.halignment="RIGHT" GridPane.rowIndex="4">
                            <GridPane.margin>
                               <Insets left="10.0" />
                            </GridPane.margin>
                         </Label>
-                        <Label fx:id="race1FuelLabel1" text="Fuel Stops:" GridPane.halignment="RIGHT" GridPane.rowIndex="5">
+                        <Label fx:id="race2FuelLabel" text="Fuel Stops: " GridPane.halignment="RIGHT" GridPane.rowIndex="5">
                            <GridPane.margin>
                               <Insets left="10.0" />
                            </GridPane.margin>
                         </Label>
-                        <Label fx:id="race1DifficultyLabel1" text="Difficulty:" GridPane.halignment="RIGHT" GridPane.rowIndex="6">
+                        <Label fx:id="race2DifficultyLabel" text="Difficulty: " GridPane.halignment="RIGHT" GridPane.rowIndex="6">
                            <GridPane.margin>
                               <Insets left="10.0" />
                            </GridPane.margin>
                         </Label>
-                        <ChoiceBox fx:id="race1RoutesDropDown1" prefWidth="150.0" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="3">
+                        <ChoiceBox fx:id="race2RoutesDropDown" prefWidth="150.0" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="3">
                            <GridPane.margin>
                               <Insets left="10.0" />
                            </GridPane.margin>
                         </ChoiceBox>
-                        <Label fx:id="race1RoutesLabel1" text="Routes:" GridPane.halignment="RIGHT" GridPane.rowIndex="3" />
+                        <Label fx:id="race2RoutesLabel" text="Routes: " GridPane.halignment="RIGHT" GridPane.rowIndex="3" />
+                        <Label fx:id="hours2Label" text="x" GridPane.columnIndex="1" />
+                        <Label fx:id="entries2Label" text="x" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <Label fx:id="prizeMoney2Label" text="x" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <Label fx:id="distance2Label" text="x" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                        <Label fx:id="fuel2Label" text="x" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                        <Label fx:id="difficulty2Label" text="x" GridPane.columnIndex="1" GridPane.rowIndex="6" />
                      </children>
                   </GridPane>
-                  <Label fx:id="raceName1Label1" text="RaceName" GridPane.halignment="CENTER">
+                  <Label fx:id="raceName2Label" text="RaceName" GridPane.halignment="CENTER">
                      <font>
                         <Font size="17.0" />
                      </font>
@@ -184,8 +196,8 @@
                <children>
                   <GridPane GridPane.rowIndex="1">
                      <columnConstraints>
-                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="95.0" minWidth="10.0" prefWidth="80.0" />
-                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="133.0" minWidth="10.0" prefWidth="120.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="95.0" minWidth="10.0" prefWidth="87.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="133.0" minWidth="10.0" prefWidth="113.0" />
                      </columnConstraints>
                      <rowConstraints>
                         <RowConstraints maxHeight="27.0" minHeight="10.0" prefHeight="22.0" vgrow="SOMETIMES" />
@@ -197,45 +209,51 @@
                         <RowConstraints maxHeight="140.0" minHeight="10.0" prefHeight="32.0" vgrow="SOMETIMES" />
                      </rowConstraints>
                      <children>
-                        <Label fx:id="race1EntriesLabel2" text="Entries:" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
+                        <Label fx:id="race3EntriesLabel" text="Entries: " GridPane.halignment="RIGHT" GridPane.rowIndex="1">
                            <GridPane.margin>
                               <Insets left="10.0" />
                            </GridPane.margin>
                         </Label>
-                        <Label fx:id="race1HoursLabel2" text="Hours:" GridPane.halignment="RIGHT">
+                        <Label fx:id="race3HoursLabel" text="Hours: " GridPane.halignment="RIGHT">
                            <GridPane.margin>
                               <Insets left="10.0" />
                            </GridPane.margin>
                         </Label>
-                        <Label fx:id="race1PrizeMoneyLabel2" text="Prize Money:" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
+                        <Label fx:id="race3PrizeMoneyLabel" text="Prize Money: " GridPane.halignment="RIGHT" GridPane.rowIndex="2">
                            <GridPane.margin>
                               <Insets left="10.0" />
                            </GridPane.margin>
                         </Label>
-                        <Label fx:id="race1DistanceLabel2" text="Distance:" GridPane.halignment="RIGHT" GridPane.rowIndex="4">
+                        <Label fx:id="race3DistanceLabel" text="Distance: " GridPane.halignment="RIGHT" GridPane.rowIndex="4">
                            <GridPane.margin>
                               <Insets left="10.0" />
                            </GridPane.margin>
                         </Label>
-                        <Label fx:id="race1FuelLabel2" text="Fuel Stops:" GridPane.halignment="RIGHT" GridPane.rowIndex="5">
+                        <Label fx:id="race3FuelLabel" text="Fuel Stops: " GridPane.halignment="RIGHT" GridPane.rowIndex="5">
                            <GridPane.margin>
                               <Insets left="10.0" />
                            </GridPane.margin>
                         </Label>
-                        <Label fx:id="race1DifficultyLabel2" text="Difficulty:" GridPane.halignment="RIGHT" GridPane.rowIndex="6">
+                        <Label fx:id="race3DifficultyLabel" text="Difficulty: " GridPane.halignment="RIGHT" GridPane.rowIndex="6">
                            <GridPane.margin>
                               <Insets left="10.0" />
                            </GridPane.margin>
                         </Label>
-                        <ChoiceBox fx:id="race1RoutesDropDown2" prefWidth="150.0" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="3">
+                        <ChoiceBox fx:id="race3RoutesDropDown" prefWidth="150.0" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="3">
                            <GridPane.margin>
                               <Insets left="10.0" />
                            </GridPane.margin>
                         </ChoiceBox>
-                        <Label fx:id="race1RoutesLabel2" text="Routes:" GridPane.halignment="RIGHT" GridPane.rowIndex="3" />
+                        <Label fx:id="race3RoutesLabel" text="Routes: " GridPane.halignment="RIGHT" GridPane.rowIndex="3" />
+                        <Label fx:id="hours3Label" text="x" GridPane.columnIndex="1" />
+                        <Label fx:id="entries3Label" text="x" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <Label fx:id="prizeMoney3Label" text="x" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <Label fx:id="distance3Label" text="x" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                        <Label fx:id="fuel3Label" text="x" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                        <Label fx:id="difficulty3Label" text="x" GridPane.columnIndex="1" GridPane.rowIndex="6" />
                      </children>
                   </GridPane>
-                  <Label fx:id="raceName1Label2" text="RaceName" GridPane.halignment="CENTER">
+                  <Label fx:id="raceName3Label" text="RaceName" GridPane.halignment="CENTER">
                      <font>
                         <Font size="17.0" />
                      </font>
