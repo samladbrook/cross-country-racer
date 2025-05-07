@@ -5,6 +5,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import seng201.team0.CarManager;
 
+import java.util.List;
+
 public class MainMenuScreenController extends ScreenController {
     public MainMenuScreenController(CarManager manager) {
         super(manager);
@@ -40,4 +42,5 @@ public class MainMenuScreenController extends ScreenController {
 
     @FXML
     private Button raceSelectionButton;
+
 }

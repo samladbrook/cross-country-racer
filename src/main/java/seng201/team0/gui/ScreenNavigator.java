@@ -32,7 +32,7 @@ public class ScreenNavigator {
     }
 
     public void launchMainScreen(CarManager carManager) {
-        ScreenController controller new MainMenuScreenController(carManager);
+        ScreenController controller =  new MainMenuScreenController(carManager);
         //when the MainMenuScreenController class is set up this error should disapear
         launchScreen(controller);
     }
