@@ -148,11 +148,14 @@ public class RaceSelectionScreenController extends ScreenController {
             Label difficultyLabel,
             ChoiceBox<Route> routeBox
     ){
+        List<Route> routes = race.getRoutes();
+
         nameLabel.setText(race.getName());
         hoursLabel.setText(String.valueOf(race.getDurationHours()));
         entriesLabel.setText(String.valueOf(race.getNumOpponents()));
         prizeLabel.setText(String.valueOf(race.getPrizeMoney()));
-        routeBox.getItems().setAll(race.getRoutes());
+        //routeBox.getItems().setAll(routes.get(0).toString(), routes.get(1).toString());
+        //distanceLabel.setText(String.valueOf());
         //continue
     }
 }

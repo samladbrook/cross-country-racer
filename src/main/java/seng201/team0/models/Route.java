@@ -1,12 +1,14 @@
 package seng201.team0.models;
 
 public class Route {
+    private String routeName;
     private String description;
     private int distanceKm;
     private int fuelStops;
     private double difficultyRating;
 
-    public Route(String description, int distanceKm, int fuelStops, double difficultyRating) {
+    public Route(String routeName, String description, int distanceKm, int fuelStops, double difficultyRating) {
+        this.routeName = routeName;
         this.description = description;
         this.distanceKm = distanceKm;
         this.fuelStops = fuelStops;
@@ -23,5 +25,10 @@ public class Route {
     }
     public double getDifficultyRating() {
         return difficultyRating;
+    }
+
+    @Override
+    public String toString() {
+        return routeName;
     }
 }

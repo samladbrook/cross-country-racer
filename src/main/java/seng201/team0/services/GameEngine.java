@@ -41,12 +41,7 @@ public class GameEngine {
         return racesRemaining;
     }
 
-    public Difficulty getDifficulty() {
-        return player.getDifficulty();
-    }
-    public void setDifficulty(Difficulty difficulty) {
-        //this.difficulty = player.setDifficulty(difficulty);
-    }
+
 
     public void setSeasonLength(int seasonLength) {
         this.seasonLength = seasonLength;
@@ -61,8 +56,9 @@ public class GameEngine {
     }
 
     public void startNewGame(String name, int balance, List<Car> carsList, Difficulty difficulty, int seasonLength){
+        this.difficulty = difficulty;
         Player player = new Player(name, balance, carsList, difficulty, seasonLength);
-        setSeasonLength(seasonLength);
+        this.seasonLength = seasonLength;
         this.player = player;
 
 }
