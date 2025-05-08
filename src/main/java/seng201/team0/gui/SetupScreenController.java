@@ -80,6 +80,9 @@ public class SetupScreenController extends ScreenController {
     @FXML
     private Button mainMenuButton;
 
-
+    @FXML
+    private void onContinueClicked() {
+        getCarManager().onSteupComplete();
+    }
 
 }
