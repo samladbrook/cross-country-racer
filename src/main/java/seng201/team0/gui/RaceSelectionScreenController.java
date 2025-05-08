@@ -5,13 +5,30 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import seng201.team0.CarManager;
+import seng201.team0.models.Player;
+import seng201.team0.models.Race;
+import seng201.team0.models.Route;
+import seng201.team0.services.GameEngine;
+import seng201.team0.services.RaceService;
+
+import java.util.List;
 
 public class RaceSelectionScreenController extends ScreenController {
-    public RaceSelectionScreenController(CarManager manager) {super(manager);}
+    private final GameEngine gameEngine;
+
+    public RaceSelectionScreenController(CarManager manager, GameEngine gameEngine) {
+        super(manager);
+        this.gameEngine = gameEngine;
+    }
 
     protected String getFxmlFile() {return "/fxml/RaceSelectionScreen.fxml";}
 
     protected String getTitle() {return "Race Selection";}
+
+    @FXML
+    public void initialize() {
+        loadGameStats();
+    }
 
     @FXML
     private Label nameLabel;
@@ -100,6 +117,39 @@ public class RaceSelectionScreenController extends ScreenController {
     @FXML
     private Button raceButton;
 
+
+    private void loadGameStats() {
+        Player player = gameEngine.getPlayer();
+        List<Race> raceList = gameEngine.getRaceService().getRaces();
+
+        nameLabel.setText(player.getName());
+        racesRemainingLabel.setText(String.valueOf(gameEngine.getRacesRemaining()));
+        seasonLengthLabelMenu.setText(String.valueOf(gameEngine.getSeasonLength()));
+        bankBalenceLabel.setText("$" + player.getBalance());
+
+        setRaceDetails(0, raceList.get(0), raceName1Label, hours1Label, entries1Label, prizeMoney1Label,
+                distance1Label, fuel1Label, difficulty1Label, race1RoutesDropDown);
+        setRaceDetails(1, raceList.get(1), raceName2Label, hours2Label, entries2Label, prizeMoney2Label,
+                distance2Label, fuel2Label, difficulty2Label, race2RoutesDropDown);
+        setRaceDetails(2, raceList.get(2), raceName3Label, hours3Label, entries3Label, prizeMoney3Label,
+                distance3Label, fuel3Label, difficulty3Label, race3RoutesDropDown);
+
+    }
+
+    private void setRaceDetails(
+            int index,
+            Race race,
+            Label nameLabel,
+            Label hoursLabel,
+            Label entriesLabel,
+            Label prizeLabel,
+            Label distanceLabel,
+            Label fuelLabel,
+            Label difficultyLabel,
+            ChoiceBox<Route> routeBox
+    ){
+        nameLabel.setText(race.getName());
+    }
 }
 
 
