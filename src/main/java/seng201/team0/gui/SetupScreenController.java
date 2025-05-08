@@ -6,6 +6,7 @@ import seng201.team0.CarManager;
 import seng201.team0.models.Car;
 import seng201.team0.models.Difficulty;
 import seng201.team0.models.Player;
+import seng201.team0.services.GameEngine;
 
 import java.util.List;
 
@@ -92,16 +93,42 @@ public class SetupScreenController extends ScreenController {
 //        getCarManager().onSteupComplete();
 //    }
 
-    public void initialize() {
+//    public void initialize() {
+//
+//        GameEngine gameEngine = new GameEngine();
+//
+//
+////        seasonLengthSlider.valueProperty().addListener((observable, oldValue, newValue) ->
+////                onSeasonLengthUpdated(newValue.intValue()));
+//
+//        System.out.println(this.seasonLengthSlider);
+//
+//
+//        Difficulty difficulty = new Difficulty();
+//
+////        Player player = new Player(this.nameTextField.getText(), 100, this.ownedCarsList, difficulty, this.seasonLengthSlider.getValue());
+//    }
 
+//    public Difficulty difficultySelection() {
+//
+//    }
 
-        Difficulty difficulty = new Difficulty();
+//    public int onSeasonLengthUpdated(int seasonLength) {
+//        return seasonLength;
+//    }
+//
+//    public void onContinueClicked() {
+//        gameEngine.startNewGame(this.nameTextField.getText(), 100, this.ownedCarsList, difficulty, onSeasonLengthUpdated())
+//    }
+    public void onRookieClicked() {
 
-        Player player = new Player(this.nameTextField.getText(), 100, this.ownedCarsList, difficulty, this.seasonLengthSlider);
     }
 
-    public Difficulty difficultySelection() {
+    public void onProClicked() {
 
     }
 
+    public void onContinueClicked() {
+
+    }
 }
