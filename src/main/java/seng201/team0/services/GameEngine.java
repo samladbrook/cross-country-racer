@@ -13,6 +13,7 @@ public class GameEngine {
     private Player player;
     private List<Race> raceList;
     private Race currentRace;
+    private Difficulty difficulty;
     private ShopService shopService;
     private RaceService raceService;
     private int racesRemaining;
@@ -20,14 +21,35 @@ public class GameEngine {
     private boolean gameOver = false;
 
     public GameEngine() {
-        //Race races[] = (new Race("Piston Cup", 3, 80,
-          //      new Route("The high-stakes tie-breaker race to crown the season’s champion.",
-            //            20, 2, 7.0), ), )
-        raceList = new ArrayList<Race>();
+        this.raceService = new RaceService();
+        this.raceList = raceService.getRaces();
+    }
+
+    public Player getPlayer() {
+        return player;
+    }
+
+    public void setPlayer(Player player) {
+        this.player = player;
+    }
+
+    public int getRacesRemaining(){
+        return racesRemaining;
+    }
+
+    public Difficulty getDifficulty() {
+        return difficulty;
+    }
+    public void setDifficulty(Difficulty difficulty) {
+        this.difficulty = difficulty;
     }
 
     public void setSeasonLength(int seasonLength) {
         this.seasonLength = seasonLength;
+    }
+
+    public RaceService getRaceService() {
+        return raceService;
     }
 
     public int getSeasonLength() {
