@@ -3,6 +3,11 @@ package seng201.team0.gui;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import seng201.team0.CarManager;
+import seng201.team0.models.Car;
+import seng201.team0.models.Difficulty;
+import seng201.team0.models.Player;
+
+import java.util.List;
 
 public class SetupScreenController extends ScreenController {
 
@@ -80,9 +85,23 @@ public class SetupScreenController extends ScreenController {
     @FXML
     private Button mainMenuButton;
 
-    @FXML
-    private void onContinueClicked() {
-        getCarManager().onSteupComplete();
+    private List<Car> ownedCarsList;
+
+//    @FXML
+//    private void onContinueClicked() {
+//        getCarManager().onSteupComplete();
+//    }
+
+    public void initialize() {
+
+
+        Difficulty difficulty = new Difficulty();
+
+        Player player = new Player(this.nameTextField.getText(), 100, this.ownedCarsList, difficulty, this.seasonLengthSlider);
+    }
+
+    public Difficulty difficultySelection() {
+
     }
 
 }

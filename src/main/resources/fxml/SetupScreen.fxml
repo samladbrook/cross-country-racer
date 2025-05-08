@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane fx:controller="seng201.team0.gui.SetupScreenController" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="608.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="608.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team0.gui.SetupScreenController">
    <children>
       <GridPane layoutX="7.0" layoutY="-2.0" prefHeight="400.0" prefWidth="600.0">
         <columnConstraints>
@@ -150,12 +150,12 @@
                               <Insets left="2.0" />
                            </GridPane.margin>
                         </Label>
-                        <RadioButton fx:id="rookieRadioButton" mnemonicParsing="false" text="Rookie" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <RadioButton fx:id="rookieRadioButton" mnemonicParsing="false" onAction="#onRookieClicked" text="Rookie" GridPane.columnIndex="1" GridPane.rowIndex="1">
                            <font>
                               <Font size="10.0" />
                            </font>
                         </RadioButton>
-                        <RadioButton fx:id="proRadioButton" mnemonicParsing="false" text="Pro" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
+                        <RadioButton fx:id="proRadioButton" mnemonicParsing="false" onAction="#onProClicked" text="Pro" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
                            <font>
                               <Font size="10.0" />
                            </font>
@@ -165,7 +165,7 @@
                         </RadioButton>
                      </children>
                   </GridPane>
-                  <Button fx:id="mainMenuButton" mnemonicParsing="false" text="Continue" GridPane.halignment="RIGHT" GridPane.rowIndex="2" GridPane.valignment="BOTTOM">
+                  <Button fx:id="mainMenuButton" mnemonicParsing="false" onAction="#onContinueClicked" text="Continue" GridPane.halignment="RIGHT" GridPane.rowIndex="2" GridPane.valignment="BOTTOM">
                      <GridPane.margin>
                         <Insets bottom="8.0" right="8.0" />
                      </GridPane.margin>
