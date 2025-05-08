@@ -102,6 +102,14 @@ public class SetupScreenController extends ScreenController {
 
     public void initialize() {
 
+        List<Button> carButtons = List.of(car1Button, car2Button, car3Button, car4Button, car5Button, car6Button);
+        List<Button> selectedCarButtons = List.of(selectedCar1Button, selectedCar2Button, selectedCar3Button);
+
+//        for (int i = 0; i < carButtons.size(); i++) {
+//            int buttonIndex = i;
+//            carButtons.get(i).setOnAction(event -> onCarButtonClicked(carButtons, buttonIndex));
+//        }
+
         difficultyGroup = new ToggleGroup();
         rookieRadioButton.setToggleGroup(difficultyGroup);
         proRadioButton.setToggleGroup(difficultyGroup);
@@ -110,6 +118,18 @@ public class SetupScreenController extends ScreenController {
                 gameEngine.setSeasonLength(newValue.intValue()));
 
     }
+
+//    public void onCarButtonClicked(List<Button> carButtons, int carIndex) {
+//        updateStats(getCarManager().getDefaultRockets().get(carIndex));
+//        selectedRocketIndex = rocketIndex;
+//        rocketButtons.forEach(button -> {
+//            if (button == rocketButtons.get(rocketIndex)) {
+//                button.setStyle("-fx-background-color: #b3b3b3; -fx-background-radius: 5;");
+//            } else {
+//                button.setStyle("");
+//            }
+//        });
+//    }
 
     public void onContinueClicked() {
         gameEngine.startNewGame(this.nameTextField.getText(), 100, this.ownedCarsList, this.selectedDifficulty, gameEngine.getSeasonLength());
@@ -122,5 +142,7 @@ public class SetupScreenController extends ScreenController {
     public void onProClicked() {
         this.selectedDifficulty = Difficulty.PRO;
     }
+
+
 
 }
