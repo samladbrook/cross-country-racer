@@ -17,6 +17,7 @@ public class Race {
         this.numOpponents = numOpponents;
     }
 
+
     public String getName() {
         return name;
     }
