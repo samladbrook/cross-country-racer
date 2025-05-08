@@ -26,11 +26,11 @@ public class GameEngine {
         raceList = new ArrayList<Race>();
     }
 
-    private void setSeasonLength(int seasonLength) {
+    public void setSeasonLength(int seasonLength) {
         this.seasonLength = seasonLength;
     }
 
-    private int getSeasonLength() {
+    public int getSeasonLength() {
         return seasonLength;
     }
 
