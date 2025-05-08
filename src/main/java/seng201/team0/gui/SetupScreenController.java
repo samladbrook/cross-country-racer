@@ -86,49 +86,60 @@ public class SetupScreenController extends ScreenController {
     @FXML
     private Button mainMenuButton;
 
+    @FXML
+    private ToggleGroup difficultyGroup;
+
     private List<Car> ownedCarsList;
+
+    boolean rookieSelected;
+
+    boolean proSelected;
+
+    private GameEngine gameEngine = new GameEngine();
 
 //    @FXML
 //    private void onContinueClicked() {
 //        getCarManager().onSteupComplete();
 //    }
 
-//    public void initialize() {
-//
-//        GameEngine gameEngine = new GameEngine();
-//
-//
-////        seasonLengthSlider.valueProperty().addListener((observable, oldValue, newValue) ->
-////                onSeasonLengthUpdated(newValue.intValue()));
-//
-//        System.out.println(this.seasonLengthSlider);
-//
-//
+    public void initialize() {
 //        Difficulty difficulty = new Difficulty();
-//
-////        Player player = new Player(this.nameTextField.getText(), 100, this.ownedCarsList, difficulty, this.seasonLengthSlider.getValue());
-//    }
+
+        difficultyGroup = new ToggleGroup();
+        rookieRadioButton.setToggleGroup(difficultyGroup);
+        proRadioButton.setToggleGroup(difficultyGroup);
+
+        seasonLengthSlider.valueProperty().addListener((observable, oldValue, newValue) ->
+                gameEngine.setSeasonLength(newValue.intValue()));
+
+        System.out.println("HERE:" + difficultyGroup.getSelectedToggle());
+
+    }
 
 //    public Difficulty difficultySelection() {
 //
 //    }
 
-//    public int onSeasonLengthUpdated(int seasonLength) {
-//        return seasonLength;
-//    }
-//
-//    public void onContinueClicked() {
-//        gameEngine.startNewGame(this.nameTextField.getText(), 100, this.ownedCarsList, difficulty, onSeasonLengthUpdated())
-//    }
+    public void onContinueClicked() {
+//        gameEngine.startNewGame(this.nameTextField.getText(), 100, this.ownedCarsList, difficulty, gameEngine.getSeasonLength());
+        System.out.println(this.proSelected);
+        System.out.println( this.rookieSelected);
+    }
     public void onRookieClicked() {
+        this.rookieSelected = true;
+
+        if (this.proSelected) {
+            this.proSelected = false;
+        }
 
     }
 
     public void onProClicked() {
+        this.proSelected = true;
 
+        if (this.rookieSelected) {
+            this.rookieSelected = false;
+        }
     }
 
-    public void onContinueClicked() {
-
-    }
 }

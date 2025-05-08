@@ -137,7 +137,7 @@
                               <Insets left="2.0" top="20.0" />
                            </GridPane.margin>
                         </Label>
-                        <Slider fx:id="seasonLengthSlider" majorTickUnit="5.0" max="15.0" min="5.0" minorTickCount="4" showTickLabels="true" showTickMarks="true" snapToTicks="true" GridPane.columnIndex="1">
+                        <Slider fx:id="seasonLengthSlider" blockIncrement="1.0" majorTickUnit="5.0" max="15.0" min="5.0" minorTickCount="4" showTickLabels="true" showTickMarks="true" snapToTicks="true" GridPane.columnIndex="1">
                            <GridPane.margin>
                               <Insets right="7.0" top="20.0" />
                            </GridPane.margin>
@@ -150,12 +150,12 @@
                               <Insets left="2.0" />
                            </GridPane.margin>
                         </Label>
-                        <RadioButton fx:id="rookieRadioButton" mnemonicParsing="false" onAction="#onRookieClicked" text="Rookie" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <RadioButton fx:id="rookieRadioButton" toggleGroup="$difficultyGroup" mnemonicParsing="false" onAction="#onRookieClicked" text="Rookie" GridPane.columnIndex="1" GridPane.rowIndex="1">
                            <font>
                               <Font size="10.0" />
                            </font>
                         </RadioButton>
-                        <RadioButton fx:id="proRadioButton" mnemonicParsing="false" onAction="#onProClicked" text="Pro" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
+                        <RadioButton fx:id="proRadioButton" toggleGroup="$difficultyGroup" mnemonicParsing="false" onAction="#onProClicked" text="Pro" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
                            <font>
                               <Font size="10.0" />
                            </font>
