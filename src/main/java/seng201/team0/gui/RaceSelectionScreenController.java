@@ -152,7 +152,8 @@ public class RaceSelectionScreenController extends ScreenController {
         hoursLabel.setText(String.valueOf(race.getDurationHours()));
         entriesLabel.setText(String.valueOf(race.getNumOpponents()));
         prizeLabel.setText(String.valueOf(race.getPrizeMoney()));
-
+        routeBox.getItems().setAll(race.getRoutes());
+        //continue
     }
 }
 

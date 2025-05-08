@@ -23,7 +23,11 @@ public class GameEngine {
     public GameEngine() {
         this.raceService = new RaceService();
         this.raceList = raceService.getRaces();
+        this.racesRemaining = raceList.size();
+
     }
+
+
 
     public Player getPlayer() {
         return player;
@@ -38,10 +42,10 @@ public class GameEngine {
     }
 
     public Difficulty getDifficulty() {
-        return difficulty;
+        return player.getDifficulty();
     }
     public void setDifficulty(Difficulty difficulty) {
-        this.difficulty = difficulty;
+        //this.difficulty = player.setDifficulty(difficulty);
     }
 
     public void setSeasonLength(int seasonLength) {

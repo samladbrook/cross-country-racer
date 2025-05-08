@@ -34,5 +34,8 @@ public class Player {
         return racesRemaining;
     }
 
+    public void setDifficulty(Difficulty difficulty) {
+        this.difficulty = difficulty;
+    }
 
 }
