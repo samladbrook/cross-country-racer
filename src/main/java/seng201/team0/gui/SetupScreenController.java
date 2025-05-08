@@ -91,9 +91,7 @@ public class SetupScreenController extends ScreenController {
 
     private List<Car> ownedCarsList;
 
-    boolean rookieSelected;
-
-    boolean proSelected;
+    Difficulty selectedDifficulty;
 
     private GameEngine gameEngine = new GameEngine();
 
@@ -103,7 +101,6 @@ public class SetupScreenController extends ScreenController {
 //    }
 
     public void initialize() {
-//        Difficulty difficulty = new Difficulty();
 
         difficultyGroup = new ToggleGroup();
         rookieRadioButton.setToggleGroup(difficultyGroup);
@@ -112,34 +109,18 @@ public class SetupScreenController extends ScreenController {
         seasonLengthSlider.valueProperty().addListener((observable, oldValue, newValue) ->
                 gameEngine.setSeasonLength(newValue.intValue()));
 
-        System.out.println("HERE:" + difficultyGroup.getSelectedToggle());
-
     }
-
-//    public Difficulty difficultySelection() {
-//
-//    }
 
     public void onContinueClicked() {
-//        gameEngine.startNewGame(this.nameTextField.getText(), 100, this.ownedCarsList, difficulty, gameEngine.getSeasonLength());
-        System.out.println(this.proSelected);
-        System.out.println( this.rookieSelected);
+        gameEngine.startNewGame(this.nameTextField.getText(), 100, this.ownedCarsList, this.selectedDifficulty, gameEngine.getSeasonLength());
+
     }
     public void onRookieClicked() {
-        this.rookieSelected = true;
-
-        if (this.proSelected) {
-            this.proSelected = false;
-        }
-
+        this.selectedDifficulty = Difficulty.ROOKIE;
     }
 
     public void onProClicked() {
-        this.proSelected = true;
-
-        if (this.rookieSelected) {
-            this.rookieSelected = false;
-        }
+        this.selectedDifficulty = Difficulty.PRO;
     }
 
 }
