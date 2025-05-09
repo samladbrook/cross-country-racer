@@ -4,11 +4,9 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
-import javafx.stage.Screen;
 import javafx.stage.Stage;
-import seng201.team0.CarManager;
+import seng201.team0.GameEngine;
 
-import javax.swing.*;
 import java.io.IOException;
 
 public class ScreenNavigator {
@@ -26,28 +24,28 @@ public class ScreenNavigator {
         stage.show();
     }
 
-    public void launchSetupScreen(CarManager carManager) {
-        ScreenController controller = new SetupScreenController(carManager);
+    public void launchSetupScreen(GameEngine gameEngine) {
+        ScreenController controller = new SetupScreenController(gameEngine);
         launchScreen(controller);
     }
 
-    public void launchMainScreen(CarManager carManager) {
-        ScreenController controller =  new MainMenuScreenController(carManager);
+    public void launchMainScreen(GameEngine gameEngine) {
+        ScreenController controller =  new MainMenuScreenController(gameEngine);
         //when the MainMenuScreenController class is set up this error should disapear
         launchScreen(controller);
     }
 
-    public void launchShopScreen(CarManager carManager) {
-        ScreenController controller =  new ShopScreenController(carManager);
+    public void launchShopScreen(GameEngine gameEngine) {
+        ScreenController controller =  new ShopScreenController(gameEngine);
         launchScreen(controller);
     }
 
-    public void launchGarageScreen(CarManager carManager) {
-        ScreenController controller =  new GarageScreenController(carManager);
+    public void launchGarageScreen(GameEngine gameEngine) {
+        ScreenController controller =  new GarageScreenController(gameEngine);
         launchScreen(controller);
     }
 
-    public void launchRaceSelectionScreen(CarManager carManager) {
+    public void launchRaceSelectionScreen(GameEngine gameEngine) {
         //ScreenController controller = new RaceSelectionScreenController(carManager);
     }
 

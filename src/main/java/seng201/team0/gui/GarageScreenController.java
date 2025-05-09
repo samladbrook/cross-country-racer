@@ -4,10 +4,10 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
-import seng201.team0.CarManager;
+import seng201.team0.GameEngine;
 
 public class GarageScreenController extends ScreenController {
-    public GarageScreenController(CarManager manager) {
+    public GarageScreenController(GameEngine manager) {
         super(manager);
     }
 

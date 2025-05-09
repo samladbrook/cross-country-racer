@@ -2,18 +2,17 @@ package seng201.team0.gui;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import seng201.team0.CarManager;
+import seng201.team0.GameEngine;
 import seng201.team0.models.Car;
 import seng201.team0.models.Difficulty;
-import seng201.team0.models.Player;
-import seng201.team0.services.GameEngine;
 
 import java.util.List;
 
 public class SetupScreenController extends ScreenController {
-
-    public SetupScreenController(CarManager manager) {
-        super(manager);
+    private GameEngine gameEngine;
+    public SetupScreenController(GameEngine gameEngine) {
+        super(gameEngine);
+        this.gameEngine = gameEngine;
     }
 
     @Override
@@ -93,7 +92,7 @@ public class SetupScreenController extends ScreenController {
 
     Difficulty selectedDifficulty;
 
-    private GameEngine gameEngine = new GameEngine();
+    //private GameEngine gameEngine = new GameEngine();
 
 //    @FXML
 //    private void onContinueClicked() {

@@ -1,12 +1,13 @@
-package seng201.team0.services;
+package seng201.team0;
 
+import seng201.team0.gui.ScreenNavigator;
 import seng201.team0.models.Car;
 import seng201.team0.models.Difficulty;
 import seng201.team0.models.Player;
 import seng201.team0.models.Race;
-import seng201.team0.models.Route;
+import seng201.team0.services.RaceService;
+import seng201.team0.services.ShopService;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class GameEngine {
@@ -19,12 +20,14 @@ public class GameEngine {
     private int racesRemaining;
     private int seasonLength = 5;
     private boolean gameOver = false;
+    private final ScreenNavigator navigator;
 
-    public GameEngine() {
+    public GameEngine(ScreenNavigator navigator) {
+        this.navigator = navigator;
         this.raceService = new RaceService();
         this.raceList = raceService.getRaces();
         this.racesRemaining = raceList.size();
-
+        navigator.launchSetupScreen(this);
     }
 
 
@@ -61,7 +64,7 @@ public class GameEngine {
         this.seasonLength = seasonLength;
         this.player = player;
 
-}
+    }
 
 
 

@@ -4,19 +4,17 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
-import seng201.team0.CarManager;
+import seng201.team0.GameEngine;
 import seng201.team0.models.Player;
 import seng201.team0.models.Race;
 import seng201.team0.models.Route;
-import seng201.team0.services.GameEngine;
-import seng201.team0.services.RaceService;
 
 import java.util.List;
 
 public class RaceSelectionScreenController extends ScreenController {
     private final GameEngine gameEngine;
 
-    public RaceSelectionScreenController(CarManager manager, GameEngine gameEngine) {
+    public RaceSelectionScreenController(GameEngine manager, GameEngine gameEngine) {
         super(manager);
         this.gameEngine = gameEngine;
     }

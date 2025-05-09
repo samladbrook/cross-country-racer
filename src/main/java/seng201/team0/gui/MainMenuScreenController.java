@@ -3,12 +3,10 @@ package seng201.team0.gui;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import seng201.team0.CarManager;
-
-import java.util.List;
+import seng201.team0.GameEngine;
 
 public class MainMenuScreenController extends ScreenController {
-    public MainMenuScreenController(CarManager manager) {
+    public MainMenuScreenController(GameEngine manager) {
         super(manager);
     }
 

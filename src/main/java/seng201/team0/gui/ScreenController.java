@@ -1,12 +1,12 @@
 package seng201.team0.gui;
 
-import seng201.team0.CarManager;
+import seng201.team0.GameEngine;
 
 public abstract class ScreenController {
-    private final CarManager carManager;
+    private final GameEngine gameEngine;
 
-    protected ScreenController(final CarManager carManager) {
-        this.carManager = carManager;
+    protected ScreenController(final GameEngine gameEngine) {
+        this.gameEngine = gameEngine;
     }
 
     /**
@@ -25,7 +25,7 @@ public abstract class ScreenController {
      * Gets the rocket manager associated with this screen controller.
      * @return The rocket manager for this controller
      */
-    protected CarManager getCarManager() {
-        return carManager;
+    protected GameEngine getGameEngine() {
+        return gameEngine;
     }
 }

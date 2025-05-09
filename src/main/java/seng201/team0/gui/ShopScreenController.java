@@ -5,10 +5,10 @@ import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.Tab;
-import seng201.team0.CarManager;
+import seng201.team0.GameEngine;
 
 public class ShopScreenController extends ScreenController{
-    public ShopScreenController(CarManager manager) {
+    public ShopScreenController(GameEngine manager) {
         super(manager);
     }
 

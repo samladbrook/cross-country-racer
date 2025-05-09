@@ -2,12 +2,11 @@ package seng201.team0.gui;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
-import seng201.team0.CarManager;
+import seng201.team0.GameEngine;
 
 public class RaceCompletionScreenController extends ScreenController {
-    public RaceCompletionScreenController(CarManager manager) {super(manager);}
+    public RaceCompletionScreenController(GameEngine manager) {super(manager);}
 
     @Override
     protected String getTitle() {return "Race Completion Screen";}
