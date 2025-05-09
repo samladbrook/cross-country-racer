@@ -5,6 +5,7 @@ import seng201.team0.models.Car;
 import seng201.team0.models.Difficulty;
 import seng201.team0.models.Player;
 import seng201.team0.models.Race;
+import seng201.team0.services.CarService;
 import seng201.team0.services.RaceService;
 import seng201.team0.services.ShopService;
 
@@ -17,6 +18,7 @@ public class GameEngine {
     private Difficulty difficulty;
     private ShopService shopService;
     private RaceService raceService;
+    private CarService carService;
     private int racesRemaining;
     private int seasonLength = 5;
     private boolean gameOver = false;
@@ -25,6 +27,7 @@ public class GameEngine {
     public GameEngine(ScreenNavigator navigator) {
         this.navigator = navigator;
         this.raceService = new RaceService();
+        this.carService = new CarService();
         this.raceList = raceService.getRaces();
         this.racesRemaining = raceList.size();
         navigator.launchSetupScreen(this);
@@ -42,10 +45,10 @@ public class GameEngine {
     public void raceSelectionScreenWanted() {
         navigator.launchRaceSelectionScreen(this);
     }
-    public void raceProgressScreenWanted() {
-        navigator.
-    }
-    public
+//    public void raceProgressScreenWanted() {
+//        navigator.
+//    }
+//    public
 
 
     public Player getPlayer() {
@@ -69,6 +72,7 @@ public class GameEngine {
     public RaceService getRaceService() {
         return raceService;
     }
+    public CarService getCarService() {return carService;}
 
     public int getSeasonLength() {
         return seasonLength;

@@ -90,6 +90,8 @@ public class SetupScreenController extends ScreenController {
 
     Difficulty selectedDifficulty;
 
+    private int selectedCarIndex = -1;
+
     //private GameEngine gameEngine = new GameEngine();
 
 //    @FXML
@@ -102,34 +104,44 @@ public class SetupScreenController extends ScreenController {
         List<Button> carButtons = List.of(car1Button, car2Button, car3Button, car4Button, car5Button, car6Button);
         List<Button> selectedCarButtons = List.of(selectedCar1Button, selectedCar2Button, selectedCar3Button);
 
-//        for (int i = 0; i < carButtons.size(); i++) {
-//            int buttonIndex = i;
-//            carButtons.get(i).setOnAction(event -> onCarButtonClicked(carButtons, buttonIndex));
-//        }
+        for (int i = 0; i < carButtons.size(); i++) {
+            int buttonIndex = i;
+            carButtons.get(i).setOnAction(event -> onCarButtonClicked(carButtons, buttonIndex));
+            carButtons.get(i).setText(String.valueOf(getGameEngine().getCarService().getDefultCarsList().get(buttonIndex).getName()));
+        }
 
         difficultyGroup = new ToggleGroup();
         rookieRadioButton.setToggleGroup(difficultyGroup);
         proRadioButton.setToggleGroup(difficultyGroup);
 
         seasonLengthSlider.valueProperty().addListener((observable, oldValue, newValue) ->
-                gameEngine.setSeasonLength(newValue.intValue()));
+                getGameEngine().setSeasonLength(newValue.intValue()));
 
     }
 
-//    public void onCarButtonClicked(List<Button> carButtons, int carIndex) {
-//        updateStats(getCarManager().getDefaultRockets().get(carIndex));
-//        selectedRocketIndex = rocketIndex;
-//        rocketButtons.forEach(button -> {
-//            if (button == rocketButtons.get(rocketIndex)) {
-//                button.setStyle("-fx-background-color: #b3b3b3; -fx-background-radius: 5;");
-//            } else {
-//                button.setStyle("");
-//            }
-//        });
-//    }
+    public void onCarButtonClicked(List<Button> carButtons, int carIndex) {
+        updateStats(getGameEngine().getCarService().getDefultCarsList().get(carIndex));
+        this.selectedCarIndex = carIndex;
+        carButtons.forEach(button -> {
+            if (button == carButtons.get(carIndex)) {
+                button.setStyle("-fx-background-color: #b3b3b3; -fx-background-radius: 5;");
+            } else {
+                button.setStyle("");
+            }
+        });
+    }
+
+    public void updateStats(Car car) {
+        this.speedLabel.setText("Speed: " + car.getSpeed() + "kph");
+        this.handlingLabel.setText("Handling: " + car.getHandling());
+        this.reliabilityLabel.setText("Reliability: " + car.getReliability());
+        this.fuelLabel.setText("Fuel: " + car.getFuel());
+        this.costLabel.setText("Cost: " + car.getCost());
+        this.upgradesLabel.setText("Parts: " + car.getPartsList());
+    }
 
     public void onContinueClicked() {
-        gameEngine.startNewGame(this.nameTextField.getText(), 100, this.ownedCarsList, this.selectedDifficulty, gameEngine.getSeasonLength());
+        getGameEngine().startNewGame(this.nameTextField.getText(), 100, this.ownedCarsList, this.selectedDifficulty, getGameEngine().getSeasonLength());
 
     }
     public void onRookieClicked() {
