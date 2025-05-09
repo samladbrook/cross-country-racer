@@ -9,6 +9,7 @@ import seng201.team0.models.Player;
 import seng201.team0.models.Race;
 import seng201.team0.models.Route;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class RaceSelectionScreenController extends ScreenController {
@@ -21,10 +22,6 @@ public class RaceSelectionScreenController extends ScreenController {
 
     protected String getTitle() {return "Race Selection";}
 
-    @FXML
-    public void initialize() {
-        loadGameStats();
-    }
 
     @FXML
     private Label nameLabel;
@@ -113,6 +110,13 @@ public class RaceSelectionScreenController extends ScreenController {
     @FXML
     private Button raceButton;
 
+    private List<ChoiceBox<Route>> raceChoiceBoxes;
+
+    @FXML
+    public void initialize() {
+        raceChoiceBoxes = List.of(race1RoutesDropDown, race2RoutesDropDown, race3RoutesDropDown);
+        loadGameStats();
+    }
 
     private void loadGameStats() {
         Player player = getGameEngine().getPlayer();
@@ -150,10 +154,29 @@ public class RaceSelectionScreenController extends ScreenController {
         hoursLabel.setText(String.valueOf(race.getDurationHours()));
         entriesLabel.setText(String.valueOf(race.getNumOpponents()));
         prizeLabel.setText(String.valueOf(race.getPrizeMoney()));
-        //routeBox.getItems().setAll(routes.get(0).toString(), routes.get(1).toString());
-        //distanceLabel.setText(String.valueOf());
+        routeBox.getItems().setAll(routes.get(0), routes.get(1));
+        //setting route dependent labels to default to the first route
+        distanceLabel.setText(String.valueOf(routes.getFirst().getDistanceKm()));
+        fuelLabel.setText(String.valueOf(routes.getFirst().getFuelStops()));
+        difficultyLabel.setText(String.valueOf(routes.getFirst().getDifficultyRating()));
         //continue
     }
 }
+
+//public void routeChoiceBoxChanged(
+//        ChoiceBox<Route> routeBox,
+//        Label distanceLabel,
+//        Label fuelLabel,
+//        Label difficultyLabel
+//){
+//    Route selectedRoute = routeBox.getValue();
+//    if (selectedRoute != null) {
+//        distanceLabel.setText(selectedRoute.getDistanceKm() + " km");
+//        fuelLabel.setText(String.valueOf(selectedRoute.getFuelStops()));
+//        difficultyLabel.setText(String.valueOf(selectedRoute.getDifficultyRating()));
+//    }
+//}
+
+
 
 
