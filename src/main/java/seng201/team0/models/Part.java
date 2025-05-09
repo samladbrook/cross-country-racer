@@ -1,9 +1,8 @@
 package seng201.team0.models;
 
 public class Part {
-    private String bob;
-    Part() {
-        int number = 3;
-
+    private Car car;
+    public Part(Car car, Difficulty difficulty) {
+        this.car = car;
     }
 }
