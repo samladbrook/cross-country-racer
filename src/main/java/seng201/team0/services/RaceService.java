@@ -11,10 +11,6 @@ public class RaceService {
     private final List<Race> raceList = new ArrayList<>();
 
     public RaceService() {
-        getRaces();
-    }
-
-    public List<Race> getRaces() {
         List<Route> race1Routes = List.of(
                 new Route("Super Oval","NASCAR-style super oval – pure speed.", 30, 2, 5.0),
                 new Route("Speedway","Speedway with infield shortcut – risky but rewarding.", 20, 1, 7.5)
@@ -28,6 +24,9 @@ public class RaceService {
                 new Route("Woodland Trail","Woodland trail – forest mud and fallen logs.", 20, 2, 7.0)
         );
         raceList.addAll(List.of(new Race("Piston Cup", 2, 80, race1Routes, 20), new Race("World Grand Prix", 4, 70, race2Routes, 100), new Race("New Zealand 500", 6, 100, race3Routes, 50)));
+    }
+
+    public List<Race> getRaces() {
         return raceList;
     }
 }
