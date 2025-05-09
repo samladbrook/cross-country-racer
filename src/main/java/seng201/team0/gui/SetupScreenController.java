@@ -9,10 +9,8 @@ import seng201.team0.models.Difficulty;
 import java.util.List;
 
 public class SetupScreenController extends ScreenController {
-    private GameEngine gameEngine;
     public SetupScreenController(GameEngine gameEngine) {
         super(gameEngine);
-        this.gameEngine = gameEngine;
     }
 
     @Override

@@ -6,8 +6,8 @@ import javafx.scene.control.Label;
 import seng201.team0.GameEngine;
 
 public class MainMenuScreenController extends ScreenController {
-    public MainMenuScreenController(GameEngine manager) {
-        super(manager);
+    public MainMenuScreenController(GameEngine gameEngine) {
+        super(gameEngine);
     }
 
     @Override
@@ -40,5 +40,6 @@ public class MainMenuScreenController extends ScreenController {
 
     @FXML
     private Button raceSelectionButton;
+
 
 }

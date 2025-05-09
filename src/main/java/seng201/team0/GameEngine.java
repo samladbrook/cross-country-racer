@@ -30,6 +30,22 @@ public class GameEngine {
         navigator.launchSetupScreen(this);
     }
 
+    public void onSetupComplete(){
+        navigator.launchMainScreen(this);
+    }
+    public void shopScreenWanted() {
+        navigator.launchShopScreen(this);
+    }
+    public void garageScreenWanted() {
+        navigator.launchGarageScreen(this);
+    }
+    public void raceSelectionScreenWanted() {
+        navigator.launchRaceSelectionScreen(this);
+    }
+    public void raceProgressScreenWanted() {
+        navigator.
+    }
+    public
 
 
     public Player getPlayer() {

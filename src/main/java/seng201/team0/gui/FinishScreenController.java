@@ -7,8 +7,9 @@ import javafx.scene.control.ProgressBar;
 import seng201.team0.GameEngine;
 
 public class FinishScreenController extends ScreenController {
-    public FinishScreenController(GameEngine manager) {super(manager);}
-
+    public FinishScreenController(GameEngine gameEngine) {
+        super(gameEngine);
+    }
     @Override
     protected String getTitle() { return "Finish Screen"; }
     @Override

@@ -12,13 +12,11 @@ import seng201.team0.models.Route;
 import java.util.List;
 
 public class RaceSelectionScreenController extends ScreenController {
-    private final GameEngine gameEngine;
 
-    public RaceSelectionScreenController(GameEngine manager, GameEngine gameEngine) {
-        super(manager);
-        this.gameEngine = gameEngine;
+
+    public RaceSelectionScreenController(GameEngine gameEngine) {
+        super(gameEngine);
     }
-
     protected String getFxmlFile() {return "/fxml/RaceSelectionScreen.fxml";}
 
     protected String getTitle() {return "Race Selection";}
@@ -117,12 +115,12 @@ public class RaceSelectionScreenController extends ScreenController {
 
 
     private void loadGameStats() {
-        Player player = gameEngine.getPlayer();
-        List<Race> raceList = gameEngine.getRaceService().getRaces();
+        Player player = getGameEngine().getPlayer();
+        List<Race> raceList = getGameEngine().getRaceService().getRaces();
 
         nameLabel.setText(player.getName());
-        racesRemainingLabel.setText(String.valueOf(gameEngine.getRacesRemaining()));
-        seasonLengthLabelMenu.setText(String.valueOf(gameEngine.getSeasonLength()));
+        racesRemainingLabel.setText(String.valueOf(getGameEngine().getRacesRemaining()));
+        seasonLengthLabelMenu.setText(String.valueOf(getGameEngine().getSeasonLength()));
         bankBalenceLabel.setText("$" + player.getBalance());
 
         setRaceDetails(0, raceList.get(0), raceName1Label, hours1Label, entries1Label, prizeMoney1Label,

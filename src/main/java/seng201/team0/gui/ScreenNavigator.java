@@ -46,7 +46,17 @@ public class ScreenNavigator {
     }
 
     public void launchRaceSelectionScreen(GameEngine gameEngine) {
-        //ScreenController controller = new RaceSelectionScreenController(carManager);
+        ScreenController controller = new RaceSelectionScreenController(gameEngine);
+    }
+
+    public void launchRaceProgressScreen(GameEngine gameEngine) {
+
+    }
+    public void launchRaceCompletionScreen(GameEngine gameEngine) {
+
+    }
+    public void LaunchFinishScreen(){
+
     }
 
     private void launchScreen(ScreenController controller) {

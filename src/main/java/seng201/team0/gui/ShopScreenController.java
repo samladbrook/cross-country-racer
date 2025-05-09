@@ -8,8 +8,8 @@ import javafx.scene.control.Tab;
 import seng201.team0.GameEngine;
 
 public class ShopScreenController extends ScreenController{
-    public ShopScreenController(GameEngine manager) {
-        super(manager);
+    public ShopScreenController(GameEngine gameEngine) {
+        super(gameEngine);
     }
 
     @Override

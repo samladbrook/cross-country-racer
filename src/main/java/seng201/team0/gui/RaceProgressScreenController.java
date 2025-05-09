@@ -5,7 +5,9 @@ import javafx.scene.control.Label;
 import seng201.team0.GameEngine;
 
 public class RaceProgressScreenController extends ScreenController {
-    public RaceProgressScreenController(GameEngine manager) {super(manager);}
+    public RaceProgressScreenController(GameEngine gameEngine) {
+        super(gameEngine);
+    }
 
     @Override
     protected String getTitle() {return "Race Progress Screen";}

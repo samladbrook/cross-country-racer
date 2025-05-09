@@ -7,10 +7,9 @@ import javafx.scene.control.Label;
 import seng201.team0.GameEngine;
 
 public class GarageScreenController extends ScreenController {
-    public GarageScreenController(GameEngine manager) {
-        super(manager);
+    public GarageScreenController(GameEngine gameEngine) {
+        super(gameEngine);
     }
-
     @Override
     protected String getFxmlFile() {
         return "/fxml/GarageScreen.fxml";
