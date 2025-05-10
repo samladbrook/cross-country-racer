@@ -83,7 +83,7 @@ public class GameEngine {
         Player player = new Player(name, balance, carsList, difficulty, seasonLength);
         this.seasonLength = seasonLength;
         this.player = player;
-
+        onSetupComplete();
     }
 
 
