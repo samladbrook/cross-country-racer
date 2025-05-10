@@ -6,13 +6,14 @@
 <?import javafx.scene.control.RadioButton?>
 <?import javafx.scene.control.Slider?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="608.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team0.gui.SetupScreenController">
+<AnchorPane fx:id="anchorPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="608.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team0.gui.SetupScreenController">
    <children>
       <GridPane layoutX="7.0" layoutY="-2.0" prefHeight="400.0" prefWidth="600.0">
         <columnConstraints>
@@ -150,12 +151,15 @@
                               <Insets left="2.0" />
                            </GridPane.margin>
                         </Label>
-                        <RadioButton fx:id="rookieRadioButton" toggleGroup="$difficultyGroup" mnemonicParsing="false" onAction="#onRookieClicked" text="Rookie" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <RadioButton fx:id="rookieRadioButton" mnemonicParsing="false" onAction="#onRookieClicked" text="Rookie" GridPane.columnIndex="1" GridPane.rowIndex="1">
                            <font>
                               <Font size="10.0" />
                            </font>
+                           <toggleGroup>
+                              <ToggleGroup fx:id="difficultyGroup" />
+                           </toggleGroup>
                         </RadioButton>
-                        <RadioButton fx:id="proRadioButton" toggleGroup="$difficultyGroup" mnemonicParsing="false" onAction="#onProClicked" text="Pro" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
+                        <RadioButton fx:id="proRadioButton" mnemonicParsing="false" onAction="#onProClicked" text="Pro" toggleGroup="$difficultyGroup" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
                            <font>
                               <Font size="10.0" />
                            </font>
@@ -187,7 +191,7 @@
                       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                     </rowConstraints>
                      <children>
-                        <Label text="Car Statistics:">
+                        <Label fx:id="statisticsLabel" text="Car Statistics:">
                            <font>
                               <Font size="17.0" />
                            </font>
@@ -207,6 +211,11 @@
                         </Label>
                      </children>
                   </GridPane>
+                  <Label fx:id="errorMessageLabel" GridPane.rowIndex="2">
+                     <font>
+                        <Font size="12.0" />
+                     </font>
+                  </Label>
                </children>
             </GridPane>
          </children>

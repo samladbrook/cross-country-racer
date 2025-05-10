@@ -1,11 +1,16 @@
 package seng201.team0.gui;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.layout.AnchorPane;
 import seng201.team0.GameEngine;
 import seng201.team0.models.Car;
 import seng201.team0.models.Difficulty;
+import seng201.team0.services.CarService;
+import seng201.team0.services.RaceService;
 
+import java.util.Arrays;
 import java.util.List;
 
 public class SetupScreenController extends ScreenController {
@@ -22,6 +27,9 @@ public class SetupScreenController extends ScreenController {
     protected String getTitle() {
         return "Car Manager Setup";
     }
+
+    @FXML
+    private AnchorPane anchorPane;
 
     @FXML
     private TextField nameTextField;
@@ -81,25 +89,33 @@ public class SetupScreenController extends ScreenController {
     private Label upgradesLabel;
 
     @FXML
+    private Label statisticsLabel;
+
+    @FXML
+    private Label errorMessageLabel;
+
+    @FXML
     private Button mainMenuButton;
 
     @FXML
     private ToggleGroup difficultyGroup;
 
+    @FXML
+    public void onContinueClicked() {
+        if (checkValidInputs()) {
+            getGameEngine().startNewGame(this.nameTextField.getText(), 100, this.ownedCarsList, this.selectedDifficulty, getGameEngine().getSeasonLength());
+        }
+    }
+
     private List<Car> ownedCarsList;
-
-    Difficulty selectedDifficulty;
-
+    private Difficulty selectedDifficulty;
     private int selectedCarIndex = -1;
+    private final Car[] selectedCars = new Car[3];
 
-    //private GameEngine gameEngine = new GameEngine();
-
-//    @FXML
-//    private void onContinueClicked() {
-//        getCarManager().onSteupComplete();
-//    }
 
     public void initialize() {
+//        So cursor doesn't immediately go to the name text field
+        Platform.runLater(() -> anchorPane.requestFocus());
 
         List<Button> carButtons = List.of(car1Button, car2Button, car3Button, car4Button, car5Button, car6Button);
         List<Button> selectedCarButtons = List.of(selectedCar1Button, selectedCar2Button, selectedCar3Button);
@@ -107,7 +123,13 @@ public class SetupScreenController extends ScreenController {
         for (int i = 0; i < carButtons.size(); i++) {
             int buttonIndex = i;
             carButtons.get(i).setOnAction(event -> onCarButtonClicked(carButtons, buttonIndex));
-            carButtons.get(i).setText(String.valueOf(getGameEngine().getCarService().getDefultCarsList().get(buttonIndex).getName()));
+            carButtons.get(i).setText(String.valueOf(getGameEngine().getCarService().getDefaultCarsList().get(buttonIndex).getName()));
+        }
+
+        for (int i = 0; i < selectedCarButtons.size(); i++) {
+            int buttonIndex = i; // variables used within lambdas must be final
+            selectedCarButtons.get(i).setOnAction(event ->
+                    onSelectedCarButtonClicked(selectedCarButtons, buttonIndex));
         }
 
         difficultyGroup = new ToggleGroup();
@@ -120,7 +142,7 @@ public class SetupScreenController extends ScreenController {
     }
 
     public void onCarButtonClicked(List<Button> carButtons, int carIndex) {
-        updateStats(getGameEngine().getCarService().getDefultCarsList().get(carIndex));
+        updateStats(getGameEngine().getCarService().getDefaultCarsList().get(carIndex));
         this.selectedCarIndex = carIndex;
         carButtons.forEach(button -> {
             if (button == carButtons.get(carIndex)) {
@@ -132,6 +154,7 @@ public class SetupScreenController extends ScreenController {
     }
 
     public void updateStats(Car car) {
+        this.statisticsLabel.setText(car.getName() + " Statistics:");
         this.speedLabel.setText("Speed: " + car.getSpeed() + "kph");
         this.handlingLabel.setText("Handling: " + car.getHandling());
         this.reliabilityLabel.setText("Reliability: " + car.getReliability());
@@ -140,10 +163,19 @@ public class SetupScreenController extends ScreenController {
         this.upgradesLabel.setText("Parts: " + car.getPartsList());
     }
 
-    public void onContinueClicked() {
-        getGameEngine().startNewGame(this.nameTextField.getText(), 100, this.ownedCarsList, this.selectedDifficulty, getGameEngine().getSeasonLength());
-
+    public void onSelectedCarButtonClicked(List<Button> selectedCarButtons, int CarIndex) {
+        CarService carService = getGameEngine().getCarService();
+        if (selectedCarIndex != -1) {
+            Car selectedCar = carService.getDefaultCarsList().get(selectedCarIndex);
+            // Only add the selected rocket to the array of selected rockets if it isn't already in
+            // the array.
+            if (Arrays.stream(selectedCars).noneMatch(car -> car == selectedCar)) {
+                selectedCarButtons.get(CarIndex).setText(selectedCar.getName());
+                selectedCars[CarIndex] = selectedCar;
+            }
+        }
     }
+
     public void onRookieClicked() {
         this.selectedDifficulty = Difficulty.ROOKIE;
     }
@@ -152,6 +184,37 @@ public class SetupScreenController extends ScreenController {
         this.selectedDifficulty = Difficulty.PRO;
     }
 
+    public boolean checkValidInputs() {
+        if (!checkValidName()) {
+            errorMessageLabel.setText("Invalid Name!");
+            return false;
+        } else if (!checkValidCars()) {
+            errorMessageLabel.setText("Select 3 Cars!");
+            return false;
+        } else if (!checkDifficultySet()) {
+            errorMessageLabel.setText("Select a Difficulty!");
+            return false;
+        }
+        return true;
+    }
 
+    public boolean checkValidName() {
+        int nameCharacters = this.nameTextField.getText().length();
+        return nameCharacters >= 3 && nameCharacters <= 15;
+
+    }
+
+    public boolean checkValidCars() {
+        for (Car car :selectedCars) {
+            if (car == null) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public boolean checkDifficultySet() {
+        return this.selectedDifficulty != null;
+    }
 
 }
