@@ -33,6 +33,7 @@ public class Player {
     public List<Car> getOwnedCarsList() {
         return ownedCarsList;
     }
+    public int getNumOwnedCars() {return ownedCarsList.size();}
     public Difficulty getDifficulty() {
         return difficulty;
     }

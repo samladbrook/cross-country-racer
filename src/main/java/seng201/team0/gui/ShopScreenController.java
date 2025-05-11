@@ -1,10 +1,12 @@
 package seng201.team0.gui;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.Tab;
+import javafx.scene.layout.Pane;
 import seng201.team0.GameEngine;
 import seng201.team0.models.Car;
 
@@ -98,6 +100,9 @@ public class ShopScreenController extends ScreenController{
     private Label shopErrorLabel;
 
     @FXML
+    private Label garageSpaceLabel;
+
+    @FXML
     private Button buyPartsButton;
 
     @FXML
@@ -140,6 +145,9 @@ public class ShopScreenController extends ScreenController{
     private CheckBox suspensionBadCheckBox;
 
     @FXML
+    private Pane anchorPane;
+
+    @FXML
     public void onMainMenuClicked() {
         getGameEngine().mainMenuScreenWanted();
     }
@@ -150,6 +158,9 @@ public class ShopScreenController extends ScreenController{
     private List<Car> ownedCarsList = getGameEngine().getPlayer().getOwnedCarsList();
 
     public void initialize() {
+
+//        So cursor doesn't immediately go to the name text field
+        Platform.runLater(() -> anchorPane.requestFocus());
 
         List<Button> carButtons = List.of(car1Button, car2Button, car3Button, car4Button, car5Button, car6Button);
         List<Button> carActionButtons = List.of(car1ActionButton, car2ActionButton, car3ActionButton, car4ActionButton, car5ActionButton, car6ActionButton);
@@ -166,6 +177,7 @@ public class ShopScreenController extends ScreenController{
             actionButtonText(carActionButtons, ActionButtonIndex);
         }
 
+        updateGarageSpace();
 //        errorLabelStatus();
     }
 
@@ -216,15 +228,22 @@ public class ShopScreenController extends ScreenController{
     }
 
     public void buyCar(int carIndex) {
-        if (defaultCarsList.get(carIndex).getCost() <= getGameEngine().getPlayer().getBalance()) {
-            getGameEngine().getPlayer().addPurchasedCar(defaultCarsList, carIndex);
-        } else {
+        if (defaultCarsList.get(carIndex).getCost() > getGameEngine().getPlayer().getBalance()) {
             shopErrorLabel.setText("Insufficient funds!");
+        } else if (getGameEngine().getPlayer().getNumOwnedCars() >= 5) {
+            shopErrorLabel.setText("Garage full!");
+        } else {
+            getGameEngine().getPlayer().addPurchasedCar(defaultCarsList, carIndex);
         }
     }
 
     public void sellCar(int carIndex) {
         getGameEngine().getPlayer().removeSoldCar(defaultCarsList, carIndex);
+    }
+
+    public void updateGarageSpace() {
+        int numCars = getGameEngine().getPlayer().getNumOwnedCars();
+        garageSpaceLabel.setText("Garage Space " + numCars + "/5");
     }
 
 //    public void errorLabelStatus() {
