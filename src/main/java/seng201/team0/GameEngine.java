@@ -36,6 +36,10 @@ public class GameEngine {
     public void onSetupComplete(){
         navigator.launchMainScreen(this);
     }
+    public void mainMenuScreenWanted() {
+        navigator.launchMainScreen(this);
+    }
+
     public void shopScreenWanted() {
         navigator.launchShopScreen(this);
     }
@@ -78,11 +82,12 @@ public class GameEngine {
         return seasonLength;
     }
 
-    public void startNewGame(String name, int balance, List<Car> carsList, Difficulty difficulty, int seasonLength){
+    public void startNewGame(String name, int balance, Car[] ownedCarsList, Difficulty difficulty){
         this.difficulty = difficulty;
-        Player player = new Player(name, balance, carsList, difficulty, seasonLength);
-        this.seasonLength = seasonLength;
+        Player player = new Player(name, balance, ownedCarsList, difficulty, seasonLength);
+        this.seasonLength = getSeasonLength();
         this.player = player;
+        onSetupComplete();
 
     }
 

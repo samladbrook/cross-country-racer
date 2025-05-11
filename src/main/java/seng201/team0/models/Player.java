@@ -6,11 +6,11 @@ public class Player {
 
     private String name;
     private int balance;
-    private List<Car> ownedCarsList;
+    private Car[] ownedCarsList;
     private Difficulty difficulty;
     private int racesRemaining;
 
-    public Player(String name, int balance, List<Car> ownedCarsList, Difficulty difficulty, int racesRemaining) {
+    public Player(String name, int balance, Car[] ownedCarsList, Difficulty difficulty, int racesRemaining) {
         this.name = name;
         this.balance = balance;
         this.ownedCarsList = ownedCarsList;
@@ -24,7 +24,7 @@ public class Player {
     public int getBalance() {
         return balance;
     }
-    public List<Car> getOwnedCarsList() {
+    public Car[] getOwnedCarsList() {
         return ownedCarsList;
     }
     public Difficulty getDifficulty() {

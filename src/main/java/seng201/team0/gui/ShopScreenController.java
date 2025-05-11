@@ -6,6 +6,9 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.Tab;
 import seng201.team0.GameEngine;
+import seng201.team0.models.Car;
+
+import java.util.List;
 
 public class ShopScreenController extends ScreenController{
     public ShopScreenController(GameEngine gameEngine) {
@@ -74,6 +77,9 @@ public class ShopScreenController extends ScreenController{
     private Button car6ActionButton;
 
     @FXML
+    private Label statisticsLabel;
+
+    @FXML
     private Label priceLabel;
 
     @FXML
@@ -87,9 +93,6 @@ public class ShopScreenController extends ScreenController{
 
     @FXML
     private Label fuelLabel;
-
-    @FXML
-    private Label costLabel;
 
     @FXML
     private Button buyPartsButton;
@@ -133,7 +136,69 @@ public class ShopScreenController extends ScreenController{
     @FXML
     private CheckBox suspensionBadCheckBox;
 
+    @FXML
+    public void onMainMenuClicked() {
+        getGameEngine().mainMenuScreenWanted();
+    }
 
+    private int selectedCarIndex = -1;
+
+    private List<Car> defaultCarsList = getGameEngine().getCarService().getDefaultCarsList();
+//    private List<Car> ownedCarsList = getGameEngine().getPlayer().getOwnedCarsList();
+
+    public void initialize() {
+
+        for (Car car: getGameEngine().getPlayer().getOwnedCarsList()) {
+            System.out.println("Owened" + car);
+        }
+
+        List<Button> carButtons = List.of(car1Button, car2Button, car3Button, car4Button, car5Button, car6Button);
+        List<Button> carActionButtons = List.of(car1ActionButton, car2ActionButton, car3ActionButton, car4ActionButton, car5ActionButton, car6ActionButton);
+
+        for (int i = 0; i < carButtons.size(); i++) {
+            int buttonIndex = i;
+            carButtons.get(i).setOnAction(event -> onCarButtonClicked(carButtons, buttonIndex));
+            carButtons.get(i).setText(String.valueOf(getGameEngine().getCarService().getDefaultCarsList().get(buttonIndex).getName()));
+        }
+
+        for (int i = 0; i < carActionButtons.size(); i++) {
+            int buttonIndex = i;
+            carActionButtons.get(i).setOnAction(event -> onCarActionButtonClicked(carActionButtons, buttonIndex));
+//            carActionButtons.get(i).setText(String.valueOf(getGameEngine().getCarService().getDefaultCarsList().get(buttonIndex).getName()));
+//            carActionButtons.get(i).setText(actionButtonText(carActionButtons, buttonIndex));
+            actionButtonText(buttonIndex);
+        }
+    }
+
+    public void onCarButtonClicked(List<Button> carButtons, int carIndex) {
+        updateStats(getGameEngine().getCarService().getDefaultCarsList().get(carIndex));
+        this.selectedCarIndex = carIndex;
+        carButtons.forEach(button -> {
+            if (button == carButtons.get(carIndex)) {
+                button.setStyle("-fx-background-color: #b3b3b3; -fx-background-radius: 5;");
+            } else {
+                button.setStyle("");
+            }
+        });
+    }
+
+    public void onCarActionButtonClicked(List<Button> carButtons, int carIndex) {
+
+    }
+
+    public void actionButtonText(int carIndex) {
+//        if (carActionButtons.get(carIndex) )
+        System.out.println(this.defaultCarsList.get(carIndex));
+    }
+
+    public void updateStats(Car car) {
+        this.statisticsLabel.setText(car.getName() + " Statistics:");
+        this.priceLabel.setText("Price: " + car.getCost());
+        this.speedLabel.setText("Speed: " + car.getSpeed() + "kph");
+        this.handlingLabel.setText("Handling: " + car.getHandling());
+        this.reliabilityLabel.setText("Reliability: " + car.getReliability());
+        this.fuelLabel.setText("Fuel: " + car.getFuel());
+    }
 
 
 }

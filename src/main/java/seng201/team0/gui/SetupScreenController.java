@@ -95,19 +95,19 @@ public class SetupScreenController extends ScreenController {
     private Label errorMessageLabel;
 
     @FXML
-    private Button mainMenuButton;
-
-    @FXML
     private ToggleGroup difficultyGroup;
 
     @FXML
     public void onContinueClicked() {
         if (checkValidInputs()) {
-            getGameEngine().startNewGame(this.nameTextField.getText(), 100, this.ownedCarsList, this.selectedDifficulty, getGameEngine().getSeasonLength());
+            for (Car car : selectedCars) {
+                System.out.println(car.getName());
+            }
+            getGameEngine().startNewGame(this.nameTextField.getText(), 100, selectedCars, this.selectedDifficulty);
         }
     }
 
-    private List<Car> ownedCarsList;
+
     private Difficulty selectedDifficulty;
     private int selectedCarIndex = -1;
     private final Car[] selectedCars = new Car[3];

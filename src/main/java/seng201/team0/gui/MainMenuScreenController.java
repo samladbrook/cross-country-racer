@@ -41,5 +41,23 @@ public class MainMenuScreenController extends ScreenController {
     @FXML
     private Button raceSelectionButton;
 
+    public void initialize() {
+        shopButton.setOnAction(event -> shopButtonClicked());
+        garageButton.setOnAction(event -> garageButtonClicked());
+        raceSelectionButton.setOnAction(event -> raceSelectionButtonClicked());
+    }
+
+    public void shopButtonClicked() {
+        getGameEngine().shopScreenWanted();
+    }
+
+    public void garageButtonClicked() {
+        getGameEngine().garageScreenWanted();
+    }
+
+    public void raceSelectionButtonClicked() {
+        getGameEngine().raceSelectionScreenWanted();
+    }
+
 
 }
