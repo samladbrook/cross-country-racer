@@ -9,6 +9,8 @@ import seng201.team0.services.CarService;
 import seng201.team0.services.RaceService;
 import seng201.team0.services.ShopService;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class GameEngine {
@@ -84,7 +86,7 @@ public class GameEngine {
 
     public void startNewGame(String name, int balance, Car[] ownedCarsList, Difficulty difficulty){
         this.difficulty = difficulty;
-        Player player = new Player(name, balance, ownedCarsList, difficulty, seasonLength);
+        Player player = new Player(name, balance, new ArrayList<>(Arrays.asList(ownedCarsList)), difficulty, seasonLength);
         this.seasonLength = getSeasonLength();
         this.player = player;
         onSetupComplete();

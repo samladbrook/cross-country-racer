@@ -100,13 +100,9 @@ public class SetupScreenController extends ScreenController {
     @FXML
     public void onContinueClicked() {
         if (checkValidInputs()) {
-            for (Car car : selectedCars) {
-                System.out.println(car.getName());
-            }
             getGameEngine().startNewGame(this.nameTextField.getText(), 100, selectedCars, this.selectedDifficulty);
         }
     }
-
 
     private Difficulty selectedDifficulty;
     private int selectedCarIndex = -1;
