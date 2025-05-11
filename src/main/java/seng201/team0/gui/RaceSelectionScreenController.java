@@ -1,10 +1,9 @@
 package seng201.team0.gui;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.ChoiceBox;
-import javafx.scene.control.Label;
+import javafx.scene.control.*;
 import seng201.team0.GameEngine;
+import seng201.team0.models.Difficulty;
 import seng201.team0.models.Player;
 import seng201.team0.models.Race;
 import seng201.team0.models.Route;
@@ -18,9 +17,14 @@ public class RaceSelectionScreenController extends ScreenController {
     public RaceSelectionScreenController(GameEngine gameEngine) {
         super(gameEngine);
     }
-    protected String getFxmlFile() {return "/fxml/RaceSelectionScreen.fxml";}
 
-    protected String getTitle() {return "Race Selection";}
+    protected String getFxmlFile() {
+        return "/fxml/RaceSelectionScreen.fxml";
+    }
+
+    protected String getTitle() {
+        return "Race Selection";
+    }
 
 
     @FXML
@@ -72,13 +76,13 @@ public class RaceSelectionScreenController extends ScreenController {
     private Label prizeMoney3Label;
 
     @FXML
-    private ChoiceBox race1RoutesDropDown;
+    private ChoiceBox<Route> race1RoutesDropDown;
 
     @FXML
-    private ChoiceBox race2RoutesDropDown;
+    private ChoiceBox<Route> race2RoutesDropDown;
 
     @FXML
-    private ChoiceBox race3RoutesDropDown;
+    private ChoiceBox<Route> race3RoutesDropDown;
 
     @FXML
     private Label distance1Label;
@@ -110,12 +114,45 @@ public class RaceSelectionScreenController extends ScreenController {
     @FXML
     private Button raceButton;
 
+    @FXML
+    private RadioButton race1RadioButton;
+
+    @FXML
+    private RadioButton race3RadioButton;
+
+    @FXML
+    private RadioButton race2RadioButton;
+
+    @FXML
+    private ToggleGroup raceGroup;
+
+
     private List<ChoiceBox<Route>> raceChoiceBoxes;
+    private Race selectedRace;
+    private List<Race> raceList;
 
     @FXML
     public void initialize() {
         raceChoiceBoxes = List.of(race1RoutesDropDown, race2RoutesDropDown, race3RoutesDropDown);
         loadGameStats();
+
+        race1RoutesDropDown.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
+            routeChoiceBoxChanged(race1RoutesDropDown, distance1Label, fuel1Label, difficulty1Label);
+        });
+
+        race2RoutesDropDown.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
+            routeChoiceBoxChanged(race2RoutesDropDown, distance2Label, fuel2Label, difficulty2Label);
+        });
+
+        race3RoutesDropDown.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
+            routeChoiceBoxChanged(race3RoutesDropDown, distance3Label, fuel3Label, difficulty3Label);
+        });
+
+        raceGroup = new ToggleGroup();
+        race1RadioButton.setToggleGroup(raceGroup);
+        race2RadioButton.setToggleGroup(raceGroup);
+        race3RadioButton.setToggleGroup(raceGroup);
+
     }
 
     private void loadGameStats() {
@@ -136,6 +173,31 @@ public class RaceSelectionScreenController extends ScreenController {
 
     }
 
+    @FXML
+    public void raceButtonClicked() {
+        // Determine selected radio button
+        RadioButton selectedRadio = (RadioButton) raceGroup.getSelectedToggle();
+        if (selectedRadio == null) {
+            //showAlert("Please select a race to continue.");
+            return;
+        }
+
+        int selectedIndex = -1;
+        if (selectedRadio == race1RadioButton) selectedIndex = 0;
+        else if (selectedRadio == race2RadioButton) selectedIndex = 1;
+        else if (selectedRadio == race3RadioButton) selectedIndex = 2;
+
+        selectedRace = raceList.get(selectedIndex);
+        Route selectedRoute = raceChoiceBoxes.get(selectedIndex).getValue();
+
+        getGameEngine().selectRaceAndRoute(selectedRace, selectedRoute);
+        //getGameEngine().startRace();
+
+        // Navigate to next screen (e.g., Race Result or Race Simulation)
+        //getGameEngine().getScreenNavigator().showRaceResultScreen();
+    }
+
+
     private void setRaceDetails(
             int index,
             Race race,
@@ -147,7 +209,7 @@ public class RaceSelectionScreenController extends ScreenController {
             Label fuelLabel,
             Label difficultyLabel,
             ChoiceBox<Route> routeBox
-    ){
+    ) {
         List<Route> routes = race.getRoutes();
 
         nameLabel.setText(race.getName());
@@ -160,23 +222,24 @@ public class RaceSelectionScreenController extends ScreenController {
         fuelLabel.setText(String.valueOf(routes.getFirst().getFuelStops()));
         difficultyLabel.setText(String.valueOf(routes.getFirst().getDifficultyRating()));
         //continue
+        routeBox.setValue(routes.getFirst());
+    }
+
+
+    public void routeChoiceBoxChanged(
+            ChoiceBox<Route> routeBox,
+            Label distanceLabel,
+            Label fuelLabel,
+            Label difficultyLabel
+    ) {
+        Route selectedRoute = routeBox.getValue();
+        if (selectedRoute != null) {
+            distanceLabel.setText(selectedRoute.getDistanceKm() + " km");
+            fuelLabel.setText(String.valueOf(selectedRoute.getFuelStops()));
+            difficultyLabel.setText(String.valueOf(selectedRoute.getDifficultyRating()));
+        }
     }
 }
-
-//public void routeChoiceBoxChanged(
-//        ChoiceBox<Route> routeBox,
-//        Label distanceLabel,
-//        Label fuelLabel,
-//        Label difficultyLabel
-//){
-//    Route selectedRoute = routeBox.getValue();
-//    if (selectedRoute != null) {
-//        distanceLabel.setText(selectedRoute.getDistanceKm() + " km");
-//        fuelLabel.setText(String.valueOf(selectedRoute.getFuelStops()));
-//        difficultyLabel.setText(String.valueOf(selectedRoute.getDifficultyRating()));
-//    }
-//}
-
 
 
 

@@ -1,10 +1,7 @@
 package seng201.team0;
 
 import seng201.team0.gui.ScreenNavigator;
-import seng201.team0.models.Car;
-import seng201.team0.models.Difficulty;
-import seng201.team0.models.Player;
-import seng201.team0.models.Race;
+import seng201.team0.models.*;
 import seng201.team0.services.CarService;
 import seng201.team0.services.RaceService;
 import seng201.team0.services.ShopService;
@@ -21,6 +18,7 @@ public class GameEngine {
     private ShopService shopService;
     private RaceService raceService;
     private CarService carService;
+    private Route currentRoute;
     private int racesRemaining;
     private int seasonLength = 5;
     private boolean gameOver = false;
@@ -94,7 +92,11 @@ public class GameEngine {
     }
 
 
-
+    public void selectRaceAndRoute(Race race, Route route) {
+        this.currentRace = race;
+        this.currentRoute = route;
+        // Optionally log or reset other state
+    }
 }
 
 
