@@ -9,8 +9,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
 
-
-<AnchorPane fx:controller="seng201.team0.gui.MainMenuScreenController" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team0.gui.MainMenuScreenController">
    <children>
       <GridPane prefHeight="400.0" prefWidth="600.0">
         <columnConstraints>
@@ -72,7 +71,7 @@
                       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                     </rowConstraints>
                      <children>
-                        <Button fx:id="shopButton" mnemonicParsing="false" prefHeight="220.0" prefWidth="300.0" text="Shop" GridPane.halignment="LEFT" GridPane.valignment="TOP">
+                        <Button fx:id="shopButton" mnemonicParsing="false" onAction="#onShopClicked" prefHeight="220.0" prefWidth="300.0" text="Shop" GridPane.halignment="LEFT" GridPane.valignment="TOP">
                            <GridPane.margin>
                               <Insets bottom="30.0" left="30.0" right="15.0" top="30.0" />
                            </GridPane.margin>
@@ -80,7 +79,7 @@
                               <Font size="26.0" />
                            </font>
                         </Button>
-                        <Button fx:id="garageButton" mnemonicParsing="false" prefHeight="220.0" prefWidth="300.0" text="Garage" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.valignment="TOP">
+                        <Button fx:id="garageButton" mnemonicParsing="false" onAction="#onGarageClicked" prefHeight="220.0" prefWidth="300.0" text="Garage" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.valignment="TOP">
                            <GridPane.margin>
                               <Insets bottom="30.0" left="15.0" right="30.0" top="30.0" />
                            </GridPane.margin>
@@ -90,7 +89,7 @@
                         </Button>
                      </children>
                   </GridPane>
-                  <Button fx:id="raceSelectionButton" maxWidth="600.0" mnemonicParsing="false" prefHeight="140.0" text="Race Selection" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.valignment="TOP">
+                  <Button fx:id="raceSelectionButton" maxWidth="600.0" mnemonicParsing="false" onAction="#onRaceSelectionClicked" prefHeight="140.0" text="Race Selection" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.valignment="TOP">
                      <GridPane.margin>
                         <Insets bottom="30.0" left="30.0" right="30.0" />
                      </GridPane.margin>

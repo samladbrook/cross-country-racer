@@ -60,4 +60,18 @@ public class MainMenuScreenController extends ScreenController {
     }
 
 
+    @FXML
+    public void onShopClicked(){
+        getGameEngine().shopScreenWanted();
+    }
+
+    @FXML
+    public void onGarageClicked(){
+        getGameEngine().garageScreenWanted();
+    }
+
+    @FXML
+    public void onRaceSelectionClicked(){
+        getGameEngine().raceSelectionScreenWanted();
+    }
 }
