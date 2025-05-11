@@ -1,8 +1,10 @@
 package seng201.team0.gui;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.Pane;
 import seng201.team0.GameEngine;
 
 public class MainMenuScreenController extends ScreenController {
@@ -41,7 +43,13 @@ public class MainMenuScreenController extends ScreenController {
     @FXML
     private Button raceSelectionButton;
 
+    @FXML
+    private Pane anchorPane;
+
     public void initialize() {
+//        So cursor doesn't immediately go to the name text field
+        Platform.runLater(() -> anchorPane.requestFocus());
+
         shopButton.setOnAction(event -> shopButtonClicked());
         garageButton.setOnAction(event -> garageButtonClicked());
         raceSelectionButton.setOnAction(event -> raceSelectionButtonClicked());
