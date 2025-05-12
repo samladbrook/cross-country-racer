@@ -34,8 +34,8 @@ public class GarageScreenController extends ScreenController {
     private Label seasonLengthLabel;
 
     @FXML
-    private Label bankBalenceLabel;
-
+    private Label bankBalanceLabel;
+    //
     @FXML
     private Button mainMenuButton;
 
