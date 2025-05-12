@@ -20,7 +20,7 @@ public class GameEngine {
     private CarService carService;
     private Route currentRoute;
     private int racesRemaining;
-    private int seasonLength = 5;
+    private int seasonLength;
     private boolean gameOver = false;
     private final ScreenNavigator navigator;
 
@@ -29,7 +29,7 @@ public class GameEngine {
         this.raceService = new RaceService();
         this.carService = new CarService();
         this.raceList = raceService.getRaces();
-        this.racesRemaining = raceList.size();
+        this.racesRemaining = this.seasonLength;
         navigator.launchSetupScreen(this);
     }
 

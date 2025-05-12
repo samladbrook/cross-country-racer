@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+
+<GridPane fx:controller="seng201.team0.gui.MenuBarController"
+          xmlns:fx="http://javafx.com/fxml/1"
+          style="-fx-background-color: #dedede;"
+          prefHeight="40"
+          minHeight="40"
+          maxHeight="Infinity"
+          prefWidth="Infinity">
+    <columnConstraints>
+        <ColumnConstraints prefWidth="100.0" />
+        <ColumnConstraints prefWidth="100.0" />
+        <ColumnConstraints prefWidth="100.0" />
+        <ColumnConstraints prefWidth="100.0" />
+    </columnConstraints>
+    <rowConstraints>
+        <RowConstraints prefHeight="30.0" />
+    </rowConstraints>
+    <children>
+        <Label fx:id="nameLabel" text="Name:" GridPane.columnIndex="0" />
+        <Label fx:id="racesRemainingLabel" text="Races Remaining:" GridPane.columnIndex="1" />
+        <Label fx:id="seasonLengthLabel" text="Season Length:" GridPane.columnIndex="2" />
+        <Label fx:id="balanceLabel" text="Bank Balance:" GridPane.columnIndex="3" />
+    </children>
+</GridPane>

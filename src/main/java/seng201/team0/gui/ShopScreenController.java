@@ -27,6 +27,7 @@ public class ShopScreenController extends ScreenController{
         return "Shop";
     }
 
+    //code for menu bar
     @FXML
     private Label nameLabel;
 
@@ -37,7 +38,8 @@ public class ShopScreenController extends ScreenController{
     private Label seasonLengthLabel;
 
     @FXML
-    private Label bankBalenceLabel;
+    private Label bankBalanceLabel;
+    //
 
     @FXML
     private Button mainMenuButton;
@@ -161,6 +163,9 @@ public class ShopScreenController extends ScreenController{
 
 //        So cursor doesn't immediately go to the name text field
         Platform.runLater(() -> anchorPane.requestFocus());
+
+        //menu bar
+        updateMenuBar(getGameEngine(), nameLabel, racesRemainingLabel, seasonLengthLabel, bankBalanceLabel);
 
         List<Button> carButtons = List.of(car1Button, car2Button, car3Button, car4Button, car5Button, car6Button);
         List<Button> carActionButtons = List.of(car1ActionButton, car2ActionButton, car3ActionButton, car4ActionButton, car5ActionButton, car6ActionButton);

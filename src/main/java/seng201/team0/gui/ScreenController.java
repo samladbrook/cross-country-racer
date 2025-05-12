@@ -1,5 +1,7 @@
 package seng201.team0.gui;
 
+import javafx.fxml.FXML;
+import javafx.scene.control.Label;
 import seng201.team0.GameEngine;
 
 public abstract class ScreenController {
@@ -27,5 +29,18 @@ public abstract class ScreenController {
      */
     protected GameEngine getGameEngine() {
         return gameEngine;
+    }
+
+    protected void updateMenuBar(GameEngine engine,
+                                 Label nameLabel,
+                                 Label racesRemainingLabel,
+                                 Label seasonLengthLabel,
+                                 Label bankBalanceLabel) {
+        //System.out.println(engine.getPlayer().getName());
+        //System.out.println(nameLabel);
+        if (nameLabel != null) nameLabel.setText(engine.getPlayer().getName());
+        if (racesRemainingLabel != null) racesRemainingLabel.setText("Races Left: " + engine.getRacesRemaining());
+        if (seasonLengthLabel != null) seasonLengthLabel.setText("Season Length: " + engine.getSeasonLength());
+        if (bankBalanceLabel != null) bankBalanceLabel.setText("Balance: $" + engine.getPlayer().getBalance());
     }
 }

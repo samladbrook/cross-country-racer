@@ -22,6 +22,7 @@ public class MainMenuScreenController extends ScreenController {
         return "Main Menu";
     }
 
+    //code for menu bar
     @FXML
     private Label nameLabel;
 
@@ -32,7 +33,8 @@ public class MainMenuScreenController extends ScreenController {
     private Label seasonLengthLabel;
 
     @FXML
-    private Label bankBalenceLabel;
+    private Label bankBalanceLabel;
+    //
 
     @FXML
     private Button shopButton;
@@ -49,6 +51,8 @@ public class MainMenuScreenController extends ScreenController {
     public void initialize() {
 //        So cursor doesn't immediately go to the name text field
         Platform.runLater(() -> anchorPane.requestFocus());
+
+        updateMenuBar(getGameEngine(), nameLabel, racesRemainingLabel, seasonLengthLabel, bankBalanceLabel);
 
         shopButton.setOnAction(event -> shopButtonClicked());
         garageButton.setOnAction(event -> garageButtonClicked());
