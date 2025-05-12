@@ -92,10 +92,14 @@ public class GarageScreenController extends ScreenController {
 //            carButtons.get(i).setText(String.valueOf(defaultCarsList.get(buttonIndex).getName()));
 //        }
         for (int i = 0; i < ownedCarsList.size(); i++) {
-            int carIndex = i;
-            carButtons.get(i).setOnAction(event -> onCarButtonClicked(ownedCarsList, carIndex, carButtons));
-            carButtons.get(i).setText(String.valueOf(ownedCarsList.get(carIndex).getName()));
-            carButtons.get(carIndex).setVisible(true);
+            Car car = ownedCarsList.get(i);
+            if(car != null) {
+                int carIndex = i;
+                carButtons.get(i).setOnAction(event -> onCarButtonClicked(ownedCarsList, carIndex, carButtons));
+                carButtons.get(i).setText(String.valueOf(ownedCarsList.get(carIndex).getName()));
+                carButtons.get(carIndex).setVisible(true);
+            }
+
         }
 
     }
