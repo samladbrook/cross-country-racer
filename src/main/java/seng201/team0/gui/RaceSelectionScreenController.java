@@ -126,10 +126,13 @@ public class RaceSelectionScreenController extends ScreenController {
     @FXML
     private ToggleGroup raceGroup;
 
+    @FXML
+    private Label errorMessageLabel;
+
 
     private List<ChoiceBox<Route>> raceChoiceBoxes;
     private Race selectedRace;
-    private List<Race> raceList;
+    private List<Race> raceList = getGameEngine().getRaceService().getRaces();
 
     @FXML
     public void initialize() {
@@ -155,9 +158,30 @@ public class RaceSelectionScreenController extends ScreenController {
 
     }
 
+    @FXML
+    public void race1RadioButtonClicked(){
+        selectedRace = raceList.get(0);
+        System.out.println(selectedRace);
+        raceButton.setText("Race "+selectedRace.getName());
+    }
+    @FXML
+    public void race2RadioButtonClicked(){
+        selectedRace = raceList.get(1);
+        System.out.println(selectedRace);
+
+        raceButton.setText("Race "+selectedRace.getName());
+    }
+    @FXML
+    public void race3RadioButtonClicked(){
+        selectedRace = raceList.get(2);
+        System.out.println(selectedRace);
+
+        raceButton.setText("Race "+selectedRace.getName());
+    }
+
     private void loadGameStats() {
         Player player = getGameEngine().getPlayer();
-        List<Race> raceList = getGameEngine().getRaceService().getRaces();
+        //List<Race> raceList = getGameEngine().getRaceService().getRaces();
 
         nameLabel.setText(player.getName());
         racesRemainingLabel.setText(String.valueOf(getGameEngine().getRacesRemaining()));
@@ -175,28 +199,24 @@ public class RaceSelectionScreenController extends ScreenController {
 
     @FXML
     public void raceButtonClicked() {
-        // Determine selected radio button
-        RadioButton selectedRadio = (RadioButton) raceGroup.getSelectedToggle();
-        if (selectedRadio == null) {
-            //showAlert("Please select a race to continue.");
-            return;
+        if (checkValidInputs()){
+            //getGameEngine().
         }
-
-        int selectedIndex = -1;
-        if (selectedRadio == race1RadioButton) selectedIndex = 0;
-        else if (selectedRadio == race2RadioButton) selectedIndex = 1;
-        else if (selectedRadio == race3RadioButton) selectedIndex = 2;
-
-        selectedRace = raceList.get(selectedIndex);
-        Route selectedRoute = raceChoiceBoxes.get(selectedIndex).getValue();
-
-        getGameEngine().selectRaceAndRoute(selectedRace, selectedRoute);
-        //getGameEngine().startRace();
-
-        // Navigate to next screen (e.g., Race Result or Race Simulation)
-        //getGameEngine().getScreenNavigator().showRaceResultScreen();
     }
 
+    private boolean raceSelected() {
+        return this.selectedRace != null;
+    }
+
+    private boolean checkValidInputs(){
+        if(raceSelected()){
+            return true;
+        }
+        else{
+            errorMessageLabel.setText("Select a Race!");
+            return false;
+        }
+    }
 
     private void setRaceDetails(
             int index,

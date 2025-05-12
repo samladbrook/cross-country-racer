@@ -33,9 +33,7 @@ public class GameEngine {
         navigator.launchSetupScreen(this);
     }
 
-    public void onSetupComplete(){
-        navigator.launchMainScreen(this);
-    }
+
     public void mainMenuScreenWanted() {
         navigator.launchMainScreen(this);
     }
@@ -87,16 +85,12 @@ public class GameEngine {
         Player player = new Player(name, balance, new ArrayList<>(Arrays.asList(ownedCarsList)), difficulty, seasonLength);
         this.seasonLength = getSeasonLength();
         this.player = player;
-        onSetupComplete();
+        mainMenuScreenWanted();
 
     }
 
 
-    public void selectRaceAndRoute(Race race, Route route) {
-        this.currentRace = race;
-        this.currentRoute = route;
-        // Optionally log or reset other state
-    }
+
 }
 
 
