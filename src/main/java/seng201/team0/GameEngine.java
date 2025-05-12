@@ -47,11 +47,18 @@ public class GameEngine {
     public void raceSelectionScreenWanted() {
         navigator.launchRaceSelectionScreen(this);
     }
-//    public void raceProgressScreenWanted() {
-//        navigator.
-//    }
-//    public
+    public void raceProgressScreenWanted() {
+        navigator.launchRaceProgressScreen(this);
+    }
 
+
+    public Route getCurrentRoute() {
+        return currentRoute;
+    }
+
+    public void setCurrentRoute(Route currentRoute) {
+        this.currentRoute = currentRoute;
+    }
 
     public Player getPlayer() {
         return player;
@@ -65,6 +72,13 @@ public class GameEngine {
         return racesRemaining;
     }
 
+    public Race getCurrentRace() {
+        return currentRace;
+    }
+
+    public void setCurrentRace(Race currentRace) {
+        this.currentRace = currentRace;
+    }
 
 
     public void setSeasonLength(int seasonLength) {

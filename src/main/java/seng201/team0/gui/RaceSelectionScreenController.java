@@ -137,6 +137,7 @@ public class RaceSelectionScreenController extends ScreenController {
 
     private List<ChoiceBox<Route>> raceChoiceBoxes;
     private Race selectedRace;
+    private Route selectedRoute;
     private List<Race> raceList = getGameEngine().getRaceService().getRaces();
 
     @FXML
@@ -191,11 +192,6 @@ public class RaceSelectionScreenController extends ScreenController {
     private void loadGameStats() {
         Player player = getGameEngine().getPlayer();
 
-//        nameLabel.setText(player.getName());
-//        racesRemainingLabel.setText(String.valueOf(getGameEngine().getRacesRemaining()));
-//        seasonLengthLabelMenu.setText(String.valueOf(getGameEngine().getSeasonLength()));
-//        bankBalenceLabel.setText("$" + player.getBalance());
-
         setRaceDetails(0, raceList.get(0), raceName1Label, hours1Label, entries1Label, prizeMoney1Label,
                 distance1Label, fuel1Label, difficulty1Label, race1RoutesDropDown);
         setRaceDetails(1, raceList.get(1), raceName2Label, hours2Label, entries2Label, prizeMoney2Label,
@@ -208,7 +204,12 @@ public class RaceSelectionScreenController extends ScreenController {
     @FXML
     public void raceButtonClicked() {
         if (checkValidInputs()){
-            //getGameEngine().
+            if (selectedRoute == null) {
+                selectedRoute = selectedRace.getDefualtRoute();
+            }
+            getGameEngine().setCurrentRace(selectedRace);
+            getGameEngine().setCurrentRoute(selectedRoute);
+            getGameEngine().raceProgressScreenWanted();
         }
     }
 
@@ -260,7 +261,7 @@ public class RaceSelectionScreenController extends ScreenController {
             Label fuelLabel,
             Label difficultyLabel
     ) {
-        Route selectedRoute = routeBox.getValue();
+        selectedRoute = routeBox.getValue();
         if (selectedRoute != null) {
             distanceLabel.setText(selectedRoute.getDistanceKm() + " km");
             fuelLabel.setText(String.valueOf(selectedRoute.getFuelStops()));

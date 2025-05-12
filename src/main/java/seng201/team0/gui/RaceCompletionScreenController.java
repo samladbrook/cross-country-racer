@@ -21,10 +21,10 @@ public class RaceCompletionScreenController extends ScreenController {
     private Label racesRemainingLabel;
 
     @FXML
-    private Label seasonLengthLabelMenu;
+    private Label seasonLengthLabel;
 
     @FXML
-    private Label bankBalenceLabel;
+    private Label bankBalanceLabel;
 
     @FXML
     private Label positionLabel;
@@ -43,4 +43,9 @@ public class RaceCompletionScreenController extends ScreenController {
 
     @FXML
     private Label raceName;
+
+    public void initialize() {
+        updateMenuBar(getGameEngine(), nameLabel, racesRemainingLabel, seasonLengthLabel, bankBalanceLabel);
+
+    }
 }

@@ -30,6 +30,9 @@ public class Race {
     public List<Route> getRoutes() {
         return routes;
     }
+    public Route getDefualtRoute(){
+        return routes.getFirst();
+    }
     public int getNumOpponents() {
         return numOpponents;
     }
