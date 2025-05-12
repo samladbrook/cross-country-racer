@@ -23,6 +23,7 @@ public class GarageScreenController extends ScreenController {
         return "Garage";
     }
 
+    //code for menu bar
     @FXML
     private Label nameLabel;
 
@@ -33,7 +34,8 @@ public class GarageScreenController extends ScreenController {
     private Label seasonLengthLabel;
 
     @FXML
-    private Label bankBalenceLabel;
+    private Label bankBalanceLabel;
+    //
 
     @FXML
     private Button mainMenuButton;
@@ -79,6 +81,10 @@ public class GarageScreenController extends ScreenController {
     public void initialize() {
 
         List<Button> carButtons = List.of(car1Button, car2Button, car3Button, car4Button, car5Button, car6Button);
+
+        //menu bar
+        updateMenuBar(getGameEngine(), nameLabel, racesRemainingLabel, seasonLengthLabel, bankBalanceLabel);
+
 
 //        for (int i; i == 0; i++) {
 //            carButtons.get(i).setOnAction(event -> onCarButtonClicked(carButtons, buttonIndex));
