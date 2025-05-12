@@ -6,6 +6,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
 
@@ -16,44 +17,11 @@
           <ColumnConstraints hgrow="SOMETIMES" maxWidth="600.0" minWidth="10.0" prefWidth="471.891845703125" />
         </columnConstraints>
         <rowConstraints>
-          <RowConstraints maxHeight="196.8581085205078" minHeight="10.0" prefHeight="52.33111572265625" vgrow="SOMETIMES" />
-          <RowConstraints maxHeight="356.46617889404297" minHeight="10.0" prefHeight="347.66888427734375" vgrow="SOMETIMES" />
+          <RowConstraints maxHeight="196.8581085205078" minHeight="10.0" prefHeight="56.5" vgrow="SOMETIMES" />
+          <RowConstraints maxHeight="356.46617889404297" minHeight="10.0" prefHeight="344.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
-            <GridPane style="-fx-background-color: #dedede;">
-              <columnConstraints>
-                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-              </columnConstraints>
-              <rowConstraints>
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-              </rowConstraints>
-               <children>
-                  <Label fx:id="nameLabel" text="Name">
-                     <GridPane.margin>
-                        <Insets left="5.0" />
-                     </GridPane.margin>
-                  </Label>
-                  <Label fx:id="racesRemainingLabel" text="Races Remaining:" GridPane.columnIndex="1">
-                     <GridPane.margin>
-                        <Insets left="5.0" />
-                     </GridPane.margin>
-                  </Label>
-                  <Label fx:id="seasonLengthLabel" text="Season Length:" GridPane.columnIndex="2">
-                     <GridPane.margin>
-                        <Insets left="5.0" />
-                     </GridPane.margin>
-                  </Label>
-                  <Label fx:id="bankBalenceLabel" text="Bank Balance:" GridPane.columnIndex="3">
-                     <GridPane.margin>
-                        <Insets left="5.0" />
-                     </GridPane.margin>
-                  </Label>
-               </children>
-            </GridPane>
-            <GridPane GridPane.rowIndex="1">
+            <GridPane prefWidth="600.0" GridPane.rowIndex="1">
               <columnConstraints>
                 <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
               </columnConstraints>
@@ -99,6 +67,33 @@
                   </Button>
                </children>
             </GridPane>
+            <HBox fx:id="menuBarHBox" prefHeight="64.0" prefWidth="600.0" spacing="65.0" style="-fx-background-color: dedede;">
+               <children>
+                  <Label fx:id="nameLabel" text="Label">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="racesRemainingLabel" text="Label">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="seasonLengthLabel" text="Label">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="bankBalanceLabel" text="Label">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+               </children>
+               <padding>
+                  <Insets left="7.0" top="17.0" />
+               </padding>
+            </HBox>
          </children>
       </GridPane>
    </children>
