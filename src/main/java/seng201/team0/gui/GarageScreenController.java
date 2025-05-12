@@ -76,18 +76,32 @@ public class GarageScreenController extends ScreenController {
         getGameEngine().mainMenuScreenWanted();
     }
 
+    private List<Car> ownedCarsList = getGameEngine().getPlayer().getOwnedCarsList();
+
     public void initialize() {
 
         List<Button> carButtons = List.of(car1Button, car2Button, car3Button, car4Button, car5Button, car6Button);
 
-//        for (int i; i == 0; i++) {
-//            carButtons.get(i).setOnAction(event -> onCarButtonClicked(carButtons, buttonIndex));
-//            carButtons.get(i).setText(String.valueOf(defaultCarsList.get(buttonIndex).getName()));
-//        }
+        for (int i = 0; i < ownedCarsList.size(); i++) {
+            int carIndex = i;
+            carButtons.get(i).setOnAction(event -> onCarButtonClicked(ownedCarsList, carIndex, carButtons));
+            carButtons.get(i).setText(String.valueOf(ownedCarsList.get(carIndex).getName()));
+            carButtons.get(carIndex).setVisible(true);
+        }
 
     }
 
-    public void onCarButtonClicked(List<Button> carButtons, int buttonIndex) {
-//        updateParts();
+    public void onCarButtonClicked(List<Car> ownedCarsList, int carIndex, List<Button> carButtons) {
+//        Clicking change button look????
+//        Would be here
+        updateParts(ownedCarsList, carIndex);
+
+    }
+
+    public void updateParts(List<Car> ownedCarsList, int carIndex) {
+        Car selectedCar = ownedCarsList.get(carIndex);
+        selectedPartsLabel.setText("Selected parts for " + selectedCar.getName() + ":");
+
+
     }
 }
