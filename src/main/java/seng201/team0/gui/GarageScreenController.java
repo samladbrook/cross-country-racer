@@ -5,6 +5,9 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import seng201.team0.GameEngine;
+import seng201.team0.models.Car;
+
+import java.util.List;
 
 public class GarageScreenController extends ScreenController {
     public GarageScreenController(GameEngine gameEngine) {
@@ -67,4 +70,24 @@ public class GarageScreenController extends ScreenController {
 
     @FXML
     private Button currentCarButton;
+
+    @FXML
+    public void onMainMenuClicked() {
+        getGameEngine().mainMenuScreenWanted();
+    }
+
+    public void initialize() {
+
+        List<Button> carButtons = List.of(car1Button, car2Button, car3Button, car4Button, car5Button, car6Button);
+
+//        for (int i; i == 0; i++) {
+//            carButtons.get(i).setOnAction(event -> onCarButtonClicked(carButtons, buttonIndex));
+//            carButtons.get(i).setText(String.valueOf(defaultCarsList.get(buttonIndex).getName()));
+//        }
+
+    }
+
+    public void onCarButtonClicked(List<Button> carButtons, int buttonIndex) {
+//        updateParts();
+    }
 }

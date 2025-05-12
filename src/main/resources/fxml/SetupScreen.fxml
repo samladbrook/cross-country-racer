@@ -204,7 +204,7 @@
                         <Label fx:id="reliabilityLabel" text="Reliability:" GridPane.rowIndex="3" />
                         <Label fx:id="fuelLabel" text="Fuel:" GridPane.rowIndex="4" />
                         <Label fx:id="costLabel" text="Cost:" GridPane.rowIndex="5" />
-                        <Label fx:id="upgradesLabel" text="Upgrades:" GridPane.rowIndex="6">
+                        <Label fx:id="upgradesLabel" text="Tuning Parts Installed: None" GridPane.rowIndex="6">
                            <GridPane.margin>
                               <Insets bottom="6.0" />
                            </GridPane.margin>

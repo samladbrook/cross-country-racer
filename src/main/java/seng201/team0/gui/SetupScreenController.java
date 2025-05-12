@@ -86,9 +86,6 @@ public class SetupScreenController extends ScreenController {
     private Label costLabel;
 
     @FXML
-    private Label upgradesLabel;
-
-    @FXML
     private Label statisticsLabel;
 
     @FXML
@@ -156,7 +153,6 @@ public class SetupScreenController extends ScreenController {
         this.reliabilityLabel.setText("Reliability: " + car.getReliability());
         this.fuelLabel.setText("Fuel: " + car.getFuel());
         this.costLabel.setText("Cost: " + car.getCost());
-        this.upgradesLabel.setText("Parts: " + car.getPartsList());
     }
 
     public void onSelectedCarButtonClicked(List<Button> selectedCarButtons, int CarIndex) {
@@ -184,9 +180,6 @@ public class SetupScreenController extends ScreenController {
         if (!checkValidName()) {
             errorMessageLabel.setText("Invalid Name!");
             return false;
-        } else if (!checkValidCars()) {
-            errorMessageLabel.setText("Select 3 Cars!");
-            return false;
         } else if (!checkDifficultySet()) {
             errorMessageLabel.setText("Select a Difficulty!");
             return false;
@@ -198,15 +191,6 @@ public class SetupScreenController extends ScreenController {
         int nameCharacters = this.nameTextField.getText().length();
         return nameCharacters >= 3 && nameCharacters <= 15;
 
-    }
-
-    public boolean checkValidCars() {
-        for (Car car :selectedCars) {
-            if (car == null) {
-                return false;
-            }
-        }
-        return true;
     }
 
     public boolean checkDifficultySet() {
