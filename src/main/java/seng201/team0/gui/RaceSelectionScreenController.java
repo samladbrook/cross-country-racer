@@ -1,13 +1,19 @@
 package seng201.team0.gui;
 
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.control.*;
+import javafx.scene.layout.Pane;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.StackPane;
 import seng201.team0.GameEngine;
 import seng201.team0.models.Difficulty;
 import seng201.team0.models.Player;
 import seng201.team0.models.Race;
 import seng201.team0.models.Route;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -34,10 +40,10 @@ public class RaceSelectionScreenController extends ScreenController {
     private Label racesRemainingLabel;
 
     @FXML
-    private Label seasonLengthLabelMenu;
+    private Label seasonLengthLabel;
 
     @FXML
-    private Label bankBalenceLabel;
+    private Label bankBalanceLabel;
 
     @FXML
     private Label raceName1Label;
@@ -129,15 +135,16 @@ public class RaceSelectionScreenController extends ScreenController {
     @FXML
     private Label errorMessageLabel;
 
-
     private List<ChoiceBox<Route>> raceChoiceBoxes;
     private Race selectedRace;
     private List<Race> raceList = getGameEngine().getRaceService().getRaces();
 
     @FXML
     public void initialize() {
+        updateMenuBar(getGameEngine(), nameLabel, racesRemainingLabel, seasonLengthLabel, bankBalanceLabel);
         raceChoiceBoxes = List.of(race1RoutesDropDown, race2RoutesDropDown, race3RoutesDropDown);
         loadGameStats();
+
 
         race1RoutesDropDown.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
             routeChoiceBoxChanged(race1RoutesDropDown, distance1Label, fuel1Label, difficulty1Label);
@@ -157,6 +164,8 @@ public class RaceSelectionScreenController extends ScreenController {
         race3RadioButton.setToggleGroup(raceGroup);
 
     }
+
+
 
     @FXML
     public void race1RadioButtonClicked(){
@@ -181,12 +190,11 @@ public class RaceSelectionScreenController extends ScreenController {
 
     private void loadGameStats() {
         Player player = getGameEngine().getPlayer();
-        //List<Race> raceList = getGameEngine().getRaceService().getRaces();
 
-        nameLabel.setText(player.getName());
-        racesRemainingLabel.setText(String.valueOf(getGameEngine().getRacesRemaining()));
-        seasonLengthLabelMenu.setText(String.valueOf(getGameEngine().getSeasonLength()));
-        bankBalenceLabel.setText("$" + player.getBalance());
+//        nameLabel.setText(player.getName());
+//        racesRemainingLabel.setText(String.valueOf(getGameEngine().getRacesRemaining()));
+//        seasonLengthLabelMenu.setText(String.valueOf(getGameEngine().getSeasonLength()));
+//        bankBalenceLabel.setText("$" + player.getBalance());
 
         setRaceDetails(0, raceList.get(0), raceName1Label, hours1Label, entries1Label, prizeMoney1Label,
                 distance1Label, fuel1Label, difficulty1Label, race1RoutesDropDown);

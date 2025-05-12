@@ -8,6 +8,7 @@
 <?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
 
@@ -310,6 +311,34 @@
             </Label>
          </children>
       </GridPane>
+      <HBox fx:id="menuBarHBox" prefHeight="100.0" prefWidth="200.0" spacing="65.0" style="-fx-background-color: dedede;">
+         <children>
+            <Label fx:id="nameLabel" text="Label">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <Label fx:id="racesRemainingLabel" text="Label">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <Label fx:id="seasonLengthLabel" text="Label">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <Label fx:id="bankBalanceLabel" text="Label">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+         </children>
+         <padding>
+            <Insets left="7.0" top="17.0" />
+         </padding>
+      </HBox>
+      <!--
       <GridPane style="-fx-background-color: #dedede;">
          <columnConstraints>
             <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -343,5 +372,6 @@
             </Label>
          </children>
       </GridPane>
+      -->
    </children>
 </GridPane>
