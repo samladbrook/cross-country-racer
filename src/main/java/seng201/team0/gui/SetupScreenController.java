@@ -180,11 +180,15 @@ public class SetupScreenController extends ScreenController {
         if (!checkValidName()) {
             errorMessageLabel.setText("Invalid Name!");
             return false;
+        } else if (!checkValidCars()) {
+            errorMessageLabel.setText("Select at Least 1 Car!");
+            return false;
         } else if (!checkDifficultySet()) {
             errorMessageLabel.setText("Select a Difficulty!");
             return false;
         }
         return true;
+
     }
 
     public boolean checkValidName() {
@@ -192,6 +196,17 @@ public class SetupScreenController extends ScreenController {
         return nameCharacters >= 3 && nameCharacters <= 15;
 
     }
+
+    public boolean checkValidCars() {
+        int nullCount = 0;
+        for (Car car :selectedCars) {
+            if (car == null) {
+                nullCount += 1;
+            }
+        }
+        return nullCount < 3;
+    }
+
 
     public boolean checkDifficultySet() {
         return this.selectedDifficulty != null;

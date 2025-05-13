@@ -11,6 +11,7 @@ public class Player {
     private List<Car> ownedCarsList;
     private Difficulty difficulty;
     private int racesRemaining;
+    private Car currentSelectedCar;
 
     public Player(String name, int balance, List<Car> ownedCarsList, Difficulty difficulty, int racesRemaining) {
         this.name = name;
@@ -18,6 +19,9 @@ public class Player {
         this.ownedCarsList = ownedCarsList;
         this.difficulty = difficulty;
         this.racesRemaining = racesRemaining;
+        System.out.println(ownedCarsList);
+        this.currentSelectedCar = getDefaultSelectedCar();
+        System.out.println(currentSelectedCar);
     }
 
     public String getName() {
@@ -43,6 +47,18 @@ public class Player {
 
     public void setDifficulty(Difficulty difficulty) {
         this.difficulty = difficulty;
+    }
+
+    public Car getCurrentSelectedCar() { return this.currentSelectedCar; }
+
+    public Car getDefaultSelectedCar() {
+        for (Car car : ownedCarsList) {
+            if (car != null) {
+                return car;
+            }
+        }
+//        This case will never reach
+        return ownedCarsList.getFirst();
     }
 
     public void addPurchasedCar(List<Car> defaultCarsList, int carIndex) {
