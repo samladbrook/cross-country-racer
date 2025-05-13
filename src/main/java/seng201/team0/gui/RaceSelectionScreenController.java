@@ -138,7 +138,7 @@ public class RaceSelectionScreenController extends ScreenController {
     private List<ChoiceBox<Route>> raceChoiceBoxes;
     private Race selectedRace;
     private Route selectedRoute;
-    private List<Race> raceList = getGameEngine().getRaceService().getRaces();
+    private List<Race> raceList = getGameEngine().getRaceService().getVisibleRaces();
 
     @FXML
     public void initialize() {

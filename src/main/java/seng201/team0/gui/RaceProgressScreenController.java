@@ -1,6 +1,7 @@
 package seng201.team0.gui;
 
 import javafx.animation.KeyFrame;
+import javafx.animation.PauseTransition;
 import javafx.animation.Timeline;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -9,6 +10,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
 import javafx.util.Duration;
 import seng201.team0.GameEngine;
+import seng201.team0.models.Car;
 import seng201.team0.models.Race;
 import seng201.team0.models.Route;
 import javafx.scene.control.Button;
@@ -55,6 +57,7 @@ public class RaceProgressScreenController extends ScreenController {
     private Route currentRoute;
     private Race currentRace;
     private Set<Integer> triggeredStops = new HashSet<>();
+    private Car currentCar;
 
     private double raceDurationSeconds; // computed
     private double currentProgress = 0.0;
@@ -63,6 +66,7 @@ public class RaceProgressScreenController extends ScreenController {
         updateMenuBar(getGameEngine(), nameLabel, racesRemainingLabel, seasonLengthLabel, bankBalanceLabel);
         currentRoute = getGameEngine().getCurrentRoute();
         currentRace = getGameEngine().getCurrentRace();
+        currentCar = getGameEngine().getPlayer().getCurrentSelectedCar();
         fuelStops = currentRoute.getFuelStops();
         getRaceTimeDuration();
         startRace();
@@ -71,8 +75,10 @@ public class RaceProgressScreenController extends ScreenController {
     public void getRaceTimeDuration(){
         routeDistance = currentRoute.getDistanceKm();
         fuelStops = currentRoute.getFuelStops();
-        //carSpeed = getGameEngine()
-        carSpeed = 100;
+        String carSpeedString = getGameEngine().getPlayer().getCurrentSelectedCar().getSpeed();
+        System.out.println(carSpeedString);
+        //double carSpeed = Double.parseDouble(carSpeedString);
+        carSpeed = 1000;
         raceDurationSeconds = routeDistance / carSpeed * 3600;
     }
 
@@ -83,10 +89,11 @@ public class RaceProgressScreenController extends ScreenController {
 
         raceTimeline = new Timeline(new KeyFrame(Duration.seconds(0.1), e -> {
             System.out.println("Race progress: " + currentProgress);
-            double delta = 1 / raceDurationSeconds;
-            currentProgress += delta;
+            double change = 1 / raceDurationSeconds;
+            currentProgress += change;
 
             checkFuelStopTriggers(currentProgress);
+            maybeTriggerRandomEvent();
             if (currentProgress >= 1.0) {
                 raceProgressBar.setProgress(1.0);
                 raceTimeline.stop();
@@ -100,7 +107,15 @@ public class RaceProgressScreenController extends ScreenController {
         raceTimeline.play();  // <-- this is what was missing
     }
 
+    private void maybeTriggerRandomEvent() {
+    }
+
     private void endRace() {
+        System.out.println("Ending Race");
+        raceTimeline.stop();
+        PauseTransition pause = new PauseTransition(Duration.seconds(5));
+        pause.setOnFinished(event -> getGameEngine().raceCompletionScreenWanted());
+        pause.play();
     }
 
 

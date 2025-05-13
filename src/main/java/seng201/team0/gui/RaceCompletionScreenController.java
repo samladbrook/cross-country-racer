@@ -5,6 +5,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import seng201.team0.GameEngine;
 
+import java.awt.event.ActionEvent;
+
 public class RaceCompletionScreenController extends ScreenController {
     public RaceCompletionScreenController(GameEngine gameEngine) {
         super(gameEngine);
@@ -46,6 +48,12 @@ public class RaceCompletionScreenController extends ScreenController {
 
     public void initialize() {
         updateMenuBar(getGameEngine(), nameLabel, racesRemainingLabel, seasonLengthLabel, bankBalanceLabel);
+        mainMenuButton.setOnAction(event -> mainMenuButtonClicked());
 
+    }
+
+    @FXML
+    public void mainMenuButtonClicked() {
+        getGameEngine().mainMenuScreenWanted();
     }
 }
