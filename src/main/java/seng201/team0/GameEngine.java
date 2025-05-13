@@ -45,10 +45,15 @@ public class GameEngine {
         navigator.launchGarageScreen(this);
     }
     public void raceSelectionScreenWanted() {
+        getRaceService().initRaces();
         navigator.launchRaceSelectionScreen(this);
     }
     public void raceProgressScreenWanted() {
         navigator.launchRaceProgressScreen(this);
+    }
+    public void raceCompletionScreenWanted() {
+        getRaceService().rotateRace(getCurrentRace());
+        navigator.launchRaceCompletionScreen(this);
     }
 
 
