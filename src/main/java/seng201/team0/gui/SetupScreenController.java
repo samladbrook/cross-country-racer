@@ -10,6 +10,7 @@ import seng201.team0.models.Difficulty;
 import seng201.team0.services.CarService;
 import seng201.team0.services.RaceService;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -97,7 +98,8 @@ public class SetupScreenController extends ScreenController {
     @FXML
     public void onContinueClicked() {
         if (checkValidInputs()) {
-            getGameEngine().startNewGame(this.nameTextField.getText(), 100, selectedCars, this.selectedDifficulty);
+            ArrayList<Car> cleanCarsList = cleanSelectedCarsList(this.selectedCars);
+            getGameEngine().startNewGame(this.nameTextField.getText(), 100, cleanCarsList, this.selectedDifficulty);
         }
     }
 
@@ -207,9 +209,18 @@ public class SetupScreenController extends ScreenController {
         return nullCount < 3;
     }
 
-
     public boolean checkDifficultySet() {
         return this.selectedDifficulty != null;
+    }
+
+    public ArrayList<Car> cleanSelectedCarsList(Car[] selectedCars) {
+        ArrayList<Car> cleanCarsList = new ArrayList<Car>();
+        for (Car car : selectedCars) {
+            if (car != null) {
+                cleanCarsList.add(car);
+            }
+        }
+        return cleanCarsList;
     }
 
 }

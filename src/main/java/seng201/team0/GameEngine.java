@@ -94,9 +94,9 @@ public class GameEngine {
         return seasonLength;
     }
 
-    public void startNewGame(String name, int balance, Car[] ownedCarsList, Difficulty difficulty){
+    public void startNewGame(String name, int balance, ArrayList<Car> ownedCarsList, Difficulty difficulty){
         this.difficulty = difficulty;
-        Player player = new Player(name, balance, new ArrayList<>(Arrays.asList(ownedCarsList)), difficulty, seasonLength);
+        Player player = new Player(name, balance, ownedCarsList, difficulty, seasonLength);
         this.seasonLength = getSeasonLength();
         this.player = player;
         mainMenuScreenWanted();

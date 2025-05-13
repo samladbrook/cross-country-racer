@@ -8,6 +8,7 @@ import seng201.team0.GameEngine;
 import seng201.team0.models.Car;
 
 import java.util.List;
+import java.util.stream.StreamSupport;
 
 public class GarageScreenController extends ScreenController {
     public GarageScreenController(GameEngine gameEngine) {
@@ -79,42 +80,47 @@ public class GarageScreenController extends ScreenController {
 
     private List<Car> ownedCarsList = getGameEngine().getPlayer().getOwnedCarsList();
 
+    private int selectedCarIndex;
+
     public void initialize() {
 
         List<Button> carButtons = List.of(car1Button, car2Button, car3Button, car4Button, car5Button, car6Button);
 
+        currentCarButton.setText(getGameEngine().getPlayer().getCurrentSelectedCar().getName());
+        currentCarButton.setOnAction(event -> onCarButtonClicked(ownedCarsList, 0, carButtons));
+
         //menu bar
         updateMenuBar(getGameEngine(), nameLabel, racesRemainingLabel, seasonLengthLabel, bankBalanceLabel);
 
-
-//        for (int i; i == 0; i++) {
-//            carButtons.get(i).setOnAction(event -> onCarButtonClicked(carButtons, buttonIndex));
-//            carButtons.get(i).setText(String.valueOf(defaultCarsList.get(buttonIndex).getName()));
-//        }
         for (int i = 0; i < ownedCarsList.size(); i++) {
             Car car = ownedCarsList.get(i);
-            if(car != null) {
-                int carIndex = i;
-                carButtons.get(i).setOnAction(event -> onCarButtonClicked(ownedCarsList, carIndex, carButtons));
-                carButtons.get(i).setText(String.valueOf(ownedCarsList.get(carIndex).getName()));
-                carButtons.get(carIndex).setVisible(true);
-            }
+            int carIndex = i;
+            carButtons.get(i).setOnAction(event -> onCarButtonClicked(ownedCarsList, carIndex, carButtons));
+            carButtons.get(i).setText(String.valueOf(ownedCarsList.get(carIndex).getName()));
+            carButtons.get(carIndex).setVisible(true);
 
         }
+
+        currentCarButton.setOnAction(event -> onSelectedCarButtonClicked(this.selectedCarIndex));
 
     }
 
     public void onCarButtonClicked(List<Car> ownedCarsList, int carIndex, List<Button> carButtons) {
 //        Clicking change button look????
 //        Would be here
+        this.selectedCarIndex = carIndex;
         updateParts(ownedCarsList, carIndex);
 
+    }
+
+    public void onSelectedCarButtonClicked(int carIndex) {
+        currentCarButton.setText(ownedCarsList.get(carIndex).getName());
+        getGameEngine().getPlayer().setCurrentSelectedCar(ownedCarsList.get(carIndex));
     }
 
     public void updateParts(List<Car> ownedCarsList, int carIndex) {
         Car selectedCar = ownedCarsList.get(carIndex);
         selectedPartsLabel.setText("Selected parts for " + selectedCar.getName() + ":");
-
 
     }
 }

@@ -1,5 +1,6 @@
 package seng201.team0.models;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import seng201.team0.gui.ScreenController;
@@ -8,20 +9,18 @@ public class Player {
 
     private String name;
     private int balance;
-    private List<Car> ownedCarsList;
+    private ArrayList<Car> ownedCarsList;
     private Difficulty difficulty;
     private int racesRemaining;
     private Car currentSelectedCar;
 
-    public Player(String name, int balance, List<Car> ownedCarsList, Difficulty difficulty, int racesRemaining) {
+    public Player(String name, int balance, ArrayList<Car> ownedCarsList, Difficulty difficulty, int racesRemaining) {
         this.name = name;
         this.balance = balance;
         this.ownedCarsList = ownedCarsList;
         this.difficulty = difficulty;
         this.racesRemaining = racesRemaining;
-        System.out.println(ownedCarsList);
-        this.currentSelectedCar = getDefaultSelectedCar();
-        System.out.println(currentSelectedCar);
+        this.currentSelectedCar = ownedCarsList.getFirst();
     }
 
     public String getName() {
@@ -49,17 +48,26 @@ public class Player {
         this.difficulty = difficulty;
     }
 
-    public Car getCurrentSelectedCar() { return this.currentSelectedCar; }
+    public void setCurrentSelectedCar(Car currentSelectedCar) {
+        this.currentSelectedCar = currentSelectedCar;
+    }
 
-    public Car getDefaultSelectedCar() {
-        for (Car car : ownedCarsList) {
-            if (car != null) {
-                return car;
-            }
+    public Car getCurrentSelectedCar() {
+        if (ownedCarsList.contains(currentSelectedCar)) {
+            return currentSelectedCar;
         }
-//        This case will never reach
         return ownedCarsList.getFirst();
     }
+
+//    public Car getDefaultSelectedCar() {
+//        for (Car car : ownedCarsList) {
+//            if (car != null) {
+//                return car;
+//            }
+//        }
+////        This case will never reach
+//        return ownedCarsList.getFirst();
+//    }
 
     public void addPurchasedCar(List<Car> defaultCarsList, int carIndex) {
         Car purchasedCar = defaultCarsList.get(carIndex);
