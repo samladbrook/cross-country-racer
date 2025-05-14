@@ -108,6 +108,7 @@ public class RaceProgressScreenController extends ScreenController {
     }
 
     private void maybeTriggerRandomEvent() {
+        //0.07% chance should result in around one every 2-3
     }
 
     private void endRace() {
@@ -118,7 +119,10 @@ public class RaceProgressScreenController extends ScreenController {
         pause.play();
     }
 
-
+    private double getPlayerScore(){
+        //(Double.parseDouble(currentCar.getSpeed()) * 0.5 + currentCar.getHandling())
+        return 0.0;
+    }
 
     private List<Double> fuelStops(){
         List<Double> stopPoints = new ArrayList<>();
