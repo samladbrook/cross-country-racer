@@ -9,8 +9,6 @@ public class Car {
 
     private String name;
     private String speed;
-    private PartQuality handling;
-    private PartQuality reliability;
     private int fuel;
     private int cost;
     private Map<PartType, Part> parts;
@@ -39,21 +37,8 @@ public class Car {
     public String getSpeed() {
         return speed;
     }
-
     public void setSpeed(String speed) {
         this.speed = speed;
-    }
-    public PartQuality getHandling() {
-        return handling;
-    }
-    public void setHandling(PartQuality handling) {
-        this.handling = handling;
-    }
-    public PartQuality getReliability() {
-        return reliability;
-    }
-    public void setReliability(PartQuality reliability) {
-        this.reliability = reliability;
     }
     public int getFuel() {
         return fuel;
@@ -69,5 +54,13 @@ public class Car {
     }
     public Part getPart(PartType type) {
         return parts.get(type);
+    }
+
+    public PartQuality getHandling() {
+        return getPart(PartType.BRAKES).getCurrentQuality();
+    }
+
+    public PartQuality getReliability() {
+        return getPart(PartType.ENGINE).getCurrentQuality();
     }
 }

@@ -9,8 +9,10 @@ import javafx.scene.control.Tab;
 import javafx.scene.layout.Pane;
 import seng201.team0.GameEngine;
 import seng201.team0.models.Car;
+import seng201.team0.models.PartType;
 
 import java.util.List;
+import java.util.Map;
 
 public class ShopScreenController extends ScreenController{
     public ShopScreenController(GameEngine gameEngine) {
@@ -200,8 +202,14 @@ public class ShopScreenController extends ScreenController{
     }
 
     public void updateParts(Car car) {
-        System.out.println(car);
+//        System.out.println(car);
 //        tiresOkCheckBox.setText("Owned");
+//        brakesOkCheckBox.setText(car.getPart(PartType.BRAKES).g + " ($" + car.getHandling().getPrice() + ")");
+        brakesGoodCheckBox.setText(car.getHandling().getName() + " ($" + car.getHandling().getPrice() + ")");
+        brakesGreatCheckBox.setText(car.getHandling().getName() + " ($" + car.getHandling().getPrice() + ")");
+        List<CheckBox> brakesCheckBoxs = List.of(brakesOkCheckBox, brakesGoodCheckBox, brakesGreatCheckBox);
+
+//        Map<>
     }
 
     public void onCarActionButtonClicked(List<Button> carButtons, int carIndex) {
@@ -229,8 +237,8 @@ public class ShopScreenController extends ScreenController{
         this.statisticsLabel.setText(car.getName() + " Statistics:");
         this.priceLabel.setText("Price: " + car.getCost());
         this.speedLabel.setText("Speed: " + car.getSpeed() + "kph");
-        this.handlingLabel.setText("Handling: " + car.getHandling());
-        this.reliabilityLabel.setText("Reliability: " + car.getReliability());
+        this.handlingLabel.setText("Handling: " + car.getHandling().getName());
+        this.reliabilityLabel.setText("Reliability: " + car.getReliability().getName());
         this.fuelLabel.setText("Fuel: " + car.getFuel());
     }
 

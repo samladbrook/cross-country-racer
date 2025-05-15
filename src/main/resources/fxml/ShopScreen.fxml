@@ -299,6 +299,21 @@
                                                          <GridPane.margin>
                                                             <Insets bottom="10.0" />
                                                          </GridPane.margin></CheckBox>
+                                                      <Label fx:id="priceLabel131" text="(Owned)" GridPane.halignment="RIGHT">
+                                                         <GridPane.margin>
+                                                            <Insets right="10.0" />
+                                                         </GridPane.margin>
+                                                      </Label>
+                                                      <Label fx:id="priceLabel1211" text="(Owned)" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
+                                                         <GridPane.margin>
+                                                            <Insets right="10.0" />
+                                                         </GridPane.margin>
+                                                      </Label>
+                                                      <Label fx:id="priceLabel1111" text="(Owned)" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
+                                                         <GridPane.margin>
+                                                            <Insets right="10.0" />
+                                                         </GridPane.margin>
+                                                      </Label>
                                                    </children>
                                                 </GridPane>
                                              </children>
@@ -334,6 +349,21 @@
                                                          <GridPane.margin>
                                                             <Insets bottom="10.0" />
                                                          </GridPane.margin></CheckBox>
+                                                      <Label fx:id="priceLabel13" text="(Owned)" GridPane.halignment="RIGHT">
+                                                         <GridPane.margin>
+                                                            <Insets right="10.0" />
+                                                         </GridPane.margin>
+                                                      </Label>
+                                                      <Label fx:id="priceLabel121" text="(Owned)" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
+                                                         <GridPane.margin>
+                                                            <Insets right="10.0" />
+                                                         </GridPane.margin>
+                                                      </Label>
+                                                      <Label fx:id="priceLabel111" text="(Owned)" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
+                                                         <GridPane.margin>
+                                                            <Insets right="10.0" />
+                                                         </GridPane.margin>
+                                                      </Label>
                                                    </children>
                                                 </GridPane>
                                              </children>
@@ -369,6 +399,21 @@
                                                          <GridPane.margin>
                                                             <Insets bottom="10.0" />
                                                          </GridPane.margin></CheckBox>
+                                                      <Label fx:id="priceLabel1" text="(Owned)" GridPane.halignment="RIGHT">
+                                                         <GridPane.margin>
+                                                            <Insets right="10.0" />
+                                                         </GridPane.margin>
+                                                      </Label>
+                                                      <Label fx:id="priceLabel11" layoutX="205.0" layoutY="15.0" text="(Owned)" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
+                                                         <GridPane.margin>
+                                                            <Insets right="10.0" />
+                                                         </GridPane.margin>
+                                                      </Label>
+                                                      <Label fx:id="priceLabel12" layoutX="205.0" layoutY="15.0" text="(Owned)" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
+                                                         <GridPane.margin>
+                                                            <Insets right="10.0" />
+                                                         </GridPane.margin>
+                                                      </Label>
                                                    </children>
                                                 </GridPane>
                                              </children>

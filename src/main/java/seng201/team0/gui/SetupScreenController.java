@@ -7,6 +7,7 @@ import javafx.scene.layout.AnchorPane;
 import seng201.team0.GameEngine;
 import seng201.team0.models.Car;
 import seng201.team0.models.Difficulty;
+import seng201.team0.models.PartType;
 import seng201.team0.services.CarService;
 import seng201.team0.services.RaceService;
 
@@ -151,8 +152,8 @@ public class SetupScreenController extends ScreenController {
     public void updateStats(Car car) {
         this.statisticsLabel.setText(car.getName() + " Statistics:");
         this.speedLabel.setText("Speed: " + car.getSpeed() + "kph");
-        this.handlingLabel.setText("Handling: " + car.getHandling());
-        this.reliabilityLabel.setText("Reliability: " + car.getReliability());
+        this.handlingLabel.setText("Handling: " + car.getHandling().getName());
+        this.reliabilityLabel.setText("Reliability: " + car.getReliability().getName());
         this.fuelLabel.setText("Fuel: " + car.getFuel());
         this.costLabel.setText("Cost: " + car.getCost());
     }
