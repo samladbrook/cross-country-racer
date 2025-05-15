@@ -158,14 +158,14 @@
                                           <Insets left="10.0" right="10.0" />
                                        </GridPane.margin>
                                     </ChoiceBox>
-                                    <ChoiceBox fx:id="suspensionChoiceBox" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                    <ChoiceBox fx:id="engineChoiceBox" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
                                        <GridPane.margin>
                                           <Insets left="10.0" right="10.0" />
                                        </GridPane.margin>
                                     </ChoiceBox>
                                     <Label text="Tires:" />
                                     <Label text="Brakes:" GridPane.rowIndex="1" />
-                                    <Label text="Suspension:" GridPane.rowIndex="2" />
+                                    <Label text="Engine:" GridPane.rowIndex="2" />
                                  </children>
                               </GridPane>
                            </children>

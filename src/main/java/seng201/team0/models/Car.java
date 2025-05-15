@@ -1,25 +1,33 @@
 package seng201.team0.models;
 
 import java.util.Arrays;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 
 public class Car {
 
     private String name;
     private String speed;
-    private String handling;
-    private String reliability;
+    private PartQuality handling;
+    private PartQuality reliability;
     private int fuel;
     private int cost;
-    private List<Boolean> partsList = Arrays.asList(false, false, false);
+    private Map<PartType, Part> parts;
+//    private List<Boolean> partsList = Arrays.asList(false, false, false);
 
-    public Car(String name , String speed, String handling, String reliability, int fuel, int cost) {
+    public Car(String name , String speed, int fuel, int cost) {
         this.name = name;
         this.speed = speed;
-        this.handling = handling;
-        this.reliability = reliability;
         this.fuel = fuel;
         this.cost = cost;
+
+        this.parts = new EnumMap<>(PartType.class);
+
+        for (PartType type : PartType.values()) {
+            parts.put(type, new Part(type));
+        }
+
     }
 
     public String getName() {
@@ -35,16 +43,16 @@ public class Car {
     public void setSpeed(String speed) {
         this.speed = speed;
     }
-    public String getHandling() {
+    public PartQuality getHandling() {
         return handling;
     }
-    public void setHandling(String handling) {
+    public void setHandling(PartQuality handling) {
         this.handling = handling;
     }
-    public String getReliability() {
+    public PartQuality getReliability() {
         return reliability;
     }
-    public void setReliability(String reliability) {
+    public void setReliability(PartQuality reliability) {
         this.reliability = reliability;
     }
     public int getFuel() {
@@ -59,10 +67,7 @@ public class Car {
     public void setCost(int cost) {
         this.cost = cost;
     }
-    public List<Boolean> getPartsList() {
-        return partsList;
-    }
-    public void setPartsList(List<Boolean> partsList) {
-        this.partsList = partsList;
+    public Part getPart(PartType type) {
+        return parts.get(type);
     }
 }

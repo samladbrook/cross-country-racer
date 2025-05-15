@@ -1,18 +1,26 @@
 package seng201.team0.models;
 
 public enum PartQuality {
-    OK(1),
-    GOOD(2),
-    GREAT(3);
+    OK(0, 0, 2),
+    GOOD(1, 15, 4),
+    GREAT(2, 25, 6);
 
     private final int value;
+    private int cost;
+    private int qualityMeasure;
 
-    PartQuality(int value) {
+    PartQuality(int value, int cost, int qualityMeasure) {
         this.value = value;
+        this.cost = cost;
+        this.qualityMeasure = qualityMeasure;
     }
 
     public int getValue() {
-        return value;
+        return this.value;
+    }
+
+    public int getCost () {
+        return this.cost;
     }
 
 }

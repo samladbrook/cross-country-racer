@@ -1,20 +1,39 @@
 package seng201.team0.models;
 
+import java.util.HashSet;
+import java.util.Set;
+
 public class Part {
 
-    private Car car;
-    private PartQuality partQuality;
+    private final PartType partType;
+    private Set<PartQuality> ownedQualities;
+    private PartQuality currentQuality;
 
-    public Part(Car car, Difficulty difficulty, PartQuality partQuality) {
-        this.car = car;
-        this.partQuality = partQuality;
+    public Part(PartType partType) {
+        this.partType = partType;
+        this.ownedQualities = new HashSet<>();
+        this.ownedQualities.add(PartQuality.OK);
+        this.currentQuality = PartQuality.OK;
     }
 
-    public PartQuality getPartQuality() {
-        return partQuality;
+    public PartType getPartType() {
+        return partType;
     }
 
-    public void setPartQuality(PartQuality partQuality) {
-        this.partQuality = partQuality;
+    public PartQuality getCurrentQuality() {
+        return this.currentQuality;
     }
+
+    public Set<PartQuality> getOwnedQualitys() {
+        return this.ownedQualities;
+    }
+
+    public void buyQuality(PartQuality partQuality) {
+        if (!ownedQualities.contains(partQuality)) {
+            ownedQualities.add(partQuality);
+        } else {
+            System.out.println("Already purchased");
+        }
+    }
+
 }
