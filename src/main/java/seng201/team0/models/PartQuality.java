@@ -23,4 +23,8 @@ public enum PartQuality {
         return this.cost;
     }
 
+    public int getQualityMeasure() {
+        return this.qualityMeasure;
+    }
+
 }
