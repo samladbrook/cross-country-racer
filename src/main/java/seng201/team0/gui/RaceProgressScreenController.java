@@ -10,16 +10,11 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
 import javafx.util.Duration;
 import seng201.team0.GameEngine;
-import seng201.team0.models.Car;
-import seng201.team0.models.Race;
-import seng201.team0.models.Route;
+import seng201.team0.models.*;
 import javafx.scene.control.Button;
 
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 public class RaceProgressScreenController extends ScreenController {
     public RaceProgressScreenController(GameEngine gameEngine) {
@@ -58,6 +53,9 @@ public class RaceProgressScreenController extends ScreenController {
     private Race currentRace;
     private Set<Integer> triggeredStops = new HashSet<>();
     private Car currentCar;
+    private double playerScore;
+    private List<Double> opponentsScores = new ArrayList<>();
+
 
     private double raceDurationSeconds; // computed
     private double currentProgress = 0.0;
@@ -68,6 +66,8 @@ public class RaceProgressScreenController extends ScreenController {
         currentRace = getGameEngine().getCurrentRace();
         currentCar = getGameEngine().getPlayer().getCurrentSelectedCar();
         fuelStops = currentRoute.getFuelStops();
+        playerScore = getGameEngine().getPlayer().getPlayerScore();
+
         getRaceTimeDuration();
         startRace();
     }
@@ -119,9 +119,31 @@ public class RaceProgressScreenController extends ScreenController {
         pause.play();
     }
 
-    private double getPlayerScore(){
-        //(Double.parseDouble(currentCar.getSpeed()) * 0.5 + currentCar.getHandling())
-        return 0.0;
+    private int getPlayerPlacing() {
+        List<Double> scores = new ArrayList<>(opponentsScores);
+        scores.add(playerScore);
+
+        scores.sort(Collections.reverseOrder());
+        return scores.indexOf(playerScore) + 1;
+    }
+
+    private List<Double> getOpponentsScores(){
+        Random rand = new Random();
+        double upperBound = playerScore + 1;
+        double lowerBound = playerScore - 3;
+
+        //change the upper and lower bound of the random opponents scores depending on
+        //the difficulty
+        if (getGameEngine().getPlayer().getDifficulty() == Difficulty.PRO){
+            upperBound = playerScore + 1.2;
+            lowerBound = playerScore - 2;
+        }
+        for (int i = 0; i < currentRace.getNumOpponents(); i++){
+            double oppScore = rand.nextDouble(lowerBound, upperBound);
+            opponentsScores.add(oppScore);
+        }
+
+        return opponentsScores;
     }
 
     private List<Double> fuelStops(){
