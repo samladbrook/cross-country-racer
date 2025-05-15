@@ -285,22 +285,20 @@
                                                       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                                                   </rowConstraints>
                                                    <children>
-                                                      <CheckBox fx:id="tiresGoodCheckBox" mnemonicParsing="false" text="Good">
+                                                      <CheckBox fx:id="tiresOkCheckBox" mnemonicParsing="false" text="Ok">
                                                          <GridPane.margin>
                                                             <Insets top="10.0" />
                                                          </GridPane.margin>
                                                       </CheckBox>
-                                                      <CheckBox fx:id="tiresGreatCheckBox" mnemonicParsing="false" text="Great" GridPane.rowIndex="1" />
-                                                      <CheckBox fx:id="tiresBadCheckBox" mnemonicParsing="false" text="Bad" GridPane.rowIndex="3">
+                                                      <CheckBox fx:id="tiresGoodCheckBox" mnemonicParsing="false" text="Good" GridPane.rowIndex="1">
                                                          <GridPane.margin>
-                                                            <Insets bottom="10.0" />
+                                                            <Insets />
                                                          </GridPane.margin>
                                                       </CheckBox>
-                                                      <Label text="Owned" GridPane.rowIndex="2">
+                                                      <CheckBox fx:id="tiresGreatCheckBox" mnemonicParsing="false" text="Great" GridPane.rowIndex="2">
                                                          <GridPane.margin>
-                                                            <Insets top="5.0" />
-                                                         </GridPane.margin>
-                                                      </Label>
+                                                            <Insets bottom="10.0" />
+                                                         </GridPane.margin></CheckBox>
                                                    </children>
                                                 </GridPane>
                                              </children>
@@ -322,29 +320,27 @@
                                                       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                                                    </rowConstraints>
                                                    <children>
-                                                      <CheckBox fx:id="brakesGoodCheckBox" mnemonicParsing="false" text="Good">
+                                                      <CheckBox fx:id="brakesOkCheckBox" mnemonicParsing="false" text="Ok">
                                                          <GridPane.margin>
                                                             <Insets top="10.0" />
                                                          </GridPane.margin>
                                                       </CheckBox>
-                                                      <CheckBox fx:id="brakesGreatCheckBox" mnemonicParsing="false" text="Great" GridPane.rowIndex="1" />
-                                                      <CheckBox fx:id="brakesBadCheckBox" mnemonicParsing="false" text="Bad" GridPane.rowIndex="3">
+                                                      <CheckBox fx:id="brakesGoodCheckBox" mnemonicParsing="false" text="Good" GridPane.rowIndex="1">
                                                          <GridPane.margin>
-                                                            <Insets bottom="10.0" />
+                                                            <Insets />
                                                          </GridPane.margin>
                                                       </CheckBox>
-                                                      <Label text="Owned" GridPane.rowIndex="2">
+                                                      <CheckBox fx:id="brakesGreatCheckBox" mnemonicParsing="false" text="Great" GridPane.rowIndex="2">
                                                          <GridPane.margin>
-                                                            <Insets top="5.0" />
-                                                         </GridPane.margin>
-                                                      </Label>
+                                                            <Insets bottom="10.0" />
+                                                         </GridPane.margin></CheckBox>
                                                    </children>
                                                 </GridPane>
                                              </children>
                                           </AnchorPane>
                                     </content>
                                   </Tab>
-                                    <Tab fx:id="suspensionTab" text="Suspension">
+                                    <Tab fx:id="suspensionTab" text="Engine">
                                        <content>
                                           <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                                              <children>
@@ -359,22 +355,20 @@
                                                       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                                                    </rowConstraints>
                                                    <children>
-                                                      <CheckBox fx:id="suspensionGoodCheckBox" mnemonicParsing="false" text="Good">
+                                                      <CheckBox fx:id="engineOkCheckBox" mnemonicParsing="false" text="Ok">
                                                          <GridPane.margin>
                                                             <Insets top="10.0" />
                                                          </GridPane.margin>
                                                       </CheckBox>
-                                                      <CheckBox fx:id="suspensionGreatCheckBox" mnemonicParsing="false" text="Great" GridPane.rowIndex="1" />
-                                                      <CheckBox fx:id="suspensionBadCheckBox" mnemonicParsing="false" text="Bad" GridPane.rowIndex="3">
+                                                      <CheckBox fx:id="engineGoodCheckBox" mnemonicParsing="false" text="Good" GridPane.rowIndex="1">
                                                          <GridPane.margin>
-                                                            <Insets bottom="10.0" />
+                                                            <Insets />
                                                          </GridPane.margin>
                                                       </CheckBox>
-                                                      <Label text="Owned" GridPane.rowIndex="2">
+                                                      <CheckBox fx:id="engineGreatCheckBox" mnemonicParsing="false" text="Great" GridPane.rowIndex="2">
                                                          <GridPane.margin>
-                                                            <Insets top="5.0" />
-                                                         </GridPane.margin>
-                                                      </Label>
+                                                            <Insets bottom="10.0" />
+                                                         </GridPane.margin></CheckBox>
                                                    </children>
                                                 </GridPane>
                                              </children>

@@ -10,12 +10,12 @@ public class CarService {
     private List<Car> defaultCarsList;
 
     public CarService() {
-        this.defaultCarsList = List.of(new Car("Porsche 911 GT3RS", "100", 100, 70),
-                new Car("Ferrari 488 GTB", "90", 100, 60),
-                new Car("McLaren 720S", "100", 100, 65),
-                new Car("Aston Martin Valkyrie", "100", 100, 70),
-                new Car("Rolls-Royce Wraith", "100", 100, 70),
-                new Car("Lamborghini Aventador SVJ", "100", 100, 70));
+        this.defaultCarsList = List.of(new Car("Porsche 911 GT3RS", "250", 100, 200),
+                new Car("Ferrari 488 GTB", "200", 100, 150),
+                new Car("McLaren 720S", "180", 100, 120),
+                new Car("Aston Martin Valkyrie", "120", 100, 70),
+                new Car("Rolls-Royce Wraith", "60", 100, 50),
+                new Car("Lamborghini Aventador SVJ", "100", 100, 40));
     }
 
     public List<Car> getDefaultCarsList() {

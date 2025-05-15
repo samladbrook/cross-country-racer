@@ -117,7 +117,10 @@ public class ShopScreenController extends ScreenController{
     private Tab brakesTab;
 
     @FXML
-    private Tab suspensionTab;
+    private Tab engineTab;
+
+    @FXML
+    private CheckBox tiresOkCheckBox;
 
     @FXML
     private CheckBox tiresGoodCheckBox;
@@ -126,7 +129,7 @@ public class ShopScreenController extends ScreenController{
     private CheckBox tiresGreatCheckBox;
 
     @FXML
-    private CheckBox tiresBadCheckBox;
+    private CheckBox brakesOkCheckBox;
 
     @FXML
     private CheckBox brakesGoodCheckBox;
@@ -135,16 +138,13 @@ public class ShopScreenController extends ScreenController{
     private CheckBox brakesGreatCheckBox;
 
     @FXML
-    private CheckBox brakesBadCheckBox;
+    private CheckBox engineOkCheckBox;
 
     @FXML
-    private CheckBox suspensionGoodCheckBox;
+    private CheckBox engineGoodCheckBox;
 
     @FXML
-    private CheckBox suspensionGreatCheckBox;
-
-    @FXML
-    private CheckBox suspensionBadCheckBox;
+    private CheckBox engineGreatCheckBox;
 
     @FXML
     private Pane anchorPane;
@@ -188,14 +188,20 @@ public class ShopScreenController extends ScreenController{
 
     public void onCarButtonClicked(List<Button> carButtons, int carIndex) {
         updateStats(defaultCarsList.get(carIndex));
+        updateParts(defaultCarsList.get(carIndex));
         this.selectedCarIndex = carIndex;
-        carButtons.forEach(button -> {
+//        carButtons.forEach(button -> {
 //            if (button == carButtons.get(carIndex)) {
 //                button.setStyle("-fx-background-color: #b3b3b3; -fx-background-radius: 5;");
 //            } else {
 //                button.setStyle("");
 //            }
-        });
+//        });
+    }
+
+    public void updateParts(Car car) {
+        System.out.println(car);
+//        tiresOkCheckBox.setText("Owned");
     }
 
     public void onCarActionButtonClicked(List<Button> carButtons, int carIndex) {

@@ -1,9 +1,9 @@
 package seng201.team0.models;
 
 public enum PartQuality {
-    OK(0, 0, 2),
-    GOOD(1, 15, 4),
-    GREAT(2, 25, 6);
+    OK(0, 10, 2),
+    GOOD(1, 25, 4),
+    GREAT(2, 40, 6);
 
     private final int value;
     private int cost;

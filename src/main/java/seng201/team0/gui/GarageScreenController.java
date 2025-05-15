@@ -11,6 +11,7 @@ import seng201.team0.models.*;
 import seng201.team0.models.Part;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.stream.StreamSupport;
 
@@ -90,18 +91,6 @@ public class GarageScreenController extends ScreenController {
 
     public void initialize() {
 
-//        this.choiceBoxs = List.of(tiresChoiceBox, brakesChoiceBox, suspensionChoiceBox);
-
-//        tiresChoiceBox.getItems().setAll("Item 1", "Item 2");
-//        tiresChoiceBox.setValue("Item 1");
-//        tiresChoiceBox.getItems().setAll(ownedCarsList.getFirst().getCurrentPart());
-//        System.out.println(ownedCarsList.getFirst().getPart(PartType.TIRES).getOwnedQualitys());
-//        ownedCarsList.getFirst().getPart(PartType.TIRES).buyQuality(PartQuality.GOOD);
-//        System.out.println(ownedCarsList.getFirst().getPart(PartType.TIRES).getOwnedQualitys());
-//        tiresChoiceBox.getItems().setAll();
-
-//        System.out.println(getGameEngine().getPlayer().getCurrentSelectedCar().getHandling().getValue());
-
         List<Button> carButtons = List.of(car1Button, car2Button, car3Button, car4Button, car5Button, car6Button);
 
         currentCarButton.setText(getGameEngine().getPlayer().getCurrentSelectedCar().getName());
@@ -142,27 +131,19 @@ public class GarageScreenController extends ScreenController {
     public void updateParts(Car selectedCar) {
         selectedPartsLabel.setText("Selected parts for " + selectedCar.getName() + ":");
 
-//        for (Object choiceBox : choiceBoxs) {
-//            System.out.print(choiceBox);
-//        }
+        Map<PartType, ChoiceBox<PartQuality>> partsMapedChoicebox = Map.of(
+                PartType.TIRES, tiresChoiceBox,
+                PartType.BRAKES, brakesChoiceBox,
+                PartType.ENGINE, engineChoiceBox
+        );
 
+        for (Map.Entry<PartType, ChoiceBox<PartQuality>> entry : partsMapedChoicebox.entrySet()) {
+            Set<PartQuality> ownedQualitys = selectedCar.getPart(entry.getKey()).getOwnedQualitys();
+            entry.getValue().setValue(selectedCar.getPart(entry.getKey()).getCurrentQuality());
+            for (PartQuality partQuality : ownedQualitys) {
+                entry.getValue().getItems().add(partQuality);
+            }
 
-
-        Set<PartQuality> ownedTireQualitys = ownedCarsList.getFirst().getPart(PartType.TIRES).getOwnedQualitys();
-        for (PartQuality partQuality : ownedTireQualitys) {
-            tiresChoiceBox.getItems().add(partQuality);
         }
-
-        Set<PartQuality> ownedBrakeQualitys = ownedCarsList.getFirst().getPart(PartType.BRAKES).getOwnedQualitys();
-        for (PartQuality partQuality : ownedBrakeQualitys) {
-            brakesChoiceBox.getItems().add(partQuality);
-        }
-
-        Set<PartQuality> ownedEngineQualitys = ownedCarsList.getFirst().getPart(PartType.ENGINE).getOwnedQualitys();
-        for (PartQuality partQuality : ownedEngineQualitys) {
-            engineChoiceBox.getItems().add(partQuality);
-        }
-
-
     }
 }
