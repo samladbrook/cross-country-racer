@@ -77,6 +77,8 @@ public class RaceProgressScreenController extends ScreenController {
     private List<Double> fuelStopList;
     private Timeline raceTimeline;
     private Car playerCar;
+    private RacerStatus racerStatus;
+    private double tickCount = 0.0;
 
 
 
@@ -98,7 +100,10 @@ public class RaceProgressScreenController extends ScreenController {
         playerCar = getGameEngine().getPlayer().getCurrentSelectedCar();
         racerList.add(new RacerStatus(playerCar,
                 0, 0, Double.parseDouble(playerCar.getSpeed()), true));
-            
+        racerStatus = racerList.stream()
+                .filter(RacerStatus::isPlayer)
+                .findFirst()
+                .orElse(null);
         startRace();
     }
 
@@ -107,7 +112,7 @@ public class RaceProgressScreenController extends ScreenController {
         List<String> countdownValues = List.of("3", "2", "1", "GO!");
         Timeline countdownTimeline = new Timeline();
 
-        for(int i = 0; i < countdownValues.size()+1; i++) {
+        for(int i = 0; i < countdownValues.size(); i++) {
             final int index = i;
             KeyFrame keyFrame = new KeyFrame(Duration.seconds(i),
                     event -> raceProgressLabel.setText(countdownValues.get(index)));
@@ -115,42 +120,63 @@ public class RaceProgressScreenController extends ScreenController {
         }
 
         countdownTimeline.setOnFinished(event -> {
-            raceProgressLabel.setText("Race in Progress!!");
-            raceSimulator();
+            raceProgressLabel.setText("GO!");
+            PauseTransition pause = new PauseTransition(Duration.seconds(0.5));
+            pause.setOnFinished(e -> {
+                raceProgressLabel.setText("Race in Progress!!");
+                raceSimulator();
+            });
+            pause.play();
         });
         
         countdownTimeline.play();
     }
 
     private void raceSimulator() {
-
         raceTimeline = new Timeline(new KeyFrame(Duration.seconds(0.1), e -> {
             updateRacersProgress();
-            updateGUI();
+            updateGUI(tickCount);
+            tickCount++;
         }));
         raceTimeline.setCycleCount(Timeline.INDEFINITE);
         raceTimeline.play();
     }
 
-    private void updatePlacings(){
+    private int getPlacing(){
         List<RacerStatus> sorted = new ArrayList<>(racerList);
         sorted.sort(Comparator
                 .comparingDouble(RacerStatus::getProgress).reversed()
                 .thenComparingDouble(RacerStatus::getTotalTime));
 /// ///////////////////working from here
-        //RacerStatus player = getGameEngine().getPlayerRacer(); //havent done yet
-        int placing = sorted.indexOf(null) + 1; //add player
+        racerStatus = sorted.stream().filter(RacerStatus::isPlayer).findFirst().orElse(null);
+        int placing = sorted.indexOf(racerStatus) + 1; //add player
+        return placing;
     }
 
-    private void updateGUI(){
+    private void updateGUI(double tickCount) {
+        raceProgressBar.setProgress(racerStatus.getProgress());
 
+        int placing = getPlacing();
+        currentPlacingLabel.setText(String.valueOf(placing));
+        double distanceLeft = (1.0 - racerStatus.getProgress()) * currentRoute.getDistanceKm();
+        distanceLeftLabel.setText(String.format("%.2f km", distanceLeft));
+
+
+        System.out.println(racerStatus.toString());
     }
 
     private void updateRacersProgress(){
+        Random random = new Random();
         for (RacerStatus racer : racerList) {
-            double kmPerTick = racer.getSpeed() / 36000.0;
+            double baseSpeed = racer.getSpeed();
+            double effectiveSpeed = baseSpeed * racer.getSkillFactor();
+            double smallChange = random.nextDouble(-0.005, 0.005);
+            double kmPerTick = (effectiveSpeed / 36000.0) + smallChange;
             double currentDistance = racer.getProgress() * currentRoute.getDistanceKm();
             currentDistance += kmPerTick;
+            if (random.nextDouble() < 0.005) { // 0.5% chance per tick
+                kmPerTick *= 0.8; // simulate minor handling error
+            }
 
             double newProgress = currentDistance / currentRoute.getDistanceKm();
             newProgress = Math.min(1.0, newProgress);

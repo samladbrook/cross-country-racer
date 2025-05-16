@@ -1,10 +1,13 @@
 package seng201.team0.models;
 
+import java.util.Random;
+
 public class RacerStatus {
     private Car car;
     private double totalTime;
     private double progress;
     private double speed;
+    private double skillFactor;
     private boolean isPlayer;
 
     public RacerStatus(Car car, double totalTime, double progress, double speed, boolean isPlayer) {
@@ -12,7 +15,16 @@ public class RacerStatus {
         this.totalTime = totalTime;
         this.progress = progress;
         this.speed = speed;
+        this.skillFactor = 0.90 + new Random().nextDouble() * 0.2;
         this.isPlayer = isPlayer;
+    }
+
+    public double getSkillFactor(){
+        return skillFactor;
+    }
+
+    public boolean isPlayer() {
+        return isPlayer;
     }
 
     public double getProgress() {
