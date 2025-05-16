@@ -55,6 +55,7 @@ public class RaceProgressScreenController extends ScreenController {
     private Car currentCar;
     private double playerScore;
     private List<Double> opponentsScores = new ArrayList<>();
+    private int playerPlacing;
 
 
     private double raceDurationSeconds; // computed
@@ -67,6 +68,9 @@ public class RaceProgressScreenController extends ScreenController {
         currentCar = getGameEngine().getPlayer().getCurrentSelectedCar();
         fuelStops = currentRoute.getFuelStops();
         playerScore = getGameEngine().getPlayer().getPlayerScore();
+        getOpponentsScores();
+        playerPlacing = getPlayerPlacing();
+        System.out.println("Player got " + playerPlacing);
 
         getRaceTimeDuration();
         startRace();
@@ -88,7 +92,7 @@ public class RaceProgressScreenController extends ScreenController {
         currentProgress = 0.0;
 
         raceTimeline = new Timeline(new KeyFrame(Duration.seconds(0.1), e -> {
-            System.out.println("Race progress: " + currentProgress);
+            //System.out.println("Race progress: " + currentProgress);
             double change = 1 / raceDurationSeconds;
             currentProgress += change;
 
@@ -129,14 +133,14 @@ public class RaceProgressScreenController extends ScreenController {
 
     private List<Double> getOpponentsScores(){
         Random rand = new Random();
-        double upperBound = playerScore + 1;
-        double lowerBound = playerScore - 3;
+        double upperBound = 20;
+        double lowerBound = 4;
 
         //change the upper and lower bound of the random opponents scores depending on
         //the difficulty
         if (getGameEngine().getPlayer().getDifficulty() == Difficulty.PRO){
-            upperBound = playerScore + 1.2;
-            lowerBound = playerScore - 2;
+            upperBound += 7;
+            lowerBound += 6;
         }
         for (int i = 0; i < currentRace.getNumOpponents(); i++){
             double oppScore = rand.nextDouble(lowerBound, upperBound);
