@@ -13,19 +13,19 @@ public class RaceService {
 
     public RaceService() {
         List<Route> race1Routes = List.of(
-                new Route("Super Oval","NASCAR-style super oval – pure speed.", 30, 2, 5.0),
+                new Route("Super Oval","NASCAR-style super oval – pure speed.", 30, 1, 5.0),
                 new Route("Speedway","Speedway with infield shortcut – risky but rewarding.", 20, 1, 7.5)
         );
         List<Route> race2Routes = List.of(
-                new Route("Constal Cliffs","Coastal cliffs – tight curves above the sea.", 100, 4, 6.0),
-                new Route("City Streets","Neon city streets – bright lights and sharp turns.", 70, 3, 8.0)
+                new Route("Constal Cliffs","Coastal cliffs – tight curves above the sea.", 100, 3, 6.0),
+                new Route("City Streets","Neon city streets – bright lights and sharp turns.", 70, 2, 8.0)
         );
         List<Route> race3Routes = List.of(
                 new Route("Sand Straightaway","Wet sand straightaway – drag race style.", 50, 1, 3.0),
-                new Route("Woodland Trail","Woodland trail – forest mud and fallen logs.", 20, 2, 7.0)
+                new Route("Woodland Trail","Woodland trail – forest mud and fallen logs.", 20, 1, 7.0)
         );
         List<Route> race4Routes = List.of(
-                new Route("Mountain Pass", "Alpine switchbacks – icy patches and altitude.", 60, 3, 6.5),
+                new Route("Mountain Pass", "Alpine switchbacks – icy patches and altitude.", 60, 2, 6.5),
                 new Route("Glacier Tunnel", "A long frozen tunnel with unpredictable grip.", 40, 2, 7.8)
         );
         raceList.addAll(List.of(

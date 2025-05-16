@@ -209,6 +209,7 @@ public class RaceSelectionScreenController extends ScreenController {
             }
             getGameEngine().setCurrentRace(selectedRace);
             getGameEngine().setCurrentRoute(selectedRoute);
+            getGameEngine().generateRacerList();
             getGameEngine().raceProgressScreenWanted();
         }
     }

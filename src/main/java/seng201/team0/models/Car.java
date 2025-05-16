@@ -12,6 +12,7 @@ public class Car {
     private int fuel;
     private int cost;
     private Map<PartType, Part> parts;
+    private int range;
 //    private List<Boolean> partsList = Arrays.asList(false, false, false);
 
     public Car(String name , String speed, int fuel, int cost) {
@@ -19,6 +20,7 @@ public class Car {
         this.speed = speed;
         this.fuel = fuel;
         this.cost = cost;
+        this.range = 49;
 
         this.parts = new EnumMap<>(PartType.class);
 
@@ -26,6 +28,10 @@ public class Car {
             parts.put(type, new Part(type));
         }
 
+    }
+
+    public int getRange() {
+        return range;
     }
 
     public String getName() {
@@ -62,5 +68,10 @@ public class Car {
 
     public PartQuality getReliability() {
         return getPart(PartType.ENGINE).getCurrentQuality();
+    }
+
+    @Override
+    public String toString() {
+        return name;
     }
 }

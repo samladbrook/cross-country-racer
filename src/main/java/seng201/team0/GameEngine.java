@@ -9,6 +9,7 @@ import seng201.team0.services.ShopService;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Random;
 
 public class GameEngine {
     private Player player;
@@ -23,6 +24,7 @@ public class GameEngine {
     private int seasonLength;
     private boolean gameOver = false;
     private final ScreenNavigator navigator;
+    private  List<RacerStatus> racerList = new ArrayList<>();
 
     public GameEngine(ScreenNavigator navigator) {
         this.navigator = navigator;
@@ -106,6 +108,30 @@ public class GameEngine {
         this.player = player;
         mainMenuScreenWanted();
 
+    }
+
+    public List<RacerStatus> getRacerList() {
+        return racerList;
+    }
+
+    public void generateRacerList() {
+        Random rand = new Random();
+
+        int numOpponents = 50;//currentRace.getNumOpponents();
+        Car playerCar = null;//player.getCurrentSelectedCar();
+        List<Car> possibleOppCars = carService.getDefaultCarsList();
+
+        if (difficulty == Difficulty.ROOKIE){
+            possibleOppCars = possibleOppCars.subList(3, 6); //should be the three slowest cars
+        }
+        for (int i = 0; i < numOpponents; i++){
+            Car racerCar = possibleOppCars.get(rand.nextInt(0, possibleOppCars.size()));
+            RacerStatus curStatus = new RacerStatus(racerCar,
+                    0.0, 0.0,
+                    Double.parseDouble(racerCar.getSpeed()));
+            racerList.add(curStatus);
+//            System.out.println(racerCar.toString());
+        }
     }
 
 
