@@ -1,18 +1,40 @@
 package seng201.team0.models;
 
 public class RacerStatus {
-    Car car;
-    double totalTime;
-    double progress;
-    double speed;
-    boolean isPlayer = false;
+    private Car car;
+    private double totalTime;
+    private double progress;
+    private double speed;
+    private boolean isPlayer;
 
-    public RacerStatus(Car car, double totalTime, double progress, double speed) {
+    public RacerStatus(Car car, double totalTime, double progress, double speed, boolean isPlayer) {
         this.car = car;
         this.totalTime = totalTime;
         this.progress = progress;
         this.speed = speed;
+        this.isPlayer = isPlayer;
     }
+
+    public double getProgress() {
+        return progress;
+    }
+    public double getSpeed() {
+        return speed;
+    }
+    public double getTotalTime() {
+        return totalTime;
+    }
+    public void setProgress(double progress) {
+        this.progress = progress;
+    }
+    public void setSpeed(double speed) {
+        this.speed = speed;
+    }
+    public void setTotalTime(double totalTime) {
+        this.totalTime = totalTime;
+    }
+
+
 
     @Override
     public String toString() {

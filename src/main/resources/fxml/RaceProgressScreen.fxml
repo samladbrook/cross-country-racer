@@ -6,7 +6,11 @@
 <?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
 <GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team0.gui.RaceProgressScreenController">
@@ -64,7 +68,7 @@
             <RowConstraints maxHeight="321.0" minHeight="10.0" prefHeight="145.0" vgrow="SOMETIMES" />
          </rowConstraints>
          <children>
-            <Label fx:id="raceProgressLabel" alignment="CENTER" prefHeight="26.0" prefWidth="151.0" text="Race Progress" GridPane.halignment="CENTER">
+            <Label fx:id="raceProgressLabel" alignment="CENTER" prefHeight="30.0" prefWidth="320.0" text="Race Progress" GridPane.halignment="CENTER">
                <font>
                   <Font size="25.0" />
                </font>
@@ -92,13 +96,16 @@
                   </Button>
                </children>
             </GridPane>
-            <ProgressBar fx:id="raceProgressBar" prefHeight="20.0" prefWidth="557.0" progress="0.0" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
             <Label fx:id="eventLabel" text="Fuel" GridPane.halignment="CENTER" GridPane.rowIndex="2">
                <font>
                   <Font size="17.0" />
                </font>
             </Label>
-            <ProgressBar fx:id="fuelProgressBar" prefWidth="200.0" progress="0.0" GridPane.halignment="CENTER" GridPane.rowIndex="3" />
+            <ProgressBar fx:id="fuelProgressBar" prefWidth="200.0" progress="1.0" GridPane.halignment="CENTER" GridPane.rowIndex="3">
+               <GridPane.margin>
+                  <Insets left="5.0" />
+               </GridPane.margin>
+            </ProgressBar>
             <Label text="Distance Left (km):" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="TOP">
                <GridPane.margin>
                   <Insets right="50.0" />
@@ -109,12 +116,12 @@
                   <Insets bottom="20.0" left="4.0" />
                </GridPane.margin>
             </Label>
-            <Label fx:id="distanceLeftLabel" text="Label" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="TOP">
+            <Label fx:id="distanceLeftLabel" text="-" GridPane.halignment="CENTER" GridPane.rowIndex="4" GridPane.valignment="TOP">
                <GridPane.margin>
                   <Insets left="90.0" />
                </GridPane.margin>
             </Label>
-            <Label fx:id="fuelPercentageLabel" text="Label" GridPane.halignment="CENTER" GridPane.rowIndex="4">
+            <Label fx:id="fuelPercentageLabel" text="-" GridPane.halignment="CENTER" GridPane.rowIndex="4">
                <GridPane.margin>
                   <Insets bottom="20.0" left="90.0" />
                </GridPane.margin>
@@ -124,11 +131,23 @@
                   <Insets right="36.0" top="10.0" />
                </GridPane.margin>
             </Label>
-            <Label fx:id="currentPlacingLabel" text="Label" GridPane.halignment="CENTER" GridPane.rowIndex="4">
+            <Label fx:id="currentPlacingLabel" text="-" GridPane.halignment="CENTER" GridPane.rowIndex="4">
                <GridPane.margin>
                   <Insets left="90.0" top="10.0" />
                </GridPane.margin>
             </Label>
+            <StackPane fx:id="progressStackPane" GridPane.rowIndex="1">
+               <children>
+                  <ProgressBar fx:id="raceProgressBar" prefHeight="20.0" prefWidth="557.0" progress="0.0" />
+                  <Pane fx:id="fuelStopOverlay" />
+               </children>
+            </StackPane>
+            <HBox spacing="5" alignment="CENTER_RIGHT">
+               <children>
+                  <Line startX="0" startY="0" endX="0" endY="20" stroke="RED" strokeWidth="2"/>
+                  <Label text="= Fuel Stop"/>
+               </children>
+            </HBox>
          </children>
       </GridPane>
    </children>

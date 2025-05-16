@@ -128,7 +128,7 @@ public class GameEngine {
             Car racerCar = possibleOppCars.get(rand.nextInt(0, possibleOppCars.size()));
             RacerStatus curStatus = new RacerStatus(racerCar,
                     0.0, 0.0,
-                    Double.parseDouble(racerCar.getSpeed()));
+                    Double.parseDouble(racerCar.getSpeed()), false);
             racerList.add(curStatus);
 //            System.out.println(racerCar.toString());
         }
