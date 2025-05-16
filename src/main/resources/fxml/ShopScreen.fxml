@@ -285,35 +285,36 @@
                                                       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                                                   </rowConstraints>
                                                    <children>
-                                                      <CheckBox fx:id="tiresOkCheckBox" mnemonicParsing="false" text="Ok">
+                                                      <CheckBox fx:id="tiresOkCheckBox" disable="true" mnemonicParsing="false" text="Ok">
                                                          <GridPane.margin>
                                                             <Insets top="10.0" />
                                                          </GridPane.margin>
                                                       </CheckBox>
-                                                      <CheckBox fx:id="tiresGoodCheckBox" mnemonicParsing="false" text="Good" GridPane.rowIndex="1">
+                                                      <CheckBox fx:id="tiresGoodCheckBox" disable="true" mnemonicParsing="false" text="Good" GridPane.rowIndex="1">
                                                          <GridPane.margin>
                                                             <Insets />
                                                          </GridPane.margin>
                                                       </CheckBox>
-                                                      <CheckBox fx:id="tiresGreatCheckBox" mnemonicParsing="false" text="Great" GridPane.rowIndex="2">
+                                                      <CheckBox fx:id="tiresGreatCheckBox" disable="true" mnemonicParsing="false" text="Great" GridPane.rowIndex="2">
                                                          <GridPane.margin>
                                                             <Insets bottom="10.0" />
                                                          </GridPane.margin></CheckBox>
-                                                      <Label fx:id="priceLabel131" text="(Owned)" GridPane.halignment="RIGHT">
+                                                      <Label fx:id="ownershipTiresOkLabel" GridPane.halignment="RIGHT">
                                                          <GridPane.margin>
                                                             <Insets right="10.0" />
                                                          </GridPane.margin>
                                                       </Label>
-                                                      <Label fx:id="priceLabel1211" text="(Owned)" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
+                                                      <Label fx:id="ownershipTiresGoodLabel" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
                                                          <GridPane.margin>
                                                             <Insets right="10.0" />
                                                          </GridPane.margin>
                                                       </Label>
-                                                      <Label fx:id="priceLabel1111" text="(Owned)" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
+                                                      <Label fx:id="ownershipTiresGreatLabel" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
                                                          <GridPane.margin>
                                                             <Insets right="10.0" />
                                                          </GridPane.margin>
                                                       </Label>
+                                                      <Label fx:id="errorLabel" GridPane.rowIndex="3" />
                                                    </children>
                                                 </GridPane>
                                              </children>
@@ -335,31 +336,31 @@
                                                       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                                                    </rowConstraints>
                                                    <children>
-                                                      <CheckBox fx:id="brakesOkCheckBox" mnemonicParsing="false" text="Ok">
+                                                      <CheckBox fx:id="brakesOkCheckBox" disable="true" mnemonicParsing="false" text="Ok">
                                                          <GridPane.margin>
                                                             <Insets top="10.0" />
                                                          </GridPane.margin>
                                                       </CheckBox>
-                                                      <CheckBox fx:id="brakesGoodCheckBox" mnemonicParsing="false" text="Good" GridPane.rowIndex="1">
+                                                      <CheckBox fx:id="brakesGoodCheckBox" disable="true" mnemonicParsing="false" text="Good" GridPane.rowIndex="1">
                                                          <GridPane.margin>
                                                             <Insets />
                                                          </GridPane.margin>
                                                       </CheckBox>
-                                                      <CheckBox fx:id="brakesGreatCheckBox" mnemonicParsing="false" text="Great" GridPane.rowIndex="2">
+                                                      <CheckBox fx:id="brakesGreatCheckBox" disable="true" mnemonicParsing="false" text="Great" GridPane.rowIndex="2">
                                                          <GridPane.margin>
                                                             <Insets bottom="10.0" />
                                                          </GridPane.margin></CheckBox>
-                                                      <Label fx:id="priceLabel13" text="(Owned)" GridPane.halignment="RIGHT">
+                                                      <Label fx:id="ownershipBrakesOkLabel" GridPane.halignment="RIGHT">
                                                          <GridPane.margin>
                                                             <Insets right="10.0" />
                                                          </GridPane.margin>
                                                       </Label>
-                                                      <Label fx:id="priceLabel121" text="(Owned)" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
+                                                      <Label fx:id="ownershipBrakesGoodLabel" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
                                                          <GridPane.margin>
                                                             <Insets right="10.0" />
                                                          </GridPane.margin>
                                                       </Label>
-                                                      <Label fx:id="priceLabel111" text="(Owned)" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
+                                                      <Label fx:id="ownershipBrakesGreatLabel" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
                                                          <GridPane.margin>
                                                             <Insets right="10.0" />
                                                          </GridPane.margin>
@@ -385,31 +386,31 @@
                                                       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                                                    </rowConstraints>
                                                    <children>
-                                                      <CheckBox fx:id="engineOkCheckBox" mnemonicParsing="false" text="Ok">
+                                                      <CheckBox fx:id="engineOkCheckBox" disable="true" mnemonicParsing="false" text="Ok">
                                                          <GridPane.margin>
                                                             <Insets top="10.0" />
                                                          </GridPane.margin>
                                                       </CheckBox>
-                                                      <CheckBox fx:id="engineGoodCheckBox" mnemonicParsing="false" text="Good" GridPane.rowIndex="1">
+                                                      <CheckBox fx:id="engineGoodCheckBox" disable="true" mnemonicParsing="false" text="Good" GridPane.rowIndex="1">
                                                          <GridPane.margin>
                                                             <Insets />
                                                          </GridPane.margin>
                                                       </CheckBox>
-                                                      <CheckBox fx:id="engineGreatCheckBox" mnemonicParsing="false" text="Great" GridPane.rowIndex="2">
+                                                      <CheckBox fx:id="engineGreatCheckBox" disable="true" mnemonicParsing="false" text="Great" GridPane.rowIndex="2">
                                                          <GridPane.margin>
                                                             <Insets bottom="10.0" />
                                                          </GridPane.margin></CheckBox>
-                                                      <Label fx:id="priceLabel1" text="(Owned)" GridPane.halignment="RIGHT">
+                                                      <Label fx:id="ownershipEngineOkLabel" GridPane.halignment="RIGHT">
                                                          <GridPane.margin>
                                                             <Insets right="10.0" />
                                                          </GridPane.margin>
                                                       </Label>
-                                                      <Label fx:id="priceLabel11" layoutX="205.0" layoutY="15.0" text="(Owned)" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
+                                                      <Label fx:id="ownershipEngineGoodLabel" layoutX="205.0" layoutY="15.0" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
                                                          <GridPane.margin>
                                                             <Insets right="10.0" />
                                                          </GridPane.margin>
                                                       </Label>
-                                                      <Label fx:id="priceLabel12" layoutX="205.0" layoutY="15.0" text="(Owned)" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
+                                                      <Label fx:id="ownershipEngineGreatLabel" layoutX="205.0" layoutY="15.0" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
                                                          <GridPane.margin>
                                                             <Insets right="10.0" />
                                                          </GridPane.margin>
@@ -440,8 +441,8 @@
                                           <Font size="16.0" />
                                        </font>
                                     </Label>
-                                    <Button fx:id="buyPartsButton" mnemonicParsing="false" text="Buy Parts" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.valignment="CENTER" />
-                                    <Button fx:id="sellPartsButton" mnemonicParsing="false" text="Sell Parts" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.valignment="CENTER">
+                                    <Button fx:id="buyPartsButton" mnemonicParsing="false" onAction="#onBuyPartsButtonClicked" text="Buy Parts" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.valignment="CENTER" />
+                                    <Button fx:id="sellPartsButton" mnemonicParsing="false" onAction="#onSellPartsButtonClicked" text="Sell Parts" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.valignment="CENTER">
                                        <GridPane.margin>
                                           <Insets right="3.0" />
                                        </GridPane.margin>

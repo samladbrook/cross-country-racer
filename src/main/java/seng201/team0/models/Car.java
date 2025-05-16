@@ -13,7 +13,6 @@ public class Car {
     private int cost;
     private Map<PartType, Part> parts;
     private int range;
-//    private List<Boolean> partsList = Arrays.asList(false, false, false);
 
     public Car(String name , String speed, int fuel, int cost) {
         this.name = name;

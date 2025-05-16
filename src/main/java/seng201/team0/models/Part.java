@@ -31,6 +31,7 @@ public class Part {
     public void buyQuality(PartQuality partQuality) {
         if (!ownedQualities.contains(partQuality)) {
             ownedQualities.add(partQuality);
+
         } else {
             System.out.println("Already purchased");
         }
