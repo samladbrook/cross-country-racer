@@ -131,13 +131,13 @@ public class GarageScreenController extends ScreenController {
     public void updateParts(Car selectedCar) {
         selectedPartsLabel.setText("Selected parts for " + selectedCar.getName() + ":");
 
-        Map<PartType, ChoiceBox<PartQuality>> partsMapedChoicebox = Map.of(
+        Map<PartType, ChoiceBox<PartQuality>> partsMappedChoicebox = Map.of(
                 PartType.TIRES, tiresChoiceBox,
                 PartType.BRAKES, brakesChoiceBox,
                 PartType.ENGINE, engineChoiceBox
         );
 
-        for (Map.Entry<PartType, ChoiceBox<PartQuality>> entry : partsMapedChoicebox.entrySet()) {
+        for (Map.Entry<PartType, ChoiceBox<PartQuality>> entry : partsMappedChoicebox.entrySet()) {
             Set<PartQuality> ownedQualitys = selectedCar.getPart(entry.getKey()).getOwnedQualitys();
             entry.getValue().setValue(selectedCar.getPart(entry.getKey()).getCurrentQuality());
             for (PartQuality partQuality : ownedQualitys) {

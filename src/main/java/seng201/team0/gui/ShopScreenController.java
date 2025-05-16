@@ -9,6 +9,8 @@ import javafx.scene.control.Tab;
 import javafx.scene.layout.Pane;
 import seng201.team0.GameEngine;
 import seng201.team0.models.Car;
+import seng201.team0.models.Part;
+import seng201.team0.models.PartQuality;
 import seng201.team0.models.PartType;
 
 import java.util.List;
@@ -101,9 +103,6 @@ public class ShopScreenController extends ScreenController{
     private Label fuelLabel;
 
     @FXML
-    private Label shopErrorLabel;
-
-    @FXML
     private Label garageSpaceLabel;
 
     @FXML
@@ -125,41 +124,99 @@ public class ShopScreenController extends ScreenController{
     private CheckBox tiresOkCheckBox;
 
     @FXML
+    private Label ownershipTiresOkLabel;
+
+    @FXML
     private CheckBox tiresGoodCheckBox;
+
+    @FXML
+    private Label ownershipTiresGoodLabel;
 
     @FXML
     private CheckBox tiresGreatCheckBox;
 
     @FXML
+    private Label ownershipTiresGreatLabel;
+
+    @FXML
     private CheckBox brakesOkCheckBox;
+
+    @FXML
+    private Label ownershipBrakesOkLabel;
 
     @FXML
     private CheckBox brakesGoodCheckBox;
 
     @FXML
+    private Label ownershipBrakesGoodLabel;
+
+    @FXML
     private CheckBox brakesGreatCheckBox;
+
+    @FXML
+    private Label ownershipBrakesGreatLabel;
 
     @FXML
     private CheckBox engineOkCheckBox;
 
     @FXML
+    private Label ownershipEngineOkLabel;
+
+    @FXML
     private CheckBox engineGoodCheckBox;
+
+    @FXML
+    private Label ownershipEngineGoodLabel;
 
     @FXML
     private CheckBox engineGreatCheckBox;
 
     @FXML
+    private Label ownershipEngineGreatLabel;
+
+    @FXML
     private Pane anchorPane;
+
+    @FXML
+    private Label partsErrorLabel;
+
+    @FXML
+    private Label carsErrorLabel;
 
     @FXML
     public void onMainMenuClicked() {
         getGameEngine().mainMenuScreenWanted();
     }
 
+    @FXML
+    public void onBuyPartsButtonClicked() {
+        System.out.println("BUYYY");
+        checkTickedParts();
+    }
+
+    @FXML
+    public void onSellPartsButtonClicked() {
+        System.out.println("SELLLLLL");
+        checkTickedParts();
+    }
+
     private int selectedCarIndex = -1;
 
     private List<Car> defaultCarsList = getGameEngine().getCarService().getDefaultCarsList();
     private List<Car> ownedCarsList = getGameEngine().getPlayer().getOwnedCarsList();
+
+    private Map<Part, List<CheckBox>> partsMappedCheckbox;
+    private Map<Part, List<Label>> partsMappedOwnershipLabels;
+
+    private List<PartQuality> qualities = List.of(PartQuality.OK, PartQuality.GOOD, PartQuality.GREAT);
+
+    private List<CheckBox> tiresCheckBoxes;
+    private List<CheckBox> brakesCheckBoxes;
+    private List<CheckBox> engineCheckBoxes;
+
+    private List<Label> tiresOwnershipLabels;
+    private List<Label> brakesOwnershipLabels;
+    private List<Label> engineOwnershipLabels;
 
     public void initialize() {
 
@@ -184,13 +241,24 @@ public class ShopScreenController extends ScreenController{
             actionButtonText(carActionButtons, ActionButtonIndex);
         }
 
+        tiresCheckBoxes = List.of(tiresOkCheckBox, tiresGoodCheckBox, tiresGreatCheckBox);
+        brakesCheckBoxes = List.of(brakesOkCheckBox, brakesGoodCheckBox, brakesGreatCheckBox);
+        engineCheckBoxes = List.of(engineOkCheckBox, engineGoodCheckBox, engineGreatCheckBox);
+
+        tiresOwnershipLabels = List.of(ownershipTiresOkLabel, ownershipTiresGoodLabel, ownershipTiresGreatLabel);
+        brakesOwnershipLabels = List.of(ownershipBrakesOkLabel, ownershipBrakesGoodLabel, ownershipBrakesGreatLabel);
+        engineOwnershipLabels = List.of(ownershipEngineOkLabel, ownershipEngineGoodLabel, ownershipEngineGreatLabel);
+
+        qualities = List.of(PartQuality.OK, PartQuality.GOOD, PartQuality.GREAT);
+
         updateGarageSpace();
 //        errorLabelStatus();
     }
 
     public void onCarButtonClicked(List<Button> carButtons, int carIndex) {
         updateStats(defaultCarsList.get(carIndex));
-        updateParts(defaultCarsList.get(carIndex));
+        setParts(defaultCarsList.get(carIndex));
+//        clearErrorMessage();
         this.selectedCarIndex = carIndex;
 //        carButtons.forEach(button -> {
 //            if (button == carButtons.get(carIndex)) {
@@ -199,17 +267,44 @@ public class ShopScreenController extends ScreenController{
 //                button.setStyle("");
 //            }
 //        });
+//        System.out.println(selectedCarIndex);
     }
 
-    public void updateParts(Car car) {
-//        System.out.println(car);
-//        tiresOkCheckBox.setText("Owned");
-//        brakesOkCheckBox.setText(car.getPart(PartType.BRAKES).g + " ($" + car.getHandling().getPrice() + ")");
-        brakesGoodCheckBox.setText(car.getHandling().getName() + " ($" + car.getHandling().getPrice() + ")");
-        brakesGreatCheckBox.setText(car.getHandling().getName() + " ($" + car.getHandling().getPrice() + ")");
-        List<CheckBox> brakesCheckBoxs = List.of(brakesOkCheckBox, brakesGoodCheckBox, brakesGreatCheckBox);
+    public void setParts(Car car) {
 
-//        Map<>
+        partsMappedCheckbox = Map.of(
+                car.getPart(PartType.TIRES), tiresCheckBoxes,
+                car.getPart(PartType.BRAKES), brakesCheckBoxes,
+                car.getPart(PartType.ENGINE), engineCheckBoxes
+        );
+
+        partsMappedOwnershipLabels = Map.of(
+                car.getPart(PartType.TIRES), tiresOwnershipLabels,
+                car.getPart(PartType.BRAKES), brakesOwnershipLabels,
+                car.getPart(PartType.ENGINE), engineOwnershipLabels
+        );
+
+        for (Map.Entry<Part, List<CheckBox>> entry : partsMappedCheckbox.entrySet()) {
+            List<CheckBox> checkBoxes = entry.getValue();
+            List<Label> ownershipLabels = partsMappedOwnershipLabels.get(entry.getKey());
+
+            for (int i = 0; i < qualities.size(); i++) {
+                PartQuality quality = qualities.get(i);
+                CheckBox checkBox = checkBoxes.get(i);
+                Label ownershipLabel = ownershipLabels.get(i);
+
+                checkBox.setText(quality.getName());
+                checkBox.setDisable(false);
+
+                if (checkOwnership(entry.getKey(), quality)) {
+                    ownershipLabel.setText("(Owned)");
+                }
+            }
+        }
+    }
+
+    public boolean checkOwnership(Part part, PartQuality quality) {
+        return part.getOwnedQualitys().contains(quality);
     }
 
     public void onCarActionButtonClicked(List<Button> carButtons, int carIndex) {
@@ -248,9 +343,9 @@ public class ShopScreenController extends ScreenController{
 
     public void buyCar(int carIndex) {
         if (defaultCarsList.get(carIndex).getCost() > getGameEngine().getPlayer().getBalance()) {
-            shopErrorLabel.setText("Insufficient funds!");
+            carsErrorLabel.setText("Insufficient funds!");
         } else if (getGameEngine().getPlayer().getNumOwnedCars() >= 5) {
-            shopErrorLabel.setText("Garage full!");
+            carsErrorLabel.setText("Garage full!");
         } else {
             getGameEngine().getPlayer().addPurchasedCar(defaultCarsList, carIndex);
         }
@@ -260,14 +355,40 @@ public class ShopScreenController extends ScreenController{
         getGameEngine().getPlayer().removeSoldCar(defaultCarsList, carIndex);
     }
 
+    public void checkTickedParts() {
+        Car car = defaultCarsList.get(selectedCarIndex);
+        if (selectedCarIndex == -1) {
+            partsErrorLabel.setText("Please select a car first!");
+        }
+
+        for (Map.Entry<Part, List<CheckBox>> entry : partsMappedCheckbox.entrySet()) {
+            List<CheckBox> checkBoxes = entry.getValue();
+
+            for (int i = 0; i < qualities.size(); i++) {
+                PartQuality quality = qualities.get(i);
+                CheckBox checkBox = checkBoxes.get(i);
+                if (checkBox.isSelected()) {
+                    entry.getKey().buyQuality(quality);
+                    checkBox.setSelected(false);
+//                    System.out.println(car.getPart(PartType.TIRES).getOwnedQualitys());
+                }
+            }
+        }
+        setParts(car);
+    }
+
     public void updateGarageSpace() {
         int numCars = getGameEngine().getPlayer().getNumOwnedCars();
         garageSpaceLabel.setText("Garage Space " + numCars + "/5");
     }
 
+//    public void clearErrorMessage() {
+//        partsErrorLabel.setText("");
+//    }
+
 //    public void errorLabelStatus() {
 //
-//        shopErrorLabel.setText("");
+//        carErrorLabel.setText("");
 //    }
 
 
