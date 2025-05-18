@@ -9,6 +9,7 @@ public class RacerStatus {
     private double speed;
     private double skillFactor;
     private boolean isPlayer;
+    private double timeSinceLastJitter = 0;
 
     public RacerStatus(Car car, double totalTime, double progress, double speed, boolean isPlayer) {
         this.car = car;
@@ -17,6 +18,18 @@ public class RacerStatus {
         this.speed = speed;
         this.skillFactor = 0.90 + new Random().nextDouble() * 0.2;
         this.isPlayer = isPlayer;
+    }
+
+    public double getTimeSinceLastJitter() {
+        return timeSinceLastJitter;
+    }
+
+    public void addTimeSinceLastJitter(double time) {
+        this.timeSinceLastJitter += time;
+    }
+
+    public void resetJitterTimer() {
+        this.timeSinceLastJitter = 0;
     }
 
     public double getSkillFactor(){

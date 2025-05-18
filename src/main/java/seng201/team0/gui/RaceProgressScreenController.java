@@ -133,7 +133,7 @@ public class RaceProgressScreenController extends ScreenController {
     }
 
     private void raceSimulator() {
-        raceTimeline = new Timeline(new KeyFrame(Duration.seconds(0.1), e -> {
+        raceTimeline = new Timeline(new KeyFrame(Duration.seconds(0.05), e -> {
             updateRacersProgress();
             updateGUI(tickCount);
             tickCount++;
@@ -157,7 +157,7 @@ public class RaceProgressScreenController extends ScreenController {
         raceProgressBar.setProgress(racerStatus.getProgress());
 
         int placing = getPlacing();
-        currentPlacingLabel.setText(String.valueOf(placing));
+        currentPlacingLabel.setText(String.valueOf(placing) + " / " + String.valueOf(racerList.size()));
         double distanceLeft = (1.0 - racerStatus.getProgress()) * currentRoute.getDistanceKm();
         distanceLeftLabel.setText(String.format("%.2f km", distanceLeft));
 
@@ -170,8 +170,14 @@ public class RaceProgressScreenController extends ScreenController {
         for (RacerStatus racer : racerList) {
             double baseSpeed = racer.getSpeed();
             double effectiveSpeed = baseSpeed * racer.getSkillFactor();
-            double smallChange = random.nextDouble(-0.005, 0.005);
-            double kmPerTick = (effectiveSpeed / 36000.0) + smallChange;
+            double smallChange = 0;
+            racer.addTimeSinceLastJitter(0.1);
+
+            if (racer.getTimeSinceLastJitter() >= (3 + Math.random() * 5)){
+                smallChange = random.nextDouble(-0.005, 0.005);
+                racer.resetJitterTimer();
+            }
+            double kmPerTick = ((effectiveSpeed / 36000.0) + smallChange) * 5;
             double currentDistance = racer.getProgress() * currentRoute.getDistanceKm();
             currentDistance += kmPerTick;
             if (random.nextDouble() < 0.005) { // 0.5% chance per tick
