@@ -71,6 +71,15 @@ public class RaceProgressScreenController extends ScreenController {
     @FXML
     private StackPane progressStackPane;
 
+    @FXML
+    private Label eventLabel;
+
+    @FXML
+    private Button noButton;
+
+    @FXML
+    private Button yesButton;
+
     private List<RacerStatus> racerList;
     private Race currentRace;
     private Route currentRoute;
@@ -79,9 +88,9 @@ public class RaceProgressScreenController extends ScreenController {
     private Car playerCar;
     private RacerStatus racerStatus;
     private double tickCount = 0.0;
-
-
-
+    private Set<Integer> triggeredStops = new HashSet<>();
+    private int stopNumber;
+    private int playerPlacing = 0;
 
     public void initialize() {
         updateMenuBar(getGameEngine(), nameLabel, racesRemainingLabel, seasonLengthLabel, bankBalanceLabel);
@@ -106,6 +115,16 @@ public class RaceProgressScreenController extends ScreenController {
                 .orElse(null);
         startRace();
     }
+
+    private void endRace(int currentPlacing) {
+            System.out.println("Ending Race");
+            playerPlacing = currentPlacing;
+            System.out.println("Player got " + playerPlacing);
+            raceTimeline.stop();
+            PauseTransition pause = new PauseTransition(Duration.seconds(5));
+            pause.setOnFinished(event -> getGameEngine().raceCompletionScreenWanted());
+            pause.play();
+        }
 
     private void startRace() {
         //update label to count down
@@ -133,13 +152,101 @@ public class RaceProgressScreenController extends ScreenController {
     }
 
     private void raceSimulator() {
+        fuelProgressBar.setProgress(1.0);
         raceTimeline = new Timeline(new KeyFrame(Duration.seconds(0.05), e -> {
             updateRacersProgress();
             updateGUI(tickCount);
+            checkFuelStopTriggers(raceProgressBar.getProgress());
+            maybeTriggerRandomEvent();
+
             tickCount++;
         }));
         raceTimeline.setCycleCount(Timeline.INDEFINITE);
         raceTimeline.play();
+    }
+
+    private void checkFuelStopTriggers(double currentProgress) {
+        List<Double> stopPoints = fuelStops();
+
+            for (int i = 0; i < stopPoints.size(); i++) {
+                double stopPoint = stopPoints.get(i);
+                if (currentProgress >= stopPoint && !triggeredStops.contains(i)) {
+                    triggeredStops.add(i);
+                    randomRacerFuelled();
+                    askForFuelStop(i + 1); // stop #1, #2, ...
+                }
+            }
+    }
+
+    public void randomRacerFuelled(){
+        Random rand = new Random();
+
+        for(RacerStatus racerStatus : racerList) {
+            if(racerStatus.isPlayer() || racerStatus.hasRefueled()) continue;
+
+            if (rand.nextDouble() < 0.90) {
+                racerStatus.setFuelLevel(racerStatus.getFuelCapacity());
+                racerStatus.setHasRefueled(true);
+            }
+            else{
+                racerStatus.setHasRefueled(true);
+            }
+        }
+    }
+
+    private void askForFuelStop(int i) {
+        stopNumber = i;
+        raceTimeline.pause();
+        eventLabel.setText("Stop for fuel? (5 second penalty)");
+        yesButton.setVisible(true);
+        noButton.setVisible(true);
+    }
+
+    public void noButtonClicked() {
+        raceTimeline.play();
+        noButton.setVisible(false);
+        yesButton.setVisible(false);
+        eventLabel.setText("Fuel stopped skipped");
+    }
+
+    public void pauseForFuelStop() {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Fuel Stop");
+        alert.setHeaderText("Fuel Stop #" + stopNumber);
+        alert.setContentText("Refueling... Please wait 5 seconds");
+
+        Button okButton = (Button) alert.getDialogPane().lookupButton(ButtonType.OK);
+        okButton.setDisable(true);
+
+        alert.show();
+
+        Timeline enableButtonTimer = new Timeline(new KeyFrame(Duration.seconds(5), e -> {
+            okButton.setDisable(false);
+            alert.setContentText("Refueling complete! Click OK to continue.");
+        }));
+
+        enableButtonTimer.setCycleCount(1);
+        enableButtonTimer.play();
+
+        alert.setOnHidden(e -> {
+            racerStatus.setHasRefueled(true);
+            racerStatus.setFuelLevel(racerStatus.getFuelCapacity());
+
+            fuelProgressBar.setProgress(1.0);
+            fuelPercentageLabel.setText("100.0%");
+
+            raceTimeline.play();
+        });
+    }
+
+    public void yesButtonClicked() {
+        pauseForFuelStop();
+        noButton.setVisible(false);
+        yesButton.setVisible(true);
+        eventLabel.setText("Refuelled");
+    }
+
+    private void maybeTriggerRandomEvent() {
     }
 
     private int getPlacing(){
@@ -178,17 +285,30 @@ public class RaceProgressScreenController extends ScreenController {
                 racer.resetJitterTimer();
             }
             double kmPerTick = ((effectiveSpeed / 36000.0) + smallChange) * 5;
+            racer.consumeFuel(kmPerTick);
             double currentDistance = racer.getProgress() * currentRoute.getDistanceKm();
             currentDistance += kmPerTick;
             if (random.nextDouble() < 0.005) { // 0.5% chance per tick
                 kmPerTick *= 0.8; // simulate minor handling error
             }
-
+            if (racer.getFuelLevel() <= 0) {
+                racer.setSpeed(0.2); //limp mode
+            }
+            if (racer.isPlayer()){
+                fuelProgressBar.setProgress(racer.getFuelLevel() / racer.getFuelCapacity());
+                fuelPercentageLabel.setText(String.format("%.1f%%",
+                        100 * racer.getFuelLevel() / racer.getFuelCapacity()));
+            }
             double newProgress = currentDistance / currentRoute.getDistanceKm();
             newProgress = Math.min(1.0, newProgress);
 
             racer.setProgress(newProgress);
             racer.setTotalTime(racer.getTotalTime() + 0.1);
+
+            if (racer.isPlayer() && racer.getProgress() >= 1.0) {
+                int placing = getPlacing();
+                endRace(placing);
+            }
         }
     }
 
@@ -206,13 +326,15 @@ public class RaceProgressScreenController extends ScreenController {
 
 
     private void drawFuelStopMarkers(List<Double> fuelStopFractions){
+        final double alignmentOffset = 0.04; // shift 5% forward (tweak as needed)
+
         fuelStopOverlay.getChildren().clear();
 
         double barWidth = raceProgressBar.getWidth();
         double barHeight = raceProgressBar.getHeight();
 
         for (double fraction : fuelStopFractions) {
-            double xPosition = fraction * barWidth;
+            double xPosition = (fraction + alignmentOffset) * barWidth;
 
             Line marker = new Line(xPosition, 0, xPosition, barHeight);
             marker.setStroke(Color.RED);

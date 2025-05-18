@@ -7,17 +7,31 @@ public class RacerStatus {
     private double totalTime;
     private double progress;
     private double speed;
+    private double fuelLevel;
+    private double fuelCapacity;
     private double skillFactor;
     private boolean isPlayer;
     private double timeSinceLastJitter = 0;
+    private boolean hasRefueled = false;
+
 
     public RacerStatus(Car car, double totalTime, double progress, double speed, boolean isPlayer) {
         this.car = car;
         this.totalTime = totalTime;
         this.progress = progress;
+        this.fuelCapacity = car.getRange();
+        this.fuelLevel = this.fuelCapacity;
         this.speed = speed;
         this.skillFactor = 0.90 + new Random().nextDouble() * 0.2;
         this.isPlayer = isPlayer;
+    }
+
+    public boolean hasRefueled() {
+        return hasRefueled;
+    }
+
+    public void setHasRefueled(boolean hasRefueled) {
+        this.hasRefueled = hasRefueled;
     }
 
     public double getTimeSinceLastJitter() {
@@ -54,10 +68,20 @@ public class RacerStatus {
     }
     public void setSpeed(double speed) {
         this.speed = speed;
+        this.car.setSpeed(String.valueOf(speed));
     }
     public void setTotalTime(double totalTime) {
         this.totalTime = totalTime;
     }
+    public void consumeFuel(double amount) { this.fuelLevel = Math.max(0, fuelLevel - amount); }
+    public double getFuelLevel() { return fuelLevel; }
+    public void setFuelLevel(double fuelLevel) { this.fuelLevel = fuelLevel; }
+    public double getFuelCapacity() { return fuelCapacity; }
+    public void setFuelCapacity(double fuelCapacity) {
+        this.fuelCapacity = fuelCapacity;
+        this.fuelLevel = fuelCapacity; // Optional: auto reset on capacity set
+    }
+
 
 
 

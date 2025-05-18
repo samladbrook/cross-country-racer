@@ -25,6 +25,11 @@ public class GameEngine {
     private boolean gameOver = false;
     private final ScreenNavigator navigator;
     private  List<RacerStatus> racerList = new ArrayList<>();
+    private int lastRacePlacing;
+    private double lastRaceDuration;
+    private int lastRaceRandomEvents;
+    private int lastRacePrizeMoney;
+    private String lastRaceName;
 
     public GameEngine(ScreenNavigator navigator) {
         this.navigator = navigator;
@@ -35,6 +40,26 @@ public class GameEngine {
         navigator.launchSetupScreen(this);
     }
 
+    public int getLastRacePlacing(){ return lastRacePlacing;}
+    public double getLastRaceDuration(){ return lastRaceDuration;}
+    public int getLastRaceRandomEvents(){ return lastRaceRandomEvents;}
+    public int getLastRacePrizeMoney(){ return lastRacePrizeMoney;}
+    public String getLastRaceName() {return lastRaceName;}
+    public void setLastRacePlacing(int lastRacePlacing) {
+        this.lastRacePlacing = lastRacePlacing;
+    }
+    public void setLastRaceDuration(double lastRaceDuration) {
+        this.lastRaceDuration = lastRaceDuration;
+    }
+    public void setLastRaceRandomEvents(int lastRaceRandomEvents) {
+        this.lastRaceRandomEvents = lastRaceRandomEvents;
+    }
+    public void setLastRacePrizeMoney(int lastRacePrizeMoney) {
+        this.lastRacePrizeMoney = lastRacePrizeMoney;
+    }
+    public void setLastRaceName(String lastRaceName) {
+        this.lastRaceName = lastRaceName;
+    }
 
     public void mainMenuScreenWanted() {
         navigator.launchMainScreen(this);

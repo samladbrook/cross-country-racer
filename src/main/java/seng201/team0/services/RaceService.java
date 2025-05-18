@@ -17,7 +17,7 @@ public class RaceService {
                 new Route("Speedway","Speedway with infield shortcut – risky but rewarding.", 20, 1, 7.5)
         );
         List<Route> race2Routes = List.of(
-                new Route("Constal Cliffs","Coastal cliffs – tight curves above the sea.", 100, 3, 6.0),
+                new Route("Constal Cliffs","Coastal cliffs – tight curves above the sea.", 90, 3, 6.0),
                 new Route("City Streets","Neon city streets – bright lights and sharp turns.", 70, 2, 8.0)
         );
         List<Route> race3Routes = List.of(
