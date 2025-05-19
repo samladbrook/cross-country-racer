@@ -30,6 +30,7 @@ public class GameEngine {
     private int lastRaceRandomEvents;
     private int lastRacePrizeMoney;
     private String lastRaceName;
+    private List<RacerStatus> lastSortedRacers;
 
     public GameEngine(ScreenNavigator navigator) {
         this.navigator = navigator;
@@ -59,6 +60,12 @@ public class GameEngine {
     }
     public void setLastRaceName(String lastRaceName) {
         this.lastRaceName = lastRaceName;
+    }
+    public void setLastSortedRacers(List<RacerStatus> sortedRacers) {
+        this.lastSortedRacers = new ArrayList<>(sortedRacers);
+    }
+    public List<RacerStatus> getLastSortedRacers(){
+        return lastSortedRacers;
     }
 
     public void mainMenuScreenWanted() {

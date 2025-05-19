@@ -1,11 +1,16 @@
 package seng201.team0.gui;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.VBox;
 import seng201.team0.GameEngine;
+import seng201.team0.models.RacerStatus;
 
 import java.awt.event.ActionEvent;
+import java.util.List;
 
 public class RaceCompletionScreenController extends ScreenController {
     public RaceCompletionScreenController(GameEngine gameEngine) {
@@ -46,18 +51,62 @@ public class RaceCompletionScreenController extends ScreenController {
     @FXML
     private Label raceName;
 
+    @FXML
+    private VBox leaderboardVBox;
+
+    @FXML
+    private ScrollPane leaderboardScrollPane;
+
+    private List<RacerStatus> leaderboard;
+
     public void initialize() {
         updateMenuBar(getGameEngine(), nameLabel, racesRemainingLabel, seasonLengthLabel, bankBalanceLabel);
         mainMenuButton.setOnAction(event -> mainMenuButtonClicked());
 
         GameEngine engine = getGameEngine();
-
+        leaderboard = engine.getLastSortedRacers();
         positionLabel.setText(String.valueOf(engine.getLastRacePlacing()));
         durationLabel.setText(String.format("%.1f seconds", engine.getLastRaceDuration()));
         numRandomEventsLabel.setText("" + engine.getLastRaceRandomEvents());
         prizeMoneyLabel.setText("$" + engine.getLastRacePrizeMoney());
         raceName.setText(engine.getLastRaceName());
+        populateLeaderboard();
     }
+
+    private void populateLeaderboard() {
+        leaderboardVBox.getChildren().clear();
+
+        Label playerLabel = null;
+
+        for (int i = 0; i < leaderboard.size(); i++) {
+            RacerStatus racer = leaderboard.get(i);
+            Label entry = new Label((i + 1) + ". " + racer.getName());
+
+            if (racer.isPlayer()){
+                entry.setStyle(
+                        "-fx-font-weight: bold;" +
+                                "-fx-text-fill: black;" +
+                                "-fx-background-color: gold;" +
+                                "-fx-padding: 5px;" +
+                                "-fx-background-radius: 4px;"
+                );
+                playerLabel = entry;
+            }
+
+            leaderboardVBox.getChildren().add(entry);
+
+            if(playerLabel != null){
+                final Label target = playerLabel;
+
+                Platform.runLater(() -> {
+                    double contentHeight = leaderboardVBox.getHeight();
+                    double labelHeight = target.getHeight();
+                    double labelY = target.getLayoutY();
+                    double scrollY = (labelY + labelHeight / 2 -leaderboardScrollPane.getHeight()/ 2) / (contentHeight - leaderboardScrollPane.getHeight());
+                    leaderboardScrollPane.setVvalue(Math.max(0, Math.min(1, scrollY)));
+                });
+            }
+    }}
 
     @FXML
     public void mainMenuButtonClicked() {

@@ -6,10 +6,7 @@ import javafx.animation.Timeline;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Alert;
-import javafx.scene.control.ButtonType;
-import javafx.scene.control.Label;
-import javafx.scene.control.ProgressBar;
+import javafx.scene.control.*;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Line;
@@ -17,8 +14,8 @@ import javafx.util.Duration;
 import seng201.team0.GameEngine;
 import seng201.team0.gui.ScreenController;
 import seng201.team0.models.*;
-import javafx.scene.control.Button;
 import javafx.scene.paint.Color;
+import javafx.scene.layout.VBox;
 
 
 import java.util.*;
@@ -32,7 +29,7 @@ public class RaceProgressScreenController extends ScreenController {
     protected String getTitle() {return "Race Progress Screen";}
 
     @Override
-    protected String getFxmlFile(){return "/fxml/RaceProgressScreen.fxml";}
+    protected String getFxmlFile(){return "/fxml/raceProgreeBackup.fxml";}//"/fxml/RaceProgressScreen.fxml";}
 
     //code for menu bar
     @FXML
@@ -80,6 +77,12 @@ public class RaceProgressScreenController extends ScreenController {
     @FXML
     private Button yesButton;
 
+    @FXML
+    private VBox leaderboardVBox;
+
+    @FXML
+    private ScrollPane leaderboardScrollPane;
+
     private List<RacerStatus> racerList;
     private Race currentRace;
     private Route currentRoute;
@@ -114,6 +117,7 @@ public class RaceProgressScreenController extends ScreenController {
                 .filter(RacerStatus::isPlayer)
                 .findFirst()
                 .orElse(null);
+        updateLeaderboard(racerList);
         startRace();
     }
 
@@ -123,8 +127,14 @@ public class RaceProgressScreenController extends ScreenController {
 
 
         int prizeMoney = calculatePrizeMoney(currentPlacing);
-        
+        //get the final placings
+        List<RacerStatus> finalSorted = new ArrayList<>(racerList);
+        finalSorted.sort(Comparator
+                .comparingDouble(RacerStatus::getProgress).reversed()
+                .thenComparingDouble(RacerStatus::getTotalTime));
+
         GameEngine engine = getGameEngine();
+        engine.setLastSortedRacers(finalSorted);
         engine.setLastRaceDuration(racerStatus.getTotalTime());
         engine.setLastRaceName(currentRace.getName());
         engine.setLastRacePlacing(currentPlacing);
@@ -183,6 +193,42 @@ public class RaceProgressScreenController extends ScreenController {
         }));
         raceTimeline.setCycleCount(Timeline.INDEFINITE);
         raceTimeline.play();
+    }
+    //new change
+    private void updateLeaderboard(List<RacerStatus> sortedRacers){
+        leaderboardVBox.getChildren().clear();
+
+        Label playerLabel = null;
+
+        for (int i = 0; i < sortedRacers.size(); i++) {
+            RacerStatus racer = sortedRacers.get(i);
+            Label entry = new Label((i + 1) + ". " + racer.getName());
+
+            if (racer.isPlayer()){
+                entry.setStyle(
+                        "-fx-font-weight: bold;" +
+                                "-fx-text-fill: black;" +
+                                "-fx-background-color: gold;" +
+                                "-fx-padding: 5px;" +
+                                "-fx-background-radius: 4px;"
+                );
+                playerLabel = entry;
+            }
+
+            leaderboardVBox.getChildren().add(entry);
+        }
+
+        if(playerLabel != null){
+            final Label target = playerLabel;
+
+            Platform.runLater(() -> {
+                double contentHeight = leaderboardVBox.getHeight();
+                double labelHeight = target.getHeight();
+                double labelY = target.getLayoutY();
+                double scrollY = (labelY + labelHeight / 2 -leaderboardScrollPane.getHeight()/ 2) / (contentHeight - leaderboardScrollPane.getHeight());
+                leaderboardScrollPane.setVvalue(Math.max(0, Math.min(1, scrollY)));
+            });
+        }
     }
 
     private void checkFuelStopTriggers(double currentProgress) {
@@ -284,11 +330,16 @@ public class RaceProgressScreenController extends ScreenController {
     private void updateGUI(double tickCount) {
         raceProgressBar.setProgress(racerStatus.getProgress());
 
+        List<RacerStatus> sorted = new ArrayList<>(racerList);
+        sorted.sort(Comparator
+                .comparingDouble(RacerStatus::getProgress).reversed()
+                .thenComparingDouble(RacerStatus::getTotalTime));
+
         int placing = getPlacing();
         currentPlacingLabel.setText(String.valueOf(placing) + " / " + String.valueOf(racerList.size()));
         double distanceLeft = (1.0 - racerStatus.getProgress()) * currentRoute.getDistanceKm();
         distanceLeftLabel.setText(String.format("%.2f km", distanceLeft));
-
+        updateLeaderboard(sorted);
 
         System.out.println(racerStatus.toString());
     }
