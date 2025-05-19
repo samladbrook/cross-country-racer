@@ -214,7 +214,7 @@
                               <Insets left="10.0" top="5.0" />
                            </GridPane.margin>
                         </Label>
-                        <Label fx:id="shopErrorLabel" layoutX="20.0" layoutY="64.0" textFill="#cc0000" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
+                        <Label fx:id="carsErrorLabel" layoutX="20.0" layoutY="64.0" textFill="#cc0000" GridPane.halignment="RIGHT" GridPane.rowIndex="1">
                            <font>
                               <Font size="12.0" />
                            </font>

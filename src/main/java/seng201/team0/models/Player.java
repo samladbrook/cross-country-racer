@@ -40,6 +40,11 @@ public class Player {
     public void updateBalance(int value) {
         this.balance += value;
         System.out.println("New Balence: " + this.balance);
+
+    }
+
+    public boolean canAfford(int value) {
+        return balance >= value;
     }
     public List<Car> getOwnedCarsList() {
         return ownedCarsList;
@@ -78,14 +83,12 @@ public class Player {
         return playerScore;
     }
 
-    public void addPurchasedCar(List<Car> defaultCarsList, int carIndex) {
-        Car purchasedCar = defaultCarsList.get(carIndex);
+    public void addPurchasedCar(Car purchasedCar) {
         ownedCarsList.add(purchasedCar);
         updateBalance(-purchasedCar.getCost());
     }
 
-    public void removeSoldCar(List<Car> defaultCarsList, int carIndex) {
-        Car soldCar = defaultCarsList.get(carIndex);
+    public void removeSoldCar(Car soldCar) {
         ownedCarsList.remove(soldCar);
         updateBalance(soldCar.getCost());
     }

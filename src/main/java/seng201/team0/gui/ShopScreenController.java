@@ -313,9 +313,13 @@ public class ShopScreenController extends ScreenController{
                 if (checkBox.isSelected()) {
                     if (buyAction) {
                         if (car.checkPartOwnership(car, partType, partQuality) == null) {
-                            Part part = new Part(partType, partQuality);
-                            car.buyPart(part);
-                            getGameEngine().getPlayer().updateBalance(-partQuality.getPrice());
+                            if (getGameEngine().getPlayer().canAfford(partQuality.getPrice())) {
+                                Part part = new Part(partType, partQuality);
+                                car.buyPart(part);
+                                getGameEngine().getPlayer().updateBalance(-partQuality.getPrice());
+                            } else {
+                                partsErrorLabel.setText("Insufficient funds!");
+                            }
                         }
                         else {
                             partsErrorLabel.setText(partType.getPartName() + " " + partQuality.getName() + " quality is already owned");
@@ -336,13 +340,14 @@ public class ShopScreenController extends ScreenController{
     }
 
     public void onCarActionButtonClicked(List<Button> carButtons, int carIndex) {
-        updateStats(defaultCarsList.get(carIndex));
+        Car car = defaultCarsList.get(carIndex);
+        updateStats(car);
 //        onCarButtonClicked(carButtons, carIndex);
 
         if (!carOwnedCheck(carIndex)) {
-            buyCar(carIndex);
+            buyCar(car);
         } else {
-            sellCar(carIndex);
+            sellCar(car);
         }
 
         initialize();
@@ -369,18 +374,18 @@ public class ShopScreenController extends ScreenController{
         return ownedCarsList.contains(defaultCarsList.get(carIndex));
     }
 
-    public void buyCar(int carIndex) {
-        if (defaultCarsList.get(carIndex).getCost() > getGameEngine().getPlayer().getBalance()) {
+    public void buyCar(Car car) {
+        if (!getGameEngine().getPlayer().canAfford(car.getCost())) {
             carsErrorLabel.setText("Insufficient funds!");
         } else if (getGameEngine().getPlayer().getNumOwnedCars() >= 5) {
             carsErrorLabel.setText("Garage full!");
         } else {
-            getGameEngine().getPlayer().addPurchasedCar(defaultCarsList, carIndex);
+            getGameEngine().getPlayer().addPurchasedCar(car);
         }
     }
 
-    public void sellCar(int carIndex) {
-        getGameEngine().getPlayer().removeSoldCar(defaultCarsList, carIndex);
+    public void sellCar(Car car) {
+        getGameEngine().getPlayer().removeSoldCar(car);
     }
 
 
