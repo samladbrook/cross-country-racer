@@ -139,6 +139,20 @@ public class GameEngine {
         return racerList;
     }
 
+    public String getRacerName(){
+        String[] FIRST_NAMES = {
+                "Max", "Lewis", "Sebastian", "Nico", "Chase", "Hunter", "Jett", "Blaze", "Axel",
+                "Ryder", "Enzo", "Cruz", "Rocco", "Logan", "Cole", "Dash", "Troy", "Mason", "Luca", "Phoenix"
+        };
+        String[] LAST_NAMES = {
+                "Hamilton", "Verstappen", "Speed", "Andretti", "Montoya", "Storm", "Nitro", "Drift", "Blaze",
+                "Throttle", "Powers", "Hunt", "Fury", "Diesel", "Rocket", "Maverick", "Vortex", "Torque", "Asphalt", "Burnett"
+        };
+        String first = FIRST_NAMES[(int) (Math.random() * FIRST_NAMES.length)];
+        String last = LAST_NAMES[(int) (Math.random() * LAST_NAMES.length)];
+        return first + " " + last;
+    }
+
     public void generateRacerList() {
         Random rand = new Random();
 
@@ -150,8 +164,9 @@ public class GameEngine {
             possibleOppCars = possibleOppCars.subList(3, 6); //should be the three slowest cars
         }
         for (int i = 0; i < numOpponents; i++){
+            String name = getRacerName();
             Car racerCar = possibleOppCars.get(rand.nextInt(0, possibleOppCars.size()));
-            RacerStatus curStatus = new RacerStatus(racerCar,
+            RacerStatus curStatus = new RacerStatus(name, racerCar,
                     0.0, 0.0,
                     Double.parseDouble(racerCar.getSpeed()), false);
             racerList.add(curStatus);

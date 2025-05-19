@@ -108,7 +108,7 @@ public class RaceProgressScreenController extends ScreenController {
         currentRace = getGameEngine().getCurrentRace();
         racerList = getGameEngine().getRacerList();
         playerCar = getGameEngine().getPlayer().getCurrentSelectedCar();
-        racerList.add(new RacerStatus(playerCar,
+        racerList.add(new RacerStatus(getGameEngine().getPlayer().getName(), playerCar,
                 0, 0, Double.parseDouble(playerCar.getSpeed()), true));
         racerStatus = racerList.stream()
                 .filter(RacerStatus::isPlayer)
@@ -118,20 +118,33 @@ public class RaceProgressScreenController extends ScreenController {
     }
 
     private void endRace(int currentPlacing) {
+        //raceTimeline.stop();
         raceFinished = true;
-        raceTimeline.stop();
 
+
+        int prizeMoney = calculatePrizeMoney(currentPlacing);
+        
         GameEngine engine = getGameEngine();
         engine.setLastRaceDuration(racerStatus.getTotalTime());
         engine.setLastRaceName(currentRace.getName());
         engine.setLastRacePlacing(currentPlacing);
-        engine.setLastRacePrizeMoney(currentRace.getPrizeMoney());//this needs to be changed
+        engine.setLastRacePrizeMoney(prizeMoney);//this needs to be changed
         engine.setLastRaceRandomEvents(0);//also needs to be adjusted
 
         PauseTransition pause = new PauseTransition(Duration.seconds(5));
         pause.setOnFinished(event -> getGameEngine().raceCompletionScreenWanted());
         pause.play();
         }
+
+    private int calculatePrizeMoney(int currentPlacing) {
+        return switch (currentPlacing) {
+            case 1 -> currentRace.getPrizeMoney();
+            case 2 -> (int) (currentRace.getPrizeMoney() * 0.8);
+            case 3 -> (int) (currentRace.getPrizeMoney() * 0.6);
+            case 4,5,6,7,8,9,10 -> (int) (currentRace.getPrizeMoney() * 0.2);
+            default -> 0;
+        };
+    }
 
     private void startRace() {
         //update label to count down
@@ -192,6 +205,7 @@ public class RaceProgressScreenController extends ScreenController {
             if(racerStatus.isPlayer() || racerStatus.hasRefueled()) continue;
 
             if (rand.nextDouble() < 0.90) {
+                racerStatus.setTotalTime(racerStatus.getTotalTime() + 5);
                 racerStatus.setFuelLevel(racerStatus.getFuelCapacity());
                 racerStatus.setHasRefueled(true);
             }
@@ -311,8 +325,10 @@ public class RaceProgressScreenController extends ScreenController {
 
             racer.setProgress(newProgress);
             racer.setTotalTime(racer.getTotalTime() + 0.1);
-
-            if (racer.isPlayer() && racer.getProgress() >= 1.0) {
+            //have to stop at 99% to prevent placing system breaking
+            if (racer.isPlayer() && racer.getProgress() >= 0.99) {
+                raceProgressBar.setProgress(1.0);
+                raceTimeline.stop();
                 int placing = getPlacing();
                 endRace(placing);
             }

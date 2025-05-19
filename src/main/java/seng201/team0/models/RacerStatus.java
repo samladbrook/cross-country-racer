@@ -13,17 +13,26 @@ public class RacerStatus {
     private boolean isPlayer;
     private double timeSinceLastJitter = 0;
     private boolean hasRefueled = false;
+    private String name;
 
 
-    public RacerStatus(Car car, double totalTime, double progress, double speed, boolean isPlayer) {
+    public RacerStatus(String name, Car car, double totalTime, double progress, double speed, boolean isPlayer) {
         this.car = car;
         this.totalTime = totalTime;
         this.progress = progress;
         this.fuelCapacity = car.getRange();
         this.fuelLevel = this.fuelCapacity;
-        this.speed = speed;
+        this.speed = speed *10; //remeber to remove
         this.skillFactor = 0.90 + new Random().nextDouble() * 0.2;
         this.isPlayer = isPlayer;
+        this.name = name;
+    }
+
+    public String getName() {
+        return name;
+    }
+    public void setName(String name) {
+        this.name = name;
     }
 
     public boolean hasRefueled() {

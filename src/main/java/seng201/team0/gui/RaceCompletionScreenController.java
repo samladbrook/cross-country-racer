@@ -52,11 +52,11 @@ public class RaceCompletionScreenController extends ScreenController {
 
         GameEngine engine = getGameEngine();
 
-        positionLabel.setText("Position: " + engine.getLastRacePlacing());
-        durationLabel.setText(String.format("Time: %.1f seconds", engine.getLastRaceDuration()));
-        numRandomEventsLabel.setText("Random Events: " + engine.getLastRaceRandomEvents());
-        prizeMoneyLabel.setText("Prize Money: $" + engine.getLastRacePrizeMoney());
-        raceName.setText("Race: " + engine.getLastRaceName());
+        positionLabel.setText(String.valueOf(engine.getLastRacePlacing()));
+        durationLabel.setText(String.format("%.1f seconds", engine.getLastRaceDuration()));
+        numRandomEventsLabel.setText("" + engine.getLastRaceRandomEvents());
+        prizeMoneyLabel.setText("$" + engine.getLastRacePrizeMoney());
+        raceName.setText(engine.getLastRaceName());
     }
 
     @FXML
