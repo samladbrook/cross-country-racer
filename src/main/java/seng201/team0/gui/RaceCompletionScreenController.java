@@ -50,6 +50,13 @@ public class RaceCompletionScreenController extends ScreenController {
         updateMenuBar(getGameEngine(), nameLabel, racesRemainingLabel, seasonLengthLabel, bankBalanceLabel);
         mainMenuButton.setOnAction(event -> mainMenuButtonClicked());
 
+        GameEngine engine = getGameEngine();
+
+        positionLabel.setText("Position: " + engine.getLastRacePlacing());
+        durationLabel.setText(String.format("Time: %.1f seconds", engine.getLastRaceDuration()));
+        numRandomEventsLabel.setText("Random Events: " + engine.getLastRaceRandomEvents());
+        prizeMoneyLabel.setText("Prize Money: $" + engine.getLastRacePrizeMoney());
+        raceName.setText("Race: " + engine.getLastRaceName());
     }
 
     @FXML

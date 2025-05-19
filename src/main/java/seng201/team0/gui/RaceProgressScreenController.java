@@ -91,6 +91,7 @@ public class RaceProgressScreenController extends ScreenController {
     private Set<Integer> triggeredStops = new HashSet<>();
     private int stopNumber;
     private int playerPlacing = 0;
+    private boolean raceFinished = false;
 
     public void initialize() {
         updateMenuBar(getGameEngine(), nameLabel, racesRemainingLabel, seasonLengthLabel, bankBalanceLabel);
@@ -117,13 +118,19 @@ public class RaceProgressScreenController extends ScreenController {
     }
 
     private void endRace(int currentPlacing) {
-            System.out.println("Ending Race");
-            playerPlacing = currentPlacing;
-            System.out.println("Player got " + playerPlacing);
-            raceTimeline.stop();
-            PauseTransition pause = new PauseTransition(Duration.seconds(5));
-            pause.setOnFinished(event -> getGameEngine().raceCompletionScreenWanted());
-            pause.play();
+        raceFinished = true;
+        raceTimeline.stop();
+
+        GameEngine engine = getGameEngine();
+        engine.setLastRaceDuration(racerStatus.getTotalTime());
+        engine.setLastRaceName(currentRace.getName());
+        engine.setLastRacePlacing(currentPlacing);
+        engine.setLastRacePrizeMoney(currentRace.getPrizeMoney());//this needs to be changed
+        engine.setLastRaceRandomEvents(0);//also needs to be adjusted
+
+        PauseTransition pause = new PauseTransition(Duration.seconds(5));
+        pause.setOnFinished(event -> getGameEngine().raceCompletionScreenWanted());
+        pause.play();
         }
 
     private void startRace() {
