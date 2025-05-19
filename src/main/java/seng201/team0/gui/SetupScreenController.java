@@ -152,8 +152,8 @@ public class SetupScreenController extends ScreenController {
     public void updateStats(Car car) {
         this.statisticsLabel.setText(car.getName() + " Statistics:");
         this.speedLabel.setText("Speed: " + car.getSpeed() + "kph");
-        this.handlingLabel.setText("Handling: " + car.getHandling().getName());
-        this.reliabilityLabel.setText("Reliability: " + car.getReliability().getName());
+        this.handlingLabel.setText("Handling: " + car.getCurrentHandling().getName());
+        this.reliabilityLabel.setText("Reliability: " + car.getCurrentReliability().getName());
         this.fuelLabel.setText("Fuel: " + car.getFuel());
         this.costLabel.setText("Cost: " + car.getCost());
     }
@@ -215,7 +215,7 @@ public class SetupScreenController extends ScreenController {
     }
 
     public ArrayList<Car> cleanSelectedCarsList(Car[] selectedCars) {
-        ArrayList<Car> cleanCarsList = new ArrayList<Car>();
+        ArrayList<Car> cleanCarsList = new ArrayList<>();
         for (Car car : selectedCars) {
             if (car != null) {
                 cleanCarsList.add(car);
