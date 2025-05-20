@@ -32,9 +32,10 @@ public class RacerStatus {
     private double generateSkillFactor() {
         Random rand = new Random();
         if (isPlayer) {
-            skillFactor = 0.9 + (double) (car.getCurrentHandling().getQualityMeasure()) / 10;
+            skillFactor = 1.2;
+            //skillFactor = 0.9 + (double) (car.getCurrentHandling().getQualityMeasure()) / 5;
         } else {
-            skillFactor = 0.9 + rand.nextDouble(0, 0.6);
+            skillFactor = 0.9 + rand.nextDouble(0, 0.4);
         }
         return skillFactor;
     }
