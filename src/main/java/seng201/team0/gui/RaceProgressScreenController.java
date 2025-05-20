@@ -344,7 +344,50 @@ public class RaceProgressScreenController extends ScreenController {
     }
 
     private void playerDNF(){
+        raceTimeline.pause();
 
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Breakdown");
+        alert.setHeaderText("Your car has broken down!");
+        alert.setContentText("You can try to fix it or you can quit the race.");
+
+        ButtonType tryFixButton = new ButtonType("Try Fix");
+        ButtonType quitButton = new ButtonType("Quit", ButtonBar.ButtonData.CANCEL_CLOSE);
+
+        alert.getButtonTypes().setAll(tryFixButton, quitButton);
+
+        alert.showAndWait().ifPresent(response -> {
+            if (response == tryFixButton) {
+                Random rand = new Random();
+                if(rand.nextDouble() <= 0.2) {
+                    eventLabel.setText("Fix successful! Back in race after 5 second delay.");
+                    Timeline fixTimer = new Timeline(new KeyFrame(Duration.seconds(5), event -> {
+                        raceTimeline.play();
+                    }));
+                    fixTimer.setCycleCount(1);
+                    fixTimer.play();
+                }
+                else{
+                    Alert failAlert = new Alert(Alert.AlertType.INFORMATION);
+                    failAlert.setTitle("Disqualifed");
+                    failAlert.setHeaderText("Repair failed");
+                    failAlert.setContentText("You couldn’t fix the issue. You are disqualified.");
+
+                    failAlert.showAndWait();
+                    getGameEngine().setLastRacePlacing(racerList.size());
+                    getGameEngine().setLastRacePrizeMoney(-20);
+                    getGameEngine().setLastRaceDuration(-1);
+                    getGameEngine().setLastRaceRandomEvents(1);
+                    getGameEngine().raceCompletionScreenWanted();
+                }
+            } else{
+                getGameEngine().setLastRacePlacing(racerList.size());
+                getGameEngine().setLastRacePrizeMoney(-20);
+                getGameEngine().setLastRaceDuration(-1);
+                getGameEngine().setLastRaceRandomEvents(1);
+                getGameEngine().raceCompletionScreenWanted();
+            }
+        });
     }
 
     private void playerSpeedModifier(double multiplier, String message){
