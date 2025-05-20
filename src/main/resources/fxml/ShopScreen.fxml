@@ -314,7 +314,7 @@
                                                             <Insets right="10.0" />
                                                          </GridPane.margin>
                                                       </Label>
-                                                      <Label fx:id="partsErrorLabel" GridPane.rowIndex="3">
+                                                      <Label fx:id="partsErrorLabel" textFill="#cc0000" GridPane.rowIndex="3">
                                                          <GridPane.margin>
                                                             <Insets bottom="7.0" />
                                                          </GridPane.margin>

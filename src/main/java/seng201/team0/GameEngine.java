@@ -5,6 +5,7 @@ import seng201.team0.models.*;
 import seng201.team0.services.CarService;
 import seng201.team0.services.RaceService;
 import seng201.team0.services.ShopService;
+//import seng201.team0.gui.SetupScreenController;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -124,14 +125,6 @@ public class GameEngine {
 
     public void setSeasonLength(int seasonLength) {
         this.seasonLength = seasonLength;
-    }
-
-    public void setStartingBalance() {
-        this.startingBalance = 100;
-    }
-
-    public int getStartingBalance() {
-        return this.startingBalance;
     }
 
     public RaceService getRaceService() {

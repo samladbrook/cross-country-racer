@@ -101,36 +101,32 @@ public class SetupScreenController extends ScreenController {
     public void onContinueClicked() {
         if (checkValidInputs()) {
             ArrayList<Car> cleanCarsList = cleanSelectedCarsList(this.selectedCars);
-            getGameEngine().startNewGame(this.nameTextField.getText(), 100, cleanCarsList, this.selectedDifficulty);
+            getGameEngine().startNewGame(this.nameTextField.getText(), this.balance, cleanCarsList, this.selectedDifficulty);
         }
     }
 
     private Difficulty selectedDifficulty;
-    private int selectedCarIndex = -1;
+    private int selectedCarIndex;
     private final Car[] selectedCars = new Car[3];
     private int balance;
+    private List<Car> defaultCarList;
 
 
     public void initialize() {
 //        So cursor doesn't immediately go to the name text field
         Platform.runLater(() -> anchorPane.requestFocus());
 
-        getGameEngine().setStartingBalance();
-        this.balance = getGameEngine().getStartingBalance();
+        this.selectedCarIndex = -1;
 
-        balanceLabel.setText("Balance: $" + balance);
-
-        List<Button> carButtons = List.of(car1Button, car2Button, car3Button, car4Button, car5Button, car6Button);
         List<Button> selectedCarButtons = List.of(selectedCar1Button, selectedCar2Button, selectedCar3Button);
 
-        for (int i = 0; i < carButtons.size(); i++) {
-            int buttonIndex = i;
-            carButtons.get(i).setOnAction(event -> onCarButtonClicked(carButtons, buttonIndex));
-            carButtons.get(i).setText(String.valueOf(getGameEngine().getCarService().getDefaultCarsList().get(buttonIndex).getName()));
-        }
+        this.defaultCarList = getGameEngine().getCarService().getDefaultCarsList();
+
+        carButtonInitializer();
 
         for (int i = 0; i < selectedCarButtons.size(); i++) {
             int buttonIndex = i; // variables used within lambdas must be final
+            selectedCarButtons.get(i).setText("Car " + (i+1));
             selectedCarButtons.get(i).setOnAction(event ->
                     onSelectedCarButtonClicked(selectedCarButtons, buttonIndex));
         }
@@ -138,22 +134,34 @@ public class SetupScreenController extends ScreenController {
         difficultyGroup = new ToggleGroup();
         rookieRadioButton.setToggleGroup(difficultyGroup);
         proRadioButton.setToggleGroup(difficultyGroup);
+        errorMessageLabel.setText("");
 
         seasonLengthSlider.valueProperty().addListener((observable, oldValue, newValue) ->
                 getGameEngine().setSeasonLength(newValue.intValue()));
 
     }
 
-    public void onCarButtonClicked(List<Button> carButtons, int carIndex) {
-        updateStats(getGameEngine().getCarService().getDefaultCarsList().get(carIndex));
-        this.selectedCarIndex = carIndex;
-        carButtons.forEach(button -> {
-            if (button == carButtons.get(carIndex)) {
-                button.setStyle("-fx-background-color: #b3b3b3; -fx-background-radius: 5;");
-            } else {
-                button.setStyle("");
+    public void carButtonInitializer() {
+        List<Button> carButtons = List.of(car1Button, car2Button, car3Button, car4Button, car5Button, car6Button);
+        for (int i = 0; i < carButtons.size(); i++) {
+            int carButtonIndex = i;
+            Button carButton = carButtons.get(i);
+            carButton.setOnAction(event -> onCarButtonClicked(carButtonIndex));
+            carButton.setText(String.valueOf(defaultCarList.get(i).getName()));
+            carButton.setDisable(false);
+            if (defaultCarList.get(i).getCost() > balance && checkDifficultySet()) {
+                carButton.setDisable(true);
             }
-        });
+        }
+    }
+
+    public void onCarButtonClicked(int carIndex) {
+        updateStats(getGameEngine().getCarService().getDefaultCarsList().get(carIndex));
+            this.selectedCarIndex = carIndex;
+    }
+
+    public void removeSelectedCars() {
+        Arrays.fill(selectedCars, null);
     }
 
     public void updateStats(Car car) {
@@ -171,30 +179,58 @@ public class SetupScreenController extends ScreenController {
             Car selectedCar = carService.getDefaultCarsList().get(selectedCarIndex);
             // Only add the selected rocket to the array of selected rockets if it isn't already in
             // the array.
-            if (Arrays.stream(selectedCars).noneMatch(car -> car == selectedCar)) {
+            if (Arrays.stream(selectedCars).noneMatch(car -> car == selectedCar) && checkDifficultySet()) {
                 selectedCarButtons.get(CarIndex).setText(selectedCar.getName());
                 selectedCars[CarIndex] = selectedCar;
+                updateBalance(-selectedCar.getCost());
+                carButtonInitializer();
+            } else if (!checkDifficultySet()) {
+                errorMessageLabel.setText("Select difficulty first");
+            } else {
+                errorMessageLabel.setText(selectedCar.getName() + " is all ready selected");
             }
         }
+        selectedCarIndex = -1;
     }
 
     public void onRookieClicked() {
-        this.selectedDifficulty = Difficulty.ROOKIE;
+        setDifficulty(Difficulty.ROOKIE);
     }
 
     public void onProClicked() {
-        this.selectedDifficulty = Difficulty.PRO;
+        setDifficulty(Difficulty.PRO);
+    }
+
+    public void setDifficulty(Difficulty difficulty) {
+        if (this.selectedDifficulty != null) {
+            removeSelectedCars();
+        }
+
+        this.selectedDifficulty = difficulty;
+        this.balance = difficulty.getStartingBalance();
+        updateBalanceLabel();
+
+        initialize();
+    }
+
+    public void updateBalance(int value) {
+        this.balance += value;
+        updateBalanceLabel();
+    }
+
+    public void updateBalanceLabel() {
+        balanceLabel.setText("Balance: $" + this.balance);
     }
 
     public boolean checkValidInputs() {
         if (!checkValidName()) {
             errorMessageLabel.setText("Invalid Name!");
             return false;
-        } else if (!checkValidCars()) {
-            errorMessageLabel.setText("Select at Least 1 Car!");
-            return false;
         } else if (!checkDifficultySet()) {
             errorMessageLabel.setText("Select a Difficulty!");
+            return false;
+        } else if (!checkValidCars()) {
+            errorMessageLabel.setText("Select at Least 1 Car!");
             return false;
         }
         return true;

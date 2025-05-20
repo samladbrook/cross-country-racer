@@ -57,6 +57,7 @@ public class MainMenuScreenController extends ScreenController {
         shopButton.setOnAction(event -> shopButtonClicked());
         garageButton.setOnAction(event -> garageButtonClicked());
         raceSelectionButton.setOnAction(event -> raceSelectionButtonClicked());
+
     }
 
     public void shopButtonClicked() {
@@ -64,11 +65,19 @@ public class MainMenuScreenController extends ScreenController {
     }
 
     public void garageButtonClicked() {
-        getGameEngine().garageScreenWanted();
+        if (ownsACar()) {
+            getGameEngine().garageScreenWanted();
+        }
     }
 
     public void raceSelectionButtonClicked() {
-        getGameEngine().raceSelectionScreenWanted();
+        if (ownsACar()) {
+            getGameEngine().raceSelectionScreenWanted();
+        }
+    }
+
+    public boolean ownsACar() {
+        return !getGameEngine().getPlayer().getOwnedCarsList().isEmpty();
     }
 
 

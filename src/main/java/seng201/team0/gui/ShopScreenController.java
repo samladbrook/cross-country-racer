@@ -222,6 +222,8 @@ public class ShopScreenController extends ScreenController{
 
     public void initialize() {
 
+        System.out.println("Initilized called");
+
 //        So cursor doesn't immediately go to the name text field
         Platform.runLater(() -> anchorPane.requestFocus());
 
@@ -389,11 +391,13 @@ public class ShopScreenController extends ScreenController{
             carsErrorLabel.setText("Garage full!");
         } else {
             getGameEngine().getPlayer().addPurchasedCar(car);
+            setParts(car);
         }
     }
 
     public void sellCar(Car car) {
         getGameEngine().getPlayer().removeSoldCar(car);
+        setParts(car);
     }
 
 
