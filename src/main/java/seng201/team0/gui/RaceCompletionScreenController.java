@@ -69,7 +69,7 @@ public class RaceCompletionScreenController extends ScreenController {
         durationLabel.setText(String.format("%.1f seconds", engine.getLastRaceDuration()));
         numRandomEventsLabel.setText("" + engine.getLastRaceRandomEvents());
         prizeMoneyLabel.setText("$" + engine.getLastRacePrizeMoney());
-        raceName.setText(engine.getLastRaceName());
+        //raceName.setText(engine.getLastRaceName());
         populateLeaderboard();
     }
 

@@ -93,8 +93,11 @@ public class RaceProgressScreenController extends ScreenController {
     private double tickCount = 0.0;
     private Set<Integer> triggeredStops = new HashSet<>();
     private int stopNumber;
-    private int playerPlacing = 0;
-    private boolean raceFinished = false;
+    private boolean boostActive = false;
+    private double boostTimeRemaining = 0;
+    private final double BOOST_DURATION = 3.0;
+    private boolean boostAvaliable = true;
+
 
     public void initialize() {
         updateMenuBar(getGameEngine(), nameLabel, racesRemainingLabel, seasonLengthLabel, bankBalanceLabel);
@@ -123,7 +126,7 @@ public class RaceProgressScreenController extends ScreenController {
 
     private void endRace(int currentPlacing) {
         //raceTimeline.stop();
-        raceFinished = true;
+        //raceFinished = true;
 
 
         int prizeMoney = calculatePrizeMoney(currentPlacing);
@@ -194,17 +197,43 @@ public class RaceProgressScreenController extends ScreenController {
         raceTimeline.setCycleCount(Timeline.INDEFINITE);
         raceTimeline.play();
     }
+
+    @FXML
+    private void boostButtonClicked() {
+        if (!boostAvaliable) return;
+
+        double originalSpeed = racerStatus.getSpeed();
+        double boostedSpeed = originalSpeed * 1.3;
+    }
+
     //new change
-    private void updateLeaderboard(List<RacerStatus> sortedRacers){
+    private void updateLeaderboard(List<RacerStatus> sortedRacers) {
         leaderboardVBox.getChildren().clear();
 
         Label playerLabel = null;
+        int playerIndex = -1;
 
         for (int i = 0; i < sortedRacers.size(); i++) {
             RacerStatus racer = sortedRacers.get(i);
-            Label entry = new Label((i + 1) + ". " + racer.getName());
+            if (racer.isPlayer()) {
+                playerIndex = i;
+                break;
+            }
+        }
 
-            if (racer.isPlayer()){
+        for (int i = 0; i < sortedRacers.size(); i++) {
+            RacerStatus racer = sortedRacers.get(i);
+            String labelText = (i + 1) + ". " + racer.getName();
+
+            if (i == playerIndex && i > 0) {
+                RacerStatus inFront = sortedRacers.get(i - 1);
+                double distanceGap = (inFront.getProgress() - racer.getProgress()) * currentRoute.getDistanceKm();
+                labelText += String.format(" (+%.2f km behind)", distanceGap);
+            }
+
+            Label entry = new Label(labelText);
+
+            if (racer.isPlayer()) {
                 entry.setStyle(
                         "-fx-font-weight: bold;" +
                                 "-fx-text-fill: black;" +
@@ -218,14 +247,13 @@ public class RaceProgressScreenController extends ScreenController {
             leaderboardVBox.getChildren().add(entry);
         }
 
-        if(playerLabel != null){
+        if (playerLabel != null) {
             final Label target = playerLabel;
-
             Platform.runLater(() -> {
                 double contentHeight = leaderboardVBox.getHeight();
                 double labelHeight = target.getHeight();
                 double labelY = target.getLayoutY();
-                double scrollY = (labelY + labelHeight / 2 -leaderboardScrollPane.getHeight()/ 2) / (contentHeight - leaderboardScrollPane.getHeight());
+                double scrollY = (labelY + labelHeight / 2 - leaderboardScrollPane.getHeight()/ 2) / (contentHeight - leaderboardScrollPane.getHeight());
                 leaderboardScrollPane.setVvalue(Math.max(0, Math.min(1, scrollY)));
             });
         }
@@ -251,7 +279,7 @@ public class RaceProgressScreenController extends ScreenController {
             if(racerStatus.isPlayer() || racerStatus.hasRefueled()) continue;
 
             if (rand.nextDouble() < 0.90) {
-                racerStatus.setTotalTime(racerStatus.getTotalTime() + 5);
+                racerStatus.startPitStopTime(5.0);
                 racerStatus.setFuelLevel(racerStatus.getFuelCapacity());
                 racerStatus.setHasRefueled(true);
             }
@@ -347,6 +375,11 @@ public class RaceProgressScreenController extends ScreenController {
     private void updateRacersProgress(){
         Random random = new Random();
         for (RacerStatus racer : racerList) {
+            if(racer.isInPitStop()){
+                racer.tickPitStopTime(0.1);
+                racer.setTotalTime(racer.getTotalTime() + 0.1);
+                continue;
+            }
             double baseSpeed = racer.getSpeed();
             double effectiveSpeed = baseSpeed * racer.getSkillFactor();
             double smallChange = 0;

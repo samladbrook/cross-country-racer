@@ -14,6 +14,7 @@ public class RacerStatus {
     private double timeSinceLastJitter = 0;
     private boolean hasRefueled = false;
     private String name;
+    private double pitStopTimeRemaining = 0.0;
 
 
     public RacerStatus(String name, Car car, double totalTime, double progress, double speed, boolean isPlayer) {
@@ -22,10 +23,26 @@ public class RacerStatus {
         this.progress = progress;
         this.fuelCapacity = car.getRange();
         this.fuelLevel = this.fuelCapacity;
-        this.speed = speed *10; //remeber to remove
-        this.skillFactor = 0.90 + new Random().nextDouble() * 0.2;
+        this.speed = speed; //*10; //remeber to remove
+        this.skillFactor = 0.90 + ((double) (car.getCurrentHandling().getQualityMeasure()) / 10);
         this.isPlayer = isPlayer;
         this.name = name;
+    }
+
+
+
+    public void startPitStopTime(double durationSeconds) {
+        this.pitStopTimeRemaining = durationSeconds;
+    }
+
+    public void tickPitStopTime(double deltaSeconds) {
+        if(pitStopTimeRemaining > 0) {
+            pitStopTimeRemaining = Math.max(0, pitStopTimeRemaining - deltaSeconds);
+        }
+    }
+
+    public boolean isInPitStop(){
+        return pitStopTimeRemaining > 0;
     }
 
     public String getName() {
