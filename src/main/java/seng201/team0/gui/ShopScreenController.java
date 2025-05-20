@@ -288,10 +288,16 @@ public class ShopScreenController extends ScreenController{
                 CheckBox checkBox = checkBoxes.get(i);
                 PartQuality quality = qualities.get(i);
                 Label partOwnershipLabel = partTypeLabels.get(i);
-                checkBox.setText(quality.getName() + " ($" + quality.getPrice() + ")");
 
                 checkBox.setDisable(!carIsOwned);
                 checkBox.setSelected(false);
+
+                if (quality != PartQuality.OK) {
+                    checkBox.setText(quality.getName() + " ($" + quality.getPrice() + ")");
+                } else {
+                    checkBox.setText(quality.getName());
+                    checkBox.setDisable(true);
+                }
 
                 if (car.checkPartOwnership(car, partType, quality) != null && carIsOwned) {
                     partOwnershipLabel.setText("Owned");
@@ -317,6 +323,7 @@ public class ShopScreenController extends ScreenController{
                                 Part part = new Part(partType, partQuality);
                                 car.buyPart(part);
                                 getGameEngine().getPlayer().updateBalance(-partQuality.getPrice());
+                                updateMenuBar(getGameEngine(), nameLabel, racesRemainingLabel, seasonLengthLabel, bankBalanceLabel);
                             } else {
                                 partsErrorLabel.setText("Insufficient funds!");
                             }
@@ -329,6 +336,7 @@ public class ShopScreenController extends ScreenController{
                         if (part != null) {
                             car.sellPart(part);
                             getGameEngine().getPlayer().updateBalance(partQuality.getPrice());
+                            updateMenuBar(getGameEngine(), nameLabel, racesRemainingLabel, seasonLengthLabel, bankBalanceLabel);
                         } else {
                             partsErrorLabel.setText(partType.getPartName() + " " + partQuality.getName() + " quality is not owned");
                         }

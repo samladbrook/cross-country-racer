@@ -1,7 +1,7 @@
 package seng201.team0.models;
 
 public enum PartQuality {
-    OK(0, "Ok", 10, 2),
+    OK(0, "Ok", 0, 2),
     GOOD(1, "Good", 25, 4),
     GREAT(2, "Great", 40, 6);
 
