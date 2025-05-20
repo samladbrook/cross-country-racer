@@ -87,6 +87,7 @@ public class RaceProgressScreenController extends ScreenController {
     private Button boostButton;
 
     private List<RacerStatus> racerList;
+    private int randomEventCounter = 0;
     private Race currentRace;
     private Route currentRoute;
     private List<Double> fuelStopList;
@@ -144,7 +145,7 @@ public class RaceProgressScreenController extends ScreenController {
         engine.setLastRaceName(currentRace.getName());
         engine.setLastRacePlacing(currentPlacing);
         engine.setLastRacePrizeMoney(prizeMoney);//this needs to be changed
-        engine.setLastRaceRandomEvents(0);//also needs to be adjusted
+        engine.setLastRaceRandomEvents(randomEventCounter);//also needs to be adjusted
 
         PauseTransition pause = new PauseTransition(Duration.seconds(5));
         pause.setOnFinished(event -> getGameEngine().raceCompletionScreenWanted());
@@ -187,12 +188,15 @@ public class RaceProgressScreenController extends ScreenController {
     }
 
     private void raceSimulator() {
+        int randomEventCounter = 0;
         fuelProgressBar.setProgress(1.0);
         raceTimeline = new Timeline(new KeyFrame(Duration.seconds(0.05), e -> {
             updateRacersProgress();
             updateGUI(tickCount);
             checkFuelStopTriggers(raceProgressBar.getProgress());
-            maybeTriggerRandomEvent();
+            if(tickCount % 200 == 0) {
+                maybeTriggerRandomEvent();
+            }
 
             tickCount++;
         }));
@@ -343,19 +347,37 @@ public class RaceProgressScreenController extends ScreenController {
 
     }
 
+    private void playerSpeedModifier(double multiplier, String message){
+        double originalSpeed = racerStatus.getSpeed();
+        racerStatus.setSpeed(originalSpeed * multiplier);
+
+        Timeline restore = new Timeline(new KeyFrame(Duration.seconds(8), event -> {
+            racerStatus.setSpeed(originalSpeed);
+        }));
+        restore.setCycleCount(1);
+        restore.play();
+    }
+
     private void maybeTriggerRandomEvent() {
         if (!racerStatus.isPlayer()) return;
 
         Random rand = new Random();
-        RaceEventType.roll(rand).ifPresent(type -> {
+        RaceEventType.roll(rand, (double)(playerCar.getCurrentReliability().getQualityMeasure())/10).ifPresent(type -> {
             eventLabel.setText(type.getMessage());
+            eventLabel.setStyle("-fx-text-fill: red; -fx-font-weight: bold;");
 
             switch (type.getEffect()){
                 case DNF -> {
                     playerDNF();
+                    randomEventCounter++;
                 }
                 case TIME_PENALTY -> {
                     playerTimePenalty(type.getTimePenalty(), type.getMessage());
+                    randomEventCounter++;
+                }
+                case SPEED_MODIFIER -> {
+                    playerSpeedModifier(type.getSpeedModifier(), type.getMessage());
+                    randomEventCounter++;
                 }
             }
         });

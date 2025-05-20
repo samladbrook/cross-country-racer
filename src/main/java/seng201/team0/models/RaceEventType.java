@@ -12,30 +12,50 @@ public enum RaceEventType {
     private final String message;
     private final EventEffect effect;
     private final double timePenalty;
-    ////private final double speedModifier;
+    private final double speedModifier;
 
     RaceEventType(double probability, String message, EventEffect effect) {
         this(probability, message, effect, 0.0);
     }
 
-    RaceEventType(double probability, String message, EventEffect effect, double timePenalty){
+    RaceEventType(double probability, String message, EventEffect effect, double value){
         this.probability = probability;
         this.message = message;
         this.effect = effect;
-        this.timePenalty = timePenalty;
+        if (effect == EventEffect.TIME_PENALTY) {
+            this.timePenalty = value;
+        }
+        else{
+            this.timePenalty = 0.0;
+        }
+        if (effect == EventEffect.SPEED_MODIFIER) {
+            this.speedModifier = value;
+        }
+        else{
+            this.speedModifier = 1.0;
+        }
     }
 
-    public static Optional<RaceEventType> roll(Random rand){
+    public static Optional<RaceEventType> roll(Random rand, double reliability){
         double roll = rand.nextDouble();
         double totalProbability = 0.0;
 
         for (RaceEventType type : values()) {
-            totalProbability += type.probability;
+            double probability = type.probability;
+            if (type == RaceEventType.BREAKDOWN) {
+                probability *= (1-reliability);
+            }
+
+            totalProbability += probability;
             if (roll <= totalProbability) {
                 return Optional.of(type);
             }
         }
         return Optional.empty();
+    }
+
+    public double getSpeedModifier() {
+        return speedModifier;
     }
 
     public double getProbability() {
