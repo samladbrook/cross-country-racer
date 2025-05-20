@@ -163,7 +163,7 @@
                         </Button>
                      </children>
                   </GridPane>
-                  <ScrollPane fitToWidth="true" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1">
+                  <ScrollPane fx:id="leaderboardScrollPane" fitToWidth="true" prefHeight="200.0" prefWidth="200.0" GridPane.columnIndex="1">
                      <content>
                         <VBox fx:id="leaderboardVBox" spacing="4.0" />
                      </content>

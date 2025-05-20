@@ -83,6 +83,9 @@ public class RaceProgressScreenController extends ScreenController {
     @FXML
     private ScrollPane leaderboardScrollPane;
 
+    @FXML
+    private Button boostButton;
+
     private List<RacerStatus> racerList;
     private Race currentRace;
     private Route currentRoute;
@@ -93,10 +96,9 @@ public class RaceProgressScreenController extends ScreenController {
     private double tickCount = 0.0;
     private Set<Integer> triggeredStops = new HashSet<>();
     private int stopNumber;
-    private boolean boostActive = false;
-    private double boostTimeRemaining = 0;
     private final double BOOST_DURATION = 3.0;
     private boolean boostAvaliable = true;
+    private boolean boostOnCooldown = false;
 
 
     public void initialize() {
@@ -203,7 +205,23 @@ public class RaceProgressScreenController extends ScreenController {
         if (!boostAvaliable) return;
 
         double originalSpeed = racerStatus.getSpeed();
-        double boostedSpeed = originalSpeed * 1.3;
+        racerStatus.setSpeed(originalSpeed * 1.3);
+
+        Timeline endBoost = new Timeline(new KeyFrame(Duration.seconds(BOOST_DURATION), e -> {
+            racerStatus.setSpeed(originalSpeed);
+        }));
+
+        endBoost.setCycleCount(1);
+        endBoost.play();
+
+        boostOnCooldown = true;
+        boostButton.setDisable(true);
+
+        Timeline coolDown = new Timeline(new KeyFrame(Duration.seconds(15), e -> {
+            boostOnCooldown = false;
+        }));
+        coolDown.setCycleCount(1);
+        coolDown.play();
     }
 
     //new change
@@ -257,6 +275,7 @@ public class RaceProgressScreenController extends ScreenController {
                 leaderboardScrollPane.setVvalue(Math.max(0, Math.min(1, scrollY)));
             });
         }
+
     }
 
     private void checkFuelStopTriggers(double currentProgress) {
@@ -368,6 +387,17 @@ public class RaceProgressScreenController extends ScreenController {
         double distanceLeft = (1.0 - racerStatus.getProgress()) * currentRoute.getDistanceKm();
         distanceLeftLabel.setText(String.format("%.2f km", distanceLeft));
         updateLeaderboard(sorted);
+
+        int playerIndex = sorted.indexOf(racerStatus);
+        boolean shouldEnableBoost = false;
+
+        if(playerIndex > 0){
+            RacerStatus inFront = sorted.get(playerIndex - 1);
+            double distanceGap = (inFront.getProgress() - racerStatus.getProgress()) * currentRoute.getDistanceKm();
+            shouldEnableBoost = (distanceGap <= 0.05) && !boostOnCooldown;
+        }
+
+        boostButton.setDisable(!shouldEnableBoost);
 
         System.out.println(racerStatus.toString());
     }
