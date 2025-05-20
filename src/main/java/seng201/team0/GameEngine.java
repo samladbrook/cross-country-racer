@@ -174,21 +174,26 @@ public class GameEngine {
     public void generateRacerList() {
         Random rand = new Random();
 
-        int numOpponents = 50;//currentRace.getNumOpponents();
-        Car playerCar = null;//player.getCurrentSelectedCar();
+        int numOpponents = currentRace.getNumOpponents();
         List<Car> possibleOppCars = carService.getDefaultCarsList();
+        List<Integer> weightedList;
 
         if (difficulty == Difficulty.ROOKIE){
-            possibleOppCars = possibleOppCars.subList(3, 6); //should be the three slowest cars
+            weightedList = List.of(3,3,4,4,4,5,5,5,5);
+            //possibleOppCars = possibleOppCars.subList(3, 6); //should be the three slowest cars
+            //System.out.println(possibleOppCars);
+        }
+        else{
+            weightedList = List.of(0,1,1,2,2,3,3,3,4,4,4,5,5,5,5);
         }
         for (int i = 0; i < numOpponents; i++){
             String name = getRacerName();
-            Car racerCar = possibleOppCars.get(rand.nextInt(0, possibleOppCars.size()));
+            Car racerCar = possibleOppCars.get(weightedList.get(rand.nextInt(0, weightedList.size())));
             RacerStatus curStatus = new RacerStatus(name, racerCar,
                     0.0, 0.0,
                     Double.parseDouble(racerCar.getSpeed()) * racerCar.getCurrentSpeed().getQualityMeasure(), false);
             racerList.add(curStatus);
-//            System.out.println(racerCar.toString());
+
         }
     }
 

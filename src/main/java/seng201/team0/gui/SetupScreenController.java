@@ -7,9 +7,7 @@ import javafx.scene.layout.AnchorPane;
 import seng201.team0.GameEngine;
 import seng201.team0.models.Car;
 import seng201.team0.models.Difficulty;
-import seng201.team0.models.PartType;
 import seng201.team0.services.CarService;
-import seng201.team0.services.RaceService;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -35,6 +33,9 @@ public class SetupScreenController extends ScreenController {
 
     @FXML
     private TextField nameTextField;
+
+    @FXML
+    private Label balanceLabel;
 
     @FXML
     private Button car1Button;
@@ -107,11 +108,17 @@ public class SetupScreenController extends ScreenController {
     private Difficulty selectedDifficulty;
     private int selectedCarIndex = -1;
     private final Car[] selectedCars = new Car[3];
+    private int balance;
 
 
     public void initialize() {
 //        So cursor doesn't immediately go to the name text field
         Platform.runLater(() -> anchorPane.requestFocus());
+
+        getGameEngine().setStartingBalance();
+        this.balance = getGameEngine().getStartingBalance();
+
+        balanceLabel.setText("Balance: $" + balance);
 
         List<Button> carButtons = List.of(car1Button, car2Button, car3Button, car4Button, car5Button, car6Button);
         List<Button> selectedCarButtons = List.of(selectedCar1Button, selectedCar2Button, selectedCar3Button);

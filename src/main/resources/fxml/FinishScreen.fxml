@@ -121,7 +121,7 @@
                   <Insets left="5.0" />
                </GridPane.margin>
             </Label>
-            <Label fx:id="bankBalenceLabel" text="Bank Balance:" GridPane.columnIndex="3">
+            <Label fx:id="bankBalanceLabel" text="Bank Balance:" GridPane.columnIndex="3">
                <GridPane.margin>
                   <Insets left="5.0" />
                </GridPane.margin>

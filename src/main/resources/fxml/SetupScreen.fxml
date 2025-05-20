@@ -108,6 +108,11 @@
                         <Insets left="11.0" right="11.0" top="25.0" />
                      </GridPane.margin>
                   </Button>
+                  <Label fx:id="balanceLabel" layoutX="21.0" layoutY="97.0" text="Balance:" GridPane.columnIndex="2" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.valignment="TOP">
+                     <GridPane.margin>
+                        <Insets left="11.0" top="5.0" />
+                     </GridPane.margin>
+                  </Label>
                </children>
             </GridPane>
             <GridPane prefHeight="393.0" prefWidth="0.0" GridPane.columnIndex="1">
