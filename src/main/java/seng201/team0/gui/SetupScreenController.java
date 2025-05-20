@@ -238,9 +238,13 @@ public class SetupScreenController extends ScreenController {
     }
 
     public boolean checkValidName() {
-        int nameCharacters = this.nameTextField.getText().length();
-        return nameCharacters >= 3 && nameCharacters <= 15;
+        String nameString = this.nameTextField.getText();
+        int nameCharacters = nameString.length();
+        return nameCharacters >= 3 && nameCharacters <= 15 && !containsSpecialCharacters(nameString);
+    }
 
+    public boolean containsSpecialCharacters(String string) {
+        return string.matches(".*[^a-zA-Z0-9 ].*");
     }
 
     public boolean checkValidCars() {
