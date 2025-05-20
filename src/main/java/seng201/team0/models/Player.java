@@ -40,7 +40,7 @@ public class Player {
     }
     public void updateBalance(int value) {
         this.balance += value;
-        System.out.println("New Balence: " + this.balance);
+        System.out.println("New Balance: " + this.balance);
 
     }
 

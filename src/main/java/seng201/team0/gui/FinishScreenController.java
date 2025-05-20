@@ -25,7 +25,7 @@ public class FinishScreenController extends ScreenController {
     private Label seasonLengthLabelMenu;
 
     @FXML
-    private Label bankBalenceLabel;
+    private Label bankBalanceLabel;
 
     @FXML
     private Label seasonLengthLabel;

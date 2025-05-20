@@ -31,6 +31,7 @@ public class GameEngine {
     private int lastRacePrizeMoney;
     private String lastRaceName;
     private List<RacerStatus> lastSortedRacers;
+    private int startingBalance;
 
     public GameEngine(ScreenNavigator navigator) {
         this.navigator = navigator;
@@ -121,9 +122,16 @@ public class GameEngine {
         this.currentRace = currentRace;
     }
 
-
     public void setSeasonLength(int seasonLength) {
         this.seasonLength = seasonLength;
+    }
+
+    public void setStartingBalance() {
+        this.startingBalance = 100;
+    }
+
+    public int getStartingBalance() {
+        return this.startingBalance;
     }
 
     public RaceService getRaceService() {
