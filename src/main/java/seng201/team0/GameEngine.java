@@ -67,6 +67,9 @@ public class GameEngine {
     public List<RacerStatus> getLastSortedRacers(){
         return lastSortedRacers;
     }
+    public void setRacesRemaining(int racesRemaining) {
+        this.racesRemaining = racesRemaining;
+    }
 
     public void mainMenuScreenWanted() {
         navigator.launchMainScreen(this);
@@ -87,6 +90,7 @@ public class GameEngine {
     }
     public void raceCompletionScreenWanted() {
         getRaceService().rotateRace(getCurrentRace());
+        setRacesRemaining(racesRemaining - 1);
         navigator.launchRaceCompletionScreen(this);
     }
 

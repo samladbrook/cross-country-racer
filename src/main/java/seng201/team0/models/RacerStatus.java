@@ -24,12 +24,20 @@ public class RacerStatus {
         this.fuelCapacity = car.getRange();
         this.fuelLevel = this.fuelCapacity;
         this.speed = speed; //*10; //remeber to remove
-        this.skillFactor = 0.90 + ((double) (car.getCurrentHandling().getQualityMeasure()) / 10);
+        this.skillFactor = generateSkillFactor();
         this.isPlayer = isPlayer;
         this.name = name;
     }
 
-
+    private double generateSkillFactor() {
+        Random rand = new Random();
+        if (isPlayer) {
+            skillFactor = 0.9 + (double) (car.getCurrentHandling().getQualityMeasure()) / 10;
+        } else {
+            skillFactor = 0.9 + rand.nextDouble(0, 0.6);
+        }
+        return skillFactor;
+    }
 
     public void startPitStopTime(double durationSeconds) {
         this.pitStopTimeRemaining = durationSeconds;
