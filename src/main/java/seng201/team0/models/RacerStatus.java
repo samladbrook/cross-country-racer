@@ -24,18 +24,19 @@ public class RacerStatus {
         this.fuelCapacity = car.getRange();
         this.fuelLevel = this.fuelCapacity;
         this.speed = speed; //*10; //remeber to remove
-        this.skillFactor = generateSkillFactor();
         this.isPlayer = isPlayer;
+        this.skillFactor = generateSkillFactor();
         this.name = name;
     }
 
     private double generateSkillFactor() {
         Random rand = new Random();
         if (isPlayer) {
-            skillFactor = 1.2;
-            //skillFactor = 0.9 + (double) (car.getCurrentHandling().getQualityMeasure()) / 5;
+            //skillFactor = 1.2;
+            System.out.println("CALLED TO GENERATE SKILL FACTOR FOR PLAYER");
+            skillFactor = 0.9 + (double) (car.getCurrentHandling().getQualityMeasure()) / 20;
         } else {
-            skillFactor = 0.9 + rand.nextDouble(0, 0.4);
+            skillFactor = 0.9 + rand.nextDouble(0, 0.2);
         }
         return skillFactor;
     }

@@ -324,33 +324,12 @@ public class RaceProgressScreenController extends ScreenController {
     }
 
     public void pauseForFuelStop() {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Fuel Stop");
-        alert.setHeaderText("Fuel Stop #" + stopNumber);
-        alert.setContentText("Refueling... Please wait 5 seconds");
+        racerStatus.setHasRefueled(true);
+        racerStatus.setFuelLevel(racerStatus.getFuelCapacity());
+        fuelProgressBar.setProgress(1.0);
+        fuelPercentageLabel.setText("100.0%");
 
-        Button okButton = (Button) alert.getDialogPane().lookupButton(ButtonType.OK);
-        okButton.setDisable(true);
-
-        alert.show();
-
-        Timeline enableButtonTimer = new Timeline(new KeyFrame(Duration.seconds(5), e -> {
-            okButton.setDisable(false);
-            alert.setContentText("Refueling complete! Click OK to continue.");
-        }));
-
-        enableButtonTimer.setCycleCount(1);
-        enableButtonTimer.play();
-
-        alert.setOnHidden(e -> {
-            racerStatus.setHasRefueled(true);
-            racerStatus.setFuelLevel(racerStatus.getFuelCapacity());
-
-            fuelProgressBar.setProgress(1.0);
-            fuelPercentageLabel.setText("100.0%");
-
-            raceTimeline.play();
-        });
+        playerTimePenalty(5.0, "Stopped for fuel");
     }
 
     public void yesButtonClicked() {
@@ -360,7 +339,49 @@ public class RaceProgressScreenController extends ScreenController {
         eventLabel.setText("Refuelled");
     }
 
+    private void playerDNF(){
+
+    }
+
     private void maybeTriggerRandomEvent() {
+        if (!racerStatus.isPlayer()) return;
+
+        Random rand = new Random();
+        RaceEventType.roll(rand).ifPresent(type -> {
+            eventLabel.setText(type.getMessage());
+
+            switch (type.getEffect()){
+                case DNF -> {
+                    playerDNF();
+                }
+                case TIME_PENALTY -> {
+                    playerTimePenalty(type.getTimePenalty(), type.getMessage());
+                }
+            }
+        });
+    }
+
+    private void playerTimePenalty(double timePenalty, String reasonMessage) {
+        raceTimeline.pause();
+
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Penalty");
+        alert.setHeaderText(reasonMessage);
+        alert.setContentText(String.format("Penalty: %.2f", timePenalty));
+
+        Button okButton = (Button) alert.getDialogPane().lookupButton(ButtonType.OK);
+        okButton.setDisable(true);
+
+        alert.show();
+
+        Timeline penaltyTimer = new Timeline(new KeyFrame(Duration.seconds(timePenalty), e -> {
+            okButton.setDisable(false);
+            alert.setContentText("Penalty complete! Click OK to continue");
+        }));
+        penaltyTimer.setCycleCount(1);
+        penaltyTimer.play();
+
+        alert.setOnHidden(e -> {raceTimeline.play();});
     }
 
     private int getPlacing(){

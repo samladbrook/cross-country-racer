@@ -161,6 +161,11 @@
                               <Insets left="10.0" />
                            </GridPane.margin>
                         </Button>
+                        <Label fx:id="weatherLabel" textFill="RED" GridPane.rowIndex="2">
+                           <GridPane.margin>
+                              <Insets left="10.0" />
+                           </GridPane.margin>
+                        </Label>
                      </children>
                   </GridPane>
                   <ScrollPane fx:id="leaderboardScrollPane" fitToWidth="true" prefHeight="278.0" prefWidth="156.0" GridPane.columnIndex="1">
