@@ -34,6 +34,7 @@ public class Player {
     public String getName() {
         return name;
     }
+    public void setBalance(int value) {this.balance = value;}
     public int getBalance() {
         return balance;
     }

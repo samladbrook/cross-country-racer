@@ -111,9 +111,7 @@ public class GameEngine {
         this.player = player;
     }
 
-    public int getRacesRemaining(){
-        return racesRemaining;
-    }
+    public int getRacesRemaining() {return racesRemaining;}
 
     public Race getCurrentRace() {
         return currentRace;
@@ -141,6 +139,7 @@ public class GameEngine {
         this.difficulty = difficulty;
         Player player = new Player(name, balance, ownedCarsList, difficulty, seasonLength);
         this.seasonLength = getSeasonLength();
+        this.racesRemaining = seasonLength;
         this.player = player;
         mainMenuScreenWanted();
 
