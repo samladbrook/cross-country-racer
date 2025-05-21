@@ -22,7 +22,7 @@ public class GameEngine {
     private CarService carService;
     private Route currentRoute;
     private int racesRemaining;
-    private int seasonLength;
+    private int seasonLength = 5;
     private boolean gameOver = false;
     private final ScreenNavigator navigator;
     private  List<RacerStatus> racerList = new ArrayList<>();
@@ -140,6 +140,7 @@ public class GameEngine {
 
     public void startNewGame(String name, int balance, ArrayList<Car> ownedCarsList, Difficulty difficulty){
         this.difficulty = difficulty;
+        System.out.println(seasonLength + " " + racesRemaining);
         Player player = new Player(name, balance, ownedCarsList, difficulty, seasonLength);
         this.seasonLength = getSeasonLength();
         this.racesRemaining = seasonLength;
