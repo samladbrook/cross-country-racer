@@ -33,6 +33,7 @@ public class GameEngine {
     private String lastRaceName;
     private List<RacerStatus> lastSortedRacers;
     private int startingBalance;
+    private List<Integer> playersPlacings;
 
     public GameEngine(ScreenNavigator navigator) {
         this.navigator = navigator;
@@ -72,6 +73,14 @@ public class GameEngine {
     }
     public void setRacesRemaining(int racesRemaining) {
         this.racesRemaining = racesRemaining;
+    }
+
+    public void addPlacing(int placing) {
+        playersPlacings.add(placing);
+    }
+
+    public List<Integer> getPlayersPlacings() {
+        return playersPlacings;
     }
 
     public void mainMenuScreenWanted() {
@@ -150,6 +159,10 @@ public class GameEngine {
 
     public List<RacerStatus> getRacerList() {
         return racerList;
+    }
+
+    public void raceFinished() {
+
     }
 
     public String getRacerName(){

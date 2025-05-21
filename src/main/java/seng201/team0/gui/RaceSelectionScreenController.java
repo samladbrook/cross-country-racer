@@ -214,6 +214,11 @@ public class RaceSelectionScreenController extends ScreenController {
         }
     }
 
+    @FXML
+    private void onBackButtonClicked() {
+        getGameEngine().mainMenuScreenWanted();
+    }
+
     private boolean raceSelected() {
         return this.selectedRace != null;
     }
