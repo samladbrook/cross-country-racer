@@ -38,6 +38,7 @@ public class GameEngine {
         this.navigator = navigator;
         this.raceService = new RaceService();
         this.carService = new CarService();
+        this.shopService = new ShopService(this);
         this.raceList = raceService.getRaces();
         this.racesRemaining = this.seasonLength;
         navigator.launchSetupScreen(this);
@@ -131,6 +132,7 @@ public class GameEngine {
         return raceService;
     }
     public CarService getCarService() {return carService;}
+    public ShopService getShopService() {return shopService;}
 
     public int getSeasonLength() {
         return seasonLength;
