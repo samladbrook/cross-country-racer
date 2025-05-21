@@ -65,21 +65,12 @@ public class MainMenuScreenController extends ScreenController {
     }
 
     public void garageButtonClicked() {
-        if (ownsACar()) {
-            getGameEngine().garageScreenWanted();
-        }
+        getGameEngine().garageScreenWanted();
     }
 
     public void raceSelectionButtonClicked() {
-        if (ownsACar()) {
-            getGameEngine().raceSelectionScreenWanted();
-        }
+        getGameEngine().raceSelectionScreenWanted();
     }
-
-    public boolean ownsACar() {
-        return !getGameEngine().getPlayer().getOwnedCarsList().isEmpty();
-    }
-
 
     @FXML
     public void onShopClicked(){

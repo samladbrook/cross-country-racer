@@ -396,8 +396,13 @@ public class ShopScreenController extends ScreenController{
     }
 
     public void sellCar(Car car) {
-        getGameEngine().getPlayer().removeSoldCar(car);
-        setParts(car);
+        if (getGameEngine().getPlayer().getNumOwnedCars() > 1) {
+            getGameEngine().getPlayer().removeSoldCar(car);
+            setParts(car);
+        } else {
+            carsErrorLabel.setText("You must have at least one car owned");
+        }
+
     }
 
 
