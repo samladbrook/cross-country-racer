@@ -57,6 +57,9 @@ public class RaceCompletionScreenController extends ScreenController {
     @FXML
     private ScrollPane leaderboardScrollPane;
 
+    @FXML
+    private Label DNFLabel;
+
     private List<RacerStatus> leaderboard;
 
     public void initialize() {
@@ -65,12 +68,38 @@ public class RaceCompletionScreenController extends ScreenController {
 
         GameEngine engine = getGameEngine();
         leaderboard = engine.getLastSortedRacers();
+        if (engine.getLastRaceDuration() == -1){
+            handleDNF();
+        }
+        else{
+            durationLabel.setText(String.format("%.1f seconds", engine.getLastRaceDuration()));
+        }
         positionLabel.setText(String.valueOf(engine.getLastRacePlacing()));
-        durationLabel.setText(String.format("%.1f seconds", engine.getLastRaceDuration()));
         numRandomEventsLabel.setText("" + engine.getLastRaceRandomEvents());
         prizeMoneyLabel.setText("$" + engine.getLastRacePrizeMoney());
         //raceName.setText(engine.getLastRaceName());
         populateLeaderboard();
+        printTopTenRacers();
+    }
+
+    private void printTopTenRacers() {
+        List<RacerStatus> finalPlacings = getGameEngine().getLastSortedRacers();
+
+        System.out.println("=== Top 10 Racers ===");
+        for(int i = 0; i < Math.min(finalPlacings.size(), 10); i++){
+            RacerStatus racer = finalPlacings.get(i);
+            String carName = racer.getCar().getName();
+            double skill = racer.getSkillFactor();
+            System.out.printf("%d. %s - Car: %s | Skill: %.3f%n", i + 1, racer.getName(), carName, skill);
+        }
+    }
+
+
+    private void handleDNF() {
+        durationLabel.setText("DNF");
+        DNFLabel.setText("The breakdown cost you $20");
+
+        getGameEngine().getPlayer().setBalance(Math.max(getGameEngine().getPlayer().getBalance() - 20, 0));
     }
 
     private void populateLeaderboard() {

@@ -86,6 +86,9 @@ public class RaceProgressScreenController extends ScreenController {
     @FXML
     private Button boostButton;
 
+    @FXML
+    private Label speedLabel;
+
     private List<RacerStatus> racerList;
     private int randomEventCounter = 0;
     private Race currentRace;
@@ -100,6 +103,8 @@ public class RaceProgressScreenController extends ScreenController {
     private final double BOOST_DURATION = 3.0;
     private boolean boostAvaliable = true;
     private boolean boostOnCooldown = false;
+    private double currentDisplayedSpeed = 0.0;
+    private final double ACCELERATION_RATE = 2.0;
 
 
     public void initialize() {
@@ -128,10 +133,6 @@ public class RaceProgressScreenController extends ScreenController {
     }
 
     private void endRace(int currentPlacing) {
-        //raceTimeline.stop();
-        //raceFinished = true;
-
-
         int prizeMoney = calculatePrizeMoney(currentPlacing);
         //get the final placings
         List<RacerStatus> finalSorted = new ArrayList<>(racerList);
@@ -158,7 +159,7 @@ public class RaceProgressScreenController extends ScreenController {
             case 2 -> (int) (currentRace.getPrizeMoney() * 0.8);
             case 3 -> (int) (currentRace.getPrizeMoney() * 0.6);
             case 4,5,6,7,8,9,10 -> (int) (currentRace.getPrizeMoney() * 0.2);
-            default -> 0;
+            default -> (int) (currentRace.getPrizeMoney() * 0.1);
         };
     }
 
@@ -314,7 +315,6 @@ public class RaceProgressScreenController extends ScreenController {
 
     private void askForFuelStop(int i) {
         stopNumber = i;
-        raceTimeline.pause();
         eventLabel.setText("Stop for fuel? (5 second penalty)");
         yesButton.setVisible(true);
         noButton.setVisible(true);
@@ -339,7 +339,7 @@ public class RaceProgressScreenController extends ScreenController {
     public void yesButtonClicked() {
         pauseForFuelStop();
         noButton.setVisible(false);
-        yesButton.setVisible(true);
+        yesButton.setVisible(false);
         eventLabel.setText("Refuelled");
     }
 
@@ -427,26 +427,26 @@ public class RaceProgressScreenController extends ScreenController {
     }
 
     private void playerTimePenalty(double timePenalty, String reasonMessage) {
-        raceTimeline.pause();
+        racerStatus.startPitStopTime(timePenalty);
 
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Penalty");
-        alert.setHeaderText(reasonMessage);
-        alert.setContentText(String.format("Penalty: %.2f", timePenalty));
+        Platform.runLater(() -> {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Time Penalty");
+            alert.setHeaderText(reasonMessage);
+            alert.setContentText(String.format("Penalty: %.2f", timePenalty));
 
-        Button okButton = (Button) alert.getDialogPane().lookupButton(ButtonType.OK);
-        okButton.setDisable(true);
+            //Button okButton = (Button) alert.getDialogPane().lookupButton(ButtonType.OK);
+            //okButton.setDisable(true);
 
-        alert.show();
+            alert.show();
 
-        Timeline penaltyTimer = new Timeline(new KeyFrame(Duration.seconds(timePenalty), e -> {
-            okButton.setDisable(false);
-            alert.setContentText("Penalty complete! Click OK to continue");
-        }));
-        penaltyTimer.setCycleCount(1);
-        penaltyTimer.play();
-
-        alert.setOnHidden(e -> {raceTimeline.play();});
+            //Timeline penaltyTimer = new Timeline(new KeyFrame(Duration.seconds(2), e -> {
+            //    okButton.setDisable(false);
+            //    alert.setContentText("Time penalty in progress, click OK to acknowlege");
+            //}));
+            //penaltyTimer.play();
+            //alert.show();
+        });
     }
 
     private int getPlacing(){
@@ -497,7 +497,7 @@ public class RaceProgressScreenController extends ScreenController {
                 continue;
             }
             double baseSpeed = racer.getSpeed();
-            double effectiveSpeed = baseSpeed * racer.getSkillFactor();
+            double effectiveSpeed = (baseSpeed*1.2) * racer.getSkillFactor();
             double smallChange = 0;
             racer.addTimeSinceLastJitter(0.1);
 
@@ -519,6 +519,20 @@ public class RaceProgressScreenController extends ScreenController {
                 fuelProgressBar.setProgress(racer.getFuelLevel() / racer.getFuelCapacity());
                 fuelPercentageLabel.setText(String.format("%.1f%%",
                         100 * racer.getFuelLevel() / racer.getFuelCapacity()));
+
+                double targetSpeed = racer.getSpeed() * racer.getSkillFactor();
+                if(racer.isInPitStop()){
+                    targetSpeed = 0.0;
+                }
+
+                if (currentDisplayedSpeed < targetSpeed){
+                    currentDisplayedSpeed = Math.min(currentDisplayedSpeed + ACCELERATION_RATE, targetSpeed);
+                } else if (currentDisplayedSpeed > targetSpeed){
+                    currentDisplayedSpeed = Math.max(currentDisplayedSpeed - ACCELERATION_RATE, targetSpeed);
+                }
+
+                speedLabel.setText(String.format("%.1f km/h", currentDisplayedSpeed));
+
             }
             double newProgress = currentDistance / currentRoute.getDistanceKm();
             newProgress = Math.min(1.0, newProgress);

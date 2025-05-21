@@ -161,9 +161,14 @@
                               <Insets left="10.0" />
                            </GridPane.margin>
                         </Button>
-                        <Label fx:id="weatherLabel" textFill="RED" GridPane.rowIndex="2">
+                        <Label fx:id="m" text="Speed:" GridPane.halignment="CENTER" GridPane.rowIndex="2">
                            <GridPane.margin>
-                              <Insets left="10.0" />
+                              <Insets left="10.0" top="40.0" />
+                           </GridPane.margin>
+                        </Label>
+                        <Label fx:id="speedLabel" text="-" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+                           <GridPane.margin>
+                              <Insets left="110.0" top="40.0" />
                            </GridPane.margin>
                         </Label>
                      </children>
