@@ -8,7 +8,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
 
-<GridPane fx:controller="seng201.team0.gui.FinishScreenController" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/23.0.1">
+<GridPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team0.gui.FinishScreenController">
   <columnConstraints>
     <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
   </columnConstraints>
@@ -29,7 +29,7 @@
             <RowConstraints maxHeight="179.0" minHeight="10.0" prefHeight="129.0" vgrow="SOMETIMES" />
          </rowConstraints>
          <children>
-            <Button fx:id="quitButton" mnemonicParsing="false" prefHeight="52.0" prefWidth="401.0" text="Quit" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+            <Button fx:id="quitButton" mnemonicParsing="false" onAction="#onQuitButtonClicked" prefHeight="52.0" prefWidth="401.0" text="Quit" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2">
                <font>
                   <Font size="17.0" />
                </font>
@@ -46,17 +46,17 @@
                   <RowConstraints maxHeight="81.0" minHeight="10.0" prefHeight="43.0" vgrow="SOMETIMES" />
                </rowConstraints>
                <children>
-                  <Label text="Season Length:" GridPane.halignment="RIGHT" GridPane.valignment="BOTTOM">
+                  <Label fx:id="seasonLengthLabel" text="Season Length:" GridPane.halignment="RIGHT" GridPane.valignment="BOTTOM">
                      <font>
                         <Font size="16.0" />
                      </font>
                   </Label>
-                  <Label text="Races:" GridPane.halignment="RIGHT" GridPane.rowIndex="1" GridPane.valignment="CENTER">
+                  <Label fx:id="racesLabel" text="Races:" GridPane.halignment="RIGHT" GridPane.rowIndex="1" GridPane.valignment="CENTER">
                      <font>
                         <Font size="16.0" />
                      </font>
                   </Label>
-                  <Label text="Average Placing:" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
+                  <Label fx:id="averagePlacingLabel" text="Average Placing:" GridPane.halignment="RIGHT" GridPane.rowIndex="2">
                      <font>
                         <Font size="16.0" />
                      </font>
@@ -88,7 +88,7 @@
                   </Label>
                </children>
             </GridPane>
-            <Label text="Congrats Name on finishing the season!" GridPane.columnIndex="1" GridPane.halignment="CENTER">
+            <Label fx:id="congratsLabel" text="Congrats Name on finishing the season!" GridPane.columnIndex="1" GridPane.halignment="CENTER">
                <font>
                   <Font size="20.0" />
                </font>

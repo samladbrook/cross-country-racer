@@ -15,6 +15,8 @@ public class FinishScreenController extends ScreenController {
     @Override
     protected String getFxmlFile() {return "/fxml/FinishScreen.fxml";}
 
+    @FXML Label congratsLabel;
+
     @FXML
     private Label nameLabel;
 
@@ -53,4 +55,20 @@ public class FinishScreenController extends ScreenController {
 
     @FXML
     private Button noButton;
+
+    @FXML
+    public void onQuitButtonClicked() {
+        getGameEngine().onQuitRequested();
+    }
+
+    public void initialize() {
+        updateMenuBar(getGameEngine(), nameLabel, racesRemainingLabel, seasonLengthLabel, bankBalanceLabel);
+
+        congratsLabel.setText("Congrats " + getGameEngine().getPlayer().getName() + " on finishing the season!");
+        seasonLengthLabel.setText("Season Length: " + getGameEngine().getSeasonLength());
+        racesLabel.setText("Races:");
+        averagePlacingLabel.setText(""); // Need more logic
+        totalPrizeMoneyLabel.setText(""); // Need more logic
+
+    }
 }
