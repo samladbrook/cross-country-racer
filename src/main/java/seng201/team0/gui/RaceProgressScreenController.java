@@ -155,7 +155,7 @@ public class RaceProgressScreenController extends ScreenController {
         engine.addPlacing(currentPlacing);
 
         PauseTransition pause = new PauseTransition(Duration.seconds(5));
-        pause.setOnFinished(event -> getGameEngine().raceCompletionScreenWanted());
+        pause.setOnFinished(event -> getGameEngine().raceFinished());
         pause.play();
         }
 

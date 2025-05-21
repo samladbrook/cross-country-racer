@@ -33,7 +33,7 @@ public class RacerStatus {
         Random rand = new Random();
         if (isPlayer) {
             //skillFactor = 1.2;
-            System.out.println("CALLED TO GENERATE SKILL FACTOR FOR PLAYER");
+            //System.out.println("CALLED TO GENERATE SKILL FACTOR FOR PLAYER");
             skillFactor = 1.1 + (double) (car.getCurrentHandling().getQualityMeasure()) / 30;
         } else {
             skillFactor = 0.7 + rand.nextDouble(0, 0.3);
