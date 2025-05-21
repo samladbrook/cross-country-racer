@@ -161,7 +161,12 @@ public class GarageScreenController extends ScreenController {
         for (Map.Entry<PartType, ChoiceBox<PartQuality>> entry : partsMappedChoicebox.entrySet()) {
             ChoiceBox<PartQuality> choiceBox = entry.getValue();
             choiceBox.getItems().clear();
-            choiceBox.setValue(partTypePartQualityMap.get(entry.getKey()));
+            choiceBox.setValue(PartQuality.OK);
+            for (Part part : car.getOwnedParts()) {
+                if (part.getPartType() == entry.getKey() && part.getPartQuality() == partTypePartQualityMap.get(entry.getKey())) {
+                    choiceBox.setValue(partTypePartQualityMap.get(entry.getKey()));
+                }
+            }
             for (Part part : car.getOwnedParts()) {
                 PartType partType = part.getPartType();
                 if (partType == entry.getKey()) {

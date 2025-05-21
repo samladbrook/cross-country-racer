@@ -9,16 +9,15 @@ import javafx.scene.control.Label;
 import javafx.scene.control.Tab;
 import javafx.scene.layout.Pane;
 import seng201.team0.GameEngine;
-import seng201.team0.models.Car;
-import seng201.team0.models.Part;
-import seng201.team0.models.PartQuality;
-import seng201.team0.models.PartType;
+import seng201.team0.models.*;
+import seng201.team0.services.ShopService;
 
 import java.util.List;
 import java.util.Map;
 import java.util.stream.StreamSupport;
 
 public class ShopScreenController extends ScreenController{
+
     public ShopScreenController(GameEngine gameEngine) {
         super(gameEngine);
     }
@@ -221,9 +220,6 @@ public class ShopScreenController extends ScreenController{
     private List<Label> engineOwnershipLabels;
 
     public void initialize() {
-
-        System.out.println("Initilized called");
-
 //        So cursor doesn't immediately go to the name text field
         Platform.runLater(() -> anchorPane.requestFocus());
 
@@ -338,6 +334,7 @@ public class ShopScreenController extends ScreenController{
                         if (part != null) {
                             car.sellPart(part);
                             getGameEngine().getPlayer().updateBalance(partQuality.getPrice());
+//                            car.updateCurrentPart(partType, partQuality);
                             updateMenuBar(getGameEngine(), nameLabel, racesRemainingLabel, seasonLengthLabel, bankBalanceLabel);
                         } else {
                             partsErrorLabel.setText(partType.getPartName() + " " + partQuality.getName() + " quality is not owned");
@@ -347,24 +344,43 @@ public class ShopScreenController extends ScreenController{
             }
         }
         setParts(car);
+//        System.out.println(car.getOwnedParts());
+        for (Part part : car.getOwnedParts()) {
+            System.out.println(part.getPartType() + " " + part.getPartQuality());
+        }
     }
+
 
     public void onCarActionButtonClicked(List<Button> carButtons, int carIndex) {
         Car car = defaultCarsList.get(carIndex);
         updateStats(car);
-//        onCarButtonClicked(carButtons, carIndex);
 
-        if (!carOwnedCheck(carIndex)) {
-            buyCar(car);
+        if (!getGameEngine().getShopService().carOwnedCheck(carIndex)) {
+            CarActionResult carBuyResult = getGameEngine().getShopService().tryBuyCar(car);
+            if (carBuyResult == CarActionResult.SUCCESS_BUY) {
+                setParts(car);
+            } else if (carBuyResult == CarActionResult.INSUFFICIENT_FUNDS) {
+                carsErrorLabel.setText("Insufficient funds!");
+            } else if (carBuyResult == CarActionResult.GARAGE_FULL){
+                carsErrorLabel.setText("Garage full!");
+            } else {
+                System.out.println(CarActionResult.UNKNOWN_ERROR);
+            }
         } else {
-            sellCar(car);
+            CarActionResult carSellResult = getGameEngine().getShopService().trySellCar(car);
+            if (carSellResult == CarActionResult.SUCCESS_SELL) {
+                setParts(car);
+            } else if (carSellResult == CarActionResult.CAR_NOT_OWNED){
+                carsErrorLabel.setText("You must have at least one car owned");
+            } else {
+                System.out.println(CarActionResult.UNKNOWN_ERROR);
+            }
         }
-
         initialize();
     }
 
     public void actionButtonText(List<Button> carActionButtons, int carIndex) {
-        if (carOwnedCheck(carIndex)) {
+        if (getGameEngine().getShopService().carOwnedCheck(carIndex)) {
             carActionButtons.get(carIndex).setText("Sell $" + defaultCarsList.get(carIndex).getCost());
         } else {
             carActionButtons.get(carIndex).setText("Buy $" + defaultCarsList.get(carIndex).getCost());
@@ -378,31 +394,6 @@ public class ShopScreenController extends ScreenController{
         this.handlingLabel.setText("Handling: " + car.getCurrentHandling().getName());
         this.reliabilityLabel.setText("Reliability: " + car.getCurrentReliability().getName());
         this.fuelLabel.setText("Fuel: " + car.getFuel());
-    }
-
-    public boolean carOwnedCheck(int carIndex) {
-        return ownedCarsList.contains(defaultCarsList.get(carIndex));
-    }
-
-    public void buyCar(Car car) {
-        if (!getGameEngine().getPlayer().canAfford(car.getCost())) {
-            carsErrorLabel.setText("Insufficient funds!");
-        } else if (getGameEngine().getPlayer().getNumOwnedCars() >= 5) {
-            carsErrorLabel.setText("Garage full!");
-        } else {
-            getGameEngine().getPlayer().addPurchasedCar(car);
-            setParts(car);
-        }
-    }
-
-    public void sellCar(Car car) {
-        if (getGameEngine().getPlayer().getNumOwnedCars() > 1) {
-            getGameEngine().getPlayer().removeSoldCar(car);
-            setParts(car);
-        } else {
-            carsErrorLabel.setText("You must have at least one car owned");
-        }
-
     }
 
 
