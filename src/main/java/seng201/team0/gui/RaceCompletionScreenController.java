@@ -10,6 +10,7 @@ import seng201.team0.GameEngine;
 import seng201.team0.models.RacerStatus;
 
 import java.awt.event.ActionEvent;
+import java.util.ArrayList;
 import java.util.List;
 
 public class RaceCompletionScreenController extends ScreenController {
@@ -68,6 +69,11 @@ public class RaceCompletionScreenController extends ScreenController {
 
         GameEngine engine = getGameEngine();
         leaderboard = engine.getLastSortedRacers();
+
+        if(leaderboard == null) {
+            System.err.println("Leaderboard is null – probably due to DNF. Initializing empty list.");
+            leaderboard = new ArrayList<>();
+        }
         if (engine.getLastRaceDuration() == -1){
             handleDNF();
         }
@@ -79,20 +85,20 @@ public class RaceCompletionScreenController extends ScreenController {
         prizeMoneyLabel.setText("$" + engine.getLastRacePrizeMoney());
         //raceName.setText(engine.getLastRaceName());
         populateLeaderboard();
-        printTopTenRacers();
+        //printTopTenRacers();
     }
 
-    private void printTopTenRacers() {
-        List<RacerStatus> finalPlacings = getGameEngine().getLastSortedRacers();
-
-        System.out.println("=== Top 10 Racers ===");
-        for(int i = 0; i < Math.min(finalPlacings.size(), 10); i++){
-            RacerStatus racer = finalPlacings.get(i);
-            String carName = racer.getCar().getName();
-            double skill = racer.getSkillFactor();
-            System.out.printf("%d. %s - Car: %s | Skill: %.3f%n", i + 1, racer.getName(), carName, skill);
-        }
-    }
+//    private void printTopTenRacers() {
+//        List<RacerStatus> finalPlacings = getGameEngine().getLastSortedRacers();
+//
+//        System.out.println("=== Top 10 Racers ===");
+//        for(int i = 0; i < Math.min(finalPlacings.size(), 10); i++){
+//            RacerStatus racer = finalPlacings.get(i);
+//            String carName = racer.getCar().getName();
+//            double skill = racer.getSkillFactor();
+//            System.out.printf("%d. %s - Car: %s | Skill: %.3f%n", i + 1, racer.getName(), carName, skill);
+//        }
+//    }
 
 
     private void handleDNF() {

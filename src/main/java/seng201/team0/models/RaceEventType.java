@@ -4,7 +4,7 @@ import java.util.Optional;
 import java.util.Random;
 
 public enum RaceEventType {
-    BREAKDOWN(0.05, "Your car broke down. Sorry thats a DNF", EventEffect.DNF),
+    BREAKDOWN(0.5, "Your car broke down. Sorry thats a DNF", EventEffect.DNF),
     STRANDED_TRAVELER(0.03, "You stopped to help a stranded traveler! (15 second penalty)", EventEffect.TIME_PENALTY, 15.0),
     WEATHER(0.08, "Heavy rain is slowing you down!", EventEffect.SPEED_MODIFIER, 0.8);
 

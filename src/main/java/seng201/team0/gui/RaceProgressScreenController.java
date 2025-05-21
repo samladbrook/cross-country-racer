@@ -346,47 +346,55 @@ public class RaceProgressScreenController extends ScreenController {
     private void playerDNF(){
         raceTimeline.pause();
 
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Breakdown");
-        alert.setHeaderText("Your car has broken down!");
-        alert.setContentText("You can try to fix it or you can quit the race.");
+        Platform.runLater(() -> {
+            Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+            alert.setTitle("Breakdown");
+            alert.setHeaderText("Your car has broken down!");
+            alert.setContentText("You can try to fix it or you can quit the race.");
 
-        ButtonType tryFixButton = new ButtonType("Try Fix");
-        ButtonType quitButton = new ButtonType("Quit", ButtonBar.ButtonData.CANCEL_CLOSE);
+            ButtonType tryFixButton = new ButtonType("Try Fix");
+            ButtonType quitButton = new ButtonType("Quit", ButtonBar.ButtonData.CANCEL_CLOSE);
 
-        alert.getButtonTypes().setAll(tryFixButton, quitButton);
+            alert.getButtonTypes().setAll(tryFixButton, quitButton);
 
-        alert.showAndWait().ifPresent(response -> {
-            if (response == tryFixButton) {
-                Random rand = new Random();
-                if(rand.nextDouble() <= 0.2) {
-                    eventLabel.setText("Fix successful! Back in race after 5 second delay.");
-                    Timeline fixTimer = new Timeline(new KeyFrame(Duration.seconds(5), event -> {
-                        raceTimeline.play();
-                    }));
-                    fixTimer.setCycleCount(1);
-                    fixTimer.play();
-                }
-                else{
-                    Alert failAlert = new Alert(Alert.AlertType.INFORMATION);
-                    failAlert.setTitle("Disqualifed");
-                    failAlert.setHeaderText("Repair failed");
-                    failAlert.setContentText("You couldn’t fix the issue. You are disqualified.");
+            alert.showAndWait().ifPresent(response -> {
+                if (response == tryFixButton) {
+                    Random rand = new Random();
+                    if(rand.nextDouble() <= 0.2) {
+                        eventLabel.setText("Fix successful! Back in race after 5 second delay.");
+                        Timeline fixTimer = new Timeline(new KeyFrame(Duration.seconds(5), event -> {
+                            raceTimeline.play();
+                        }));
+                        fixTimer.setCycleCount(1);
+                        fixTimer.play();
+                    }
+                    else{
+                        Alert failAlert = new Alert(Alert.AlertType.INFORMATION);
+                        failAlert.setTitle("Disqualifed");
+                        failAlert.setHeaderText("Repair failed");
+                        failAlert.setContentText("You couldn’t fix the issue. You are disqualified.");
 
-                    failAlert.showAndWait();
+                        failAlert.showAndWait();
+                        getGameEngine().setLastRacePlacing(racerList.size());
+                        getGameEngine().setLastRacePrizeMoney(-20);
+                        getGameEngine().setLastRaceDuration(-1);
+                        getGameEngine().setLastRaceRandomEvents(1);
+                        getGameEngine().raceCompletionScreenWanted();
+                    }
+                } else{
                     getGameEngine().setLastRacePlacing(racerList.size());
                     getGameEngine().setLastRacePrizeMoney(-20);
                     getGameEngine().setLastRaceDuration(-1);
                     getGameEngine().setLastRaceRandomEvents(1);
+                    List<RacerStatus> finalSorted = new ArrayList<>(racerList);
+                    finalSorted.sort(Comparator
+                            .comparingDouble(RacerStatus::getProgress).reversed()
+                            .thenComparingDouble(RacerStatus::getTotalTime));
+
+                    getGameEngine().setLastSortedRacers(finalSorted);
                     getGameEngine().raceCompletionScreenWanted();
                 }
-            } else{
-                getGameEngine().setLastRacePlacing(racerList.size());
-                getGameEngine().setLastRacePrizeMoney(-20);
-                getGameEngine().setLastRaceDuration(-1);
-                getGameEngine().setLastRaceRandomEvents(1);
-                getGameEngine().raceCompletionScreenWanted();
-            }
+            });
         });
     }
 
@@ -407,10 +415,12 @@ public class RaceProgressScreenController extends ScreenController {
         Random rand = new Random();
         RaceEventType.roll(rand, (double)(playerCar.getCurrentReliability().getQualityMeasure())/10).ifPresent(type -> {
             eventLabel.setText(type.getMessage());
+            System.out.println("Label Changed");
             eventLabel.setStyle("-fx-text-fill: red; -fx-font-weight: bold;");
 
             switch (type.getEffect()){
                 case DNF -> {
+                    System.out.println("DNF triggered");
                     playerDNF();
                     randomEventCounter++;
                 }
