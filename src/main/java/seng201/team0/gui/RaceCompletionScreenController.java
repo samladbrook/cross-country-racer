@@ -148,6 +148,10 @@ public class RaceCompletionScreenController extends ScreenController {
 
     @FXML
     public void mainMenuButtonClicked() {
+        if (getGameEngine().getLastRacePrizeMoney() >= 0) {
+            getGameEngine().getPlayer().updateBalance(getGameEngine().getLastRacePrizeMoney());
+        }
+
         if (getGameEngine().getRacesRemaining() > 0){
             getGameEngine().mainMenuScreenWanted();
         }

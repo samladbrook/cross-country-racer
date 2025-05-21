@@ -334,7 +334,6 @@ public class ShopScreenController extends ScreenController{
                         if (part != null) {
                             car.sellPart(part);
                             getGameEngine().getPlayer().updateBalance(partQuality.getPrice());
-//                            car.updateCurrentPart(partType, partQuality);
                             updateMenuBar(getGameEngine(), nameLabel, racesRemainingLabel, seasonLengthLabel, bankBalanceLabel);
                         } else {
                             partsErrorLabel.setText(partType.getPartName() + " " + partQuality.getName() + " quality is not owned");
@@ -344,10 +343,6 @@ public class ShopScreenController extends ScreenController{
             }
         }
         setParts(car);
-//        System.out.println(car.getOwnedParts());
-        for (Part part : car.getOwnedParts()) {
-            System.out.println(part.getPartType() + " " + part.getPartQuality());
-        }
     }
 
 

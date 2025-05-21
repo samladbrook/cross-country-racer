@@ -253,7 +253,7 @@ public class RaceSelectionScreenController extends ScreenController {
         prizeLabel.setText(String.valueOf(race.getPrizeMoney()));
         routeBox.getItems().setAll(routes.get(0), routes.get(1));
         //setting route dependent labels to default to the first route
-        distanceLabel.setText(String.valueOf(routes.getFirst().getDistanceKm()));
+        distanceLabel.setText(String.valueOf(routes.getFirst().getDistanceKm()) + " km");
         fuelLabel.setText(String.valueOf(routes.getFirst().getFuelStops()));
         difficultyLabel.setText(String.valueOf(routes.getFirst().getDifficultyRating()));
         //continue
