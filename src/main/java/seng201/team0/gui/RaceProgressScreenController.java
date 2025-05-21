@@ -111,6 +111,7 @@ public class RaceProgressScreenController extends ScreenController {
 
 
     public void initialize() {
+
         updateMenuBar(getGameEngine(), nameLabel, racesRemainingLabel, seasonLengthLabel, bankBalanceLabel);
         //set the width and height on the overlay pane to match the progress bar
         fuelStopOverlay.prefWidthProperty().bind(raceProgressBar.widthProperty());

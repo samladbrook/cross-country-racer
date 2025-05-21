@@ -40,6 +40,7 @@ public abstract class ScreenController {
         //System.out.println(nameLabel);
         if (nameLabel != null) nameLabel.setText(engine.getPlayer().getName());
         if (racesRemainingLabel != null) racesRemainingLabel.setText("Races Left: " + engine.getRacesRemaining());
+        System.out.println("HEREREEEE" + seasonLengthLabel);
         if (seasonLengthLabel != null) seasonLengthLabel.setText("Season Length: " + engine.getSeasonLength());
         if (bankBalanceLabel != null) bankBalanceLabel.setText("Balance: $" + engine.getPlayer().getBalance());
     }
