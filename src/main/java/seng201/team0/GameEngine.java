@@ -80,6 +80,10 @@ public class GameEngine {
         this.totalEarnings += totalEarnings;
     }
 
+    public void seasonFinished(){
+        navigator.LaunchFinishScreen(this);
+    }
+
     public int getTotalEarnings() {
         return totalEarnings;
     }

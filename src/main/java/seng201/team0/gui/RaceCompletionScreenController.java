@@ -148,6 +148,11 @@ public class RaceCompletionScreenController extends ScreenController {
 
     @FXML
     public void mainMenuButtonClicked() {
-        getGameEngine().mainMenuScreenWanted();
+        if (getGameEngine().getRacesRemaining() > 0){
+            getGameEngine().mainMenuScreenWanted();
+        }
+        else{
+            getGameEngine().seasonFinished();
+        }
     }
 }
