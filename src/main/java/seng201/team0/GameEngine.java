@@ -34,6 +34,7 @@ public class GameEngine {
     private List<RacerStatus> lastSortedRacers;
     private int startingBalance;
     private List<Integer> playersPlacings;
+    private int totalEarnings;
 
     public GameEngine(ScreenNavigator navigator) {
         this.navigator = navigator;
@@ -73,6 +74,14 @@ public class GameEngine {
     }
     public void setRacesRemaining(int racesRemaining) {
         this.racesRemaining = racesRemaining;
+    }
+
+    public void addToTotalEarnings(int totalEarnings) {
+        this.totalEarnings += totalEarnings;
+    }
+
+    public int getTotalEarnings() {
+        return totalEarnings;
     }
 
     public void addPlacing(int placing) {

@@ -65,7 +65,10 @@ public class RaceCompletionScreenController extends ScreenController {
 
     public void initialize() {
         updateMenuBar(getGameEngine(), nameLabel, racesRemainingLabel, seasonLengthLabel, bankBalanceLabel);
-        mainMenuButton.setOnAction(event -> mainMenuButtonClicked());
+
+        if(getGameEngine().getRacesRemaining() > 0){
+            mainMenuButton.setOnAction(event -> mainMenuButtonClicked());
+        }
 
         GameEngine engine = getGameEngine();
         leaderboard = engine.getLastSortedRacers();
