@@ -426,28 +426,56 @@ public class RaceProgressScreenController extends ScreenController {
         });
     }
 
-    private void playerTimePenalty(double timePenalty, String reasonMessage) {
+    private void playerTimePenalty(double timePenalty, String message){
         racerStatus.startPitStopTime(timePenalty);
 
-        Platform.runLater(() -> {
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Time Penalty");
-            alert.setHeaderText(reasonMessage);
-            alert.setContentText(String.format("Penalty: %.2f", timePenalty));
+        eventLabel.setStyle("-fx-text-fill: red; -fx-font-weight: bold;");
+        eventLabel.setVisible(true);
 
-            //Button okButton = (Button) alert.getDialogPane().lookupButton(ButtonType.OK);
-            //okButton.setDisable(true);
+        Timeline countdownTimeline = new Timeline();
 
-            alert.show();
+        for (int i = 0; i <= (int) timePenalty; i++) {
+            final int secondsLeft = (int) (timePenalty - i);
+            countdownTimeline.getKeyFrames().add(
+                    new KeyFrame(Duration.seconds(i), event -> {
+                        if (secondsLeft > 0) {
+                            eventLabel.setText(message + " (" + secondsLeft + "s left)");
+                        } else{
+                            eventLabel.setText("Back in the race!");
+                        }
+                    })
+            );
+        }
 
-            //Timeline penaltyTimer = new Timeline(new KeyFrame(Duration.seconds(2), e -> {
-            //    okButton.setDisable(false);
-            //    alert.setContentText("Time penalty in progress, click OK to acknowlege");
-            //}));
-            //penaltyTimer.play();
-            //alert.show();
+        countdownTimeline.setOnFinished(event -> {
+            eventLabel.setText("");
         });
+
+        countdownTimeline.play();
     }
+
+//    private void playerTimePenalty(double timePenalty, String reasonMessage) {
+//        racerStatus.startPitStopTime(timePenalty);
+//
+//        Platform.runLater(() -> {
+//            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+//            alert.setTitle("Time Penalty");
+//            alert.setHeaderText(reasonMessage);
+//            alert.setContentText(String.format("Penalty: %.2f", timePenalty));
+//
+//            //Button okButton = (Button) alert.getDialogPane().lookupButton(ButtonType.OK);
+//            //okButton.setDisable(true);
+//
+//            alert.show();
+//
+//            //Timeline penaltyTimer = new Timeline(new KeyFrame(Duration.seconds(2), e -> {
+//            //    okButton.setDisable(false);
+//            //    alert.setContentText("Time penalty in progress, click OK to acknowlege");
+//            //}));
+//            //penaltyTimer.play();
+//            //alert.show();
+//        });
+//    }
 
     private int getPlacing(){
         List<RacerStatus> sorted = new ArrayList<>(racerList);
