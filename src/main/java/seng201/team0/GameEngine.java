@@ -33,7 +33,7 @@ public class GameEngine {
     private String lastRaceName;
     private List<RacerStatus> lastSortedRacers;
     private int startingBalance;
-    private List<Integer> playersPlacings;
+    private List<Integer> playersPlacings = new ArrayList<>();
     private int totalEarnings;
 
     public GameEngine(ScreenNavigator navigator) {

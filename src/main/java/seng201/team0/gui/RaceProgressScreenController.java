@@ -323,6 +323,16 @@ public class RaceProgressScreenController extends ScreenController {
         eventLabel.setText("Stop for fuel? (5 second penalty)");
         yesButton.setVisible(true);
         noButton.setVisible(true);
+
+        Timeline timeout = new Timeline(new KeyFrame(Duration.seconds(5), e -> {
+            if (yesButton.isVisible() || noButton.isVisible()) {
+                yesButton.setVisible(false);
+                noButton.setVisible(false);
+                eventLabel.setText("Missed fuel stop!");
+            }
+        }));
+        timeout.setCycleCount(1);
+        timeout.play();
     }
 
     public void noButtonClicked() {
