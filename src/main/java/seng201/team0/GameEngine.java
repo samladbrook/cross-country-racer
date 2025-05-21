@@ -193,6 +193,10 @@ public class GameEngine {
         }
     }
 
+    public void onQuitRequested() {
+        System.exit(0);
+    }
+
 
 
 }
