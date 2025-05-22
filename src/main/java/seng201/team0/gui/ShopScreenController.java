@@ -350,20 +350,9 @@ public class ShopScreenController extends ScreenController{
         this.fuelLabel.setText("Fuel: " + car.getRange());
     }
 
-
     public void updateGarageSpace() {
         int numCars = getGameEngine().getPlayer().getNumOwnedCars();
         garageSpaceLabel.setText("Garage Space " + numCars + "/5");
     }
-
-//    public void clearErrorMessage() {
-//        partsErrorLabel.setText("");
-//    }
-
-//    public void errorLabelStatus() {
-//
-//        carErrorLabel.setText("");
-//    }
-
 
 }

@@ -105,12 +105,25 @@ public class SetupScreenController extends ScreenController {
         }
     }
 
+    @FXML
+    public void onClearCarsClicked() {
+        removeSelectedCars();
+
+        this.balance = getSelectedDifficulty().getStartingBalance();
+        updateBalanceLabel();
+
+        initialize();
+    }
+
     private Difficulty selectedDifficulty;
     private int selectedCarIndex;
     private final Car[] selectedCars = new Car[3];
     private int balance;
     private List<Car> defaultCarList;
 
+    public Difficulty getSelectedDifficulty() {
+        return selectedDifficulty;
+    }
 
     public void initialize() {
 //        So cursor doesn't immediately go to the name text field
@@ -184,6 +197,7 @@ public class SetupScreenController extends ScreenController {
                 selectedCars[CarIndex] = selectedCar;
                 updateBalance(-selectedCar.getCost());
                 carButtonInitializer();
+                errorMessageLabel.setText("");
             } else if (!checkDifficultySet()) {
                 errorMessageLabel.setText("Select difficulty first");
             } else {

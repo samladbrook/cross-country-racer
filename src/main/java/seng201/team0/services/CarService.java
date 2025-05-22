@@ -15,7 +15,7 @@ public class CarService {
                 new Car("McLaren 720S", "180", 70, 120),
                 new Car("Aston Martin Valkyrie", "120", 40, 70),
                 new Car("Rolls-Royce Wraith", "60", 100, 50),
-                new Car("Lamborghini Aventador SVJ", "100", 80, 40));
+                new Car("Lamborghini Aventador", "100", 80, 40));
     }
 
     public List<Car> getDefaultCarsList() {

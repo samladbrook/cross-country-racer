@@ -58,32 +58,32 @@
                         <Insets bottom="7.0" left="11.0" top="5.0" />
                      </GridPane.margin>
                   </Label>
-                  <Button fx:id="car1Button" mnemonicParsing="false" prefHeight="70.0" prefWidth="100.0" text="Car 1" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.valignment="TOP">
+                  <Button fx:id="car1Button" mnemonicParsing="false" prefHeight="70.0" prefWidth="100.0" text="Car 1" textAlignment="CENTER" wrapText="true" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.valignment="TOP">
                      <GridPane.margin>
                         <Insets left="11.0" right="11.0" top="30.0" />
                      </GridPane.margin>
                   </Button>
-                  <Button fx:id="car2Button" mnemonicParsing="false" prefHeight="70.0" prefWidth="100.0" text="Car 2" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.valignment="TOP">
+                  <Button fx:id="car2Button" mnemonicParsing="false" prefHeight="70.0" prefWidth="100.0" text="Car 2" textAlignment="CENTER" wrapText="true" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.valignment="TOP">
                      <GridPane.margin>
                         <Insets left="11.0" right="11.0" top="30.0" />
                      </GridPane.margin>
                   </Button>
-                  <Button fx:id="car3Button" mnemonicParsing="false" prefHeight="70.0" prefWidth="100.0" text="Car 3" GridPane.columnIndex="2" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.valignment="TOP">
+                  <Button fx:id="car3Button" mnemonicParsing="false" prefHeight="70.0" prefWidth="100.0" text="Car 3" textAlignment="CENTER" wrapText="true" GridPane.columnIndex="2" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.valignment="TOP">
                      <GridPane.margin>
                         <Insets left="11.0" right="11.0" top="30.0" />
                      </GridPane.margin>
                   </Button>
-                  <Button fx:id="car4Button" mnemonicParsing="false" prefHeight="70.0" prefWidth="100.0" text="Car 4" GridPane.halignment="LEFT" GridPane.rowIndex="2" GridPane.valignment="TOP">
+                  <Button fx:id="car4Button" mnemonicParsing="false" prefHeight="70.0" prefWidth="100.0" text="Car 4" textAlignment="CENTER" wrapText="true" GridPane.halignment="LEFT" GridPane.rowIndex="2" GridPane.valignment="TOP">
                      <GridPane.margin>
                         <Insets left="11.0" right="11.0" top="10.0" />
                      </GridPane.margin>
                   </Button>
-                  <Button fx:id="car5Button" mnemonicParsing="false" prefHeight="70.0" prefWidth="100.0" text="Car 5" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="2" GridPane.valignment="TOP">
+                  <Button fx:id="car5Button" mnemonicParsing="false" prefHeight="70.0" prefWidth="100.0" text="Car 5" textAlignment="CENTER" wrapText="true" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="2" GridPane.valignment="TOP">
                      <GridPane.margin>
                         <Insets left="11.0" right="11.0" top="10.0" />
                      </GridPane.margin>
                   </Button>
-                  <Button fx:id="car6Button" mnemonicParsing="false" prefHeight="70.0" prefWidth="100.0" text="Car 6" GridPane.columnIndex="2" GridPane.halignment="LEFT" GridPane.rowIndex="2" GridPane.valignment="TOP">
+                  <Button fx:id="car6Button" mnemonicParsing="false" prefHeight="70.0" prefWidth="100.0" text="Car 6" textAlignment="CENTER" wrapText="true" GridPane.columnIndex="2" GridPane.halignment="LEFT" GridPane.rowIndex="2" GridPane.valignment="TOP">
                      <GridPane.margin>
                         <Insets left="11.0" right="11.0" top="10.0" />
                      </GridPane.margin>
@@ -93,17 +93,17 @@
                         <Insets left="11.0" />
                      </GridPane.margin>
                   </Label>
-                  <Button fx:id="selectedCar1Button" mnemonicParsing="false" prefHeight="70.0" prefWidth="100.0" text="Car 1" GridPane.halignment="LEFT" GridPane.rowIndex="3" GridPane.valignment="TOP">
+                  <Button fx:id="selectedCar1Button" mnemonicParsing="false" prefHeight="70.0" prefWidth="100.0" text="Car 1" textAlignment="CENTER" wrapText="true" GridPane.halignment="LEFT" GridPane.rowIndex="3" GridPane.valignment="TOP">
                      <GridPane.margin>
                         <Insets left="11.0" right="11.0" top="25.0" />
                      </GridPane.margin>
                   </Button>
-                  <Button fx:id="selectedCar2Button" mnemonicParsing="false" prefHeight="70.0" prefWidth="100.0" text="Car 2" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="3" GridPane.valignment="TOP">
+                  <Button fx:id="selectedCar2Button" mnemonicParsing="false" prefHeight="70.0" prefWidth="100.0" text="Car 2" textAlignment="CENTER" wrapText="true" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.rowIndex="3" GridPane.valignment="TOP">
                      <GridPane.margin>
                         <Insets left="11.0" right="11.0" top="25.0" />
                      </GridPane.margin>
                   </Button>
-                  <Button fx:id="selectedCar3Button" mnemonicParsing="false" prefHeight="70.0" prefWidth="100.0" text="Car 3" GridPane.columnIndex="2" GridPane.halignment="LEFT" GridPane.rowIndex="3" GridPane.valignment="TOP">
+                  <Button fx:id="selectedCar3Button" mnemonicParsing="false" prefHeight="70.0" prefWidth="100.0" text="Car 3" textAlignment="CENTER" wrapText="true" GridPane.columnIndex="2" GridPane.halignment="LEFT" GridPane.rowIndex="3" GridPane.valignment="TOP">
                      <GridPane.margin>
                         <Insets left="11.0" right="11.0" top="25.0" />
                      </GridPane.margin>
@@ -113,6 +113,14 @@
                         <Insets left="11.0" top="5.0" />
                      </GridPane.margin>
                   </Label>
+                  <Button fx:id="clearCarsButton" mnemonicParsing="false" onAction="#onClearCarsClicked" text="Clear Cars" GridPane.columnIndex="2" GridPane.halignment="RIGHT" GridPane.rowIndex="3" GridPane.valignment="TOP">
+                     <font>
+                        <Font size="10.0" />
+                     </font>
+                     <GridPane.margin>
+                        <Insets right="11.0" />
+                     </GridPane.margin>
+                  </Button>
                </children>
             </GridPane>
             <GridPane prefHeight="393.0" prefWidth="0.0" GridPane.columnIndex="1">
@@ -198,7 +206,7 @@
                      <children>
                         <Label fx:id="statisticsLabel" text="Car Statistics:">
                            <font>
-                              <Font size="17.0" />
+                              <Font size="16.0" />
                            </font>
                            <GridPane.margin>
                               <Insets top="6.0" />
