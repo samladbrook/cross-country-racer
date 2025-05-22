@@ -270,5 +270,4 @@ public class SetupScreenController extends ScreenController {
         }
         return cleanCarsList;
     }
-
 }

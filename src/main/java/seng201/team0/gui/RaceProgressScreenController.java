@@ -110,7 +110,7 @@ public class RaceProgressScreenController extends ScreenController {
     private boolean boostAvaliable = true;
     private boolean boostOnCooldown = false;
     private double currentDisplayedSpeed = 0.0;
-    private final double ACCELERATION_RATE = 2.0;
+    private final double ACCELERATION_RATE = 6.0;
     private Random rand = new Random();
 
 
@@ -441,6 +441,25 @@ public class RaceProgressScreenController extends ScreenController {
         eventLabel.setText("Refuelled");
     }
 
+    private void playerOutOfFuel(){
+        raceTimeline.pause();
+
+        Platform.runLater(() -> {
+            Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+            alert.setTitle("Out of Fuel");
+            alert.setHeaderText("Your car is out of fuel");
+            alert.setContentText("Unfortunatly your car has run out of fuel");
+
+            ButtonType quitButton = new ButtonType("Quit", ButtonBar.ButtonData.CANCEL_CLOSE);
+
+            alert.getButtonTypes().setAll(quitButton);
+
+            alert.showAndWait();
+
+            playerNotFinished();
+        });
+    }
+
     private void playerDNF(){
         raceTimeline.pause();
 
@@ -457,7 +476,7 @@ public class RaceProgressScreenController extends ScreenController {
 
             alert.showAndWait().ifPresent(response -> {
                 if (response == tryFixButton) {
-                    if(rand.nextDouble() <= 0.8) {
+                    if(rand.nextDouble() <= 0.2) {
                         raceTimeline.play();
                         playerTimePenalty(5, "Fix successful! Back in race after 5 second delay.");
                     }
@@ -475,20 +494,24 @@ public class RaceProgressScreenController extends ScreenController {
                         getGameEngine().raceCompletionScreenWanted();
                     }
                 } else{
-                    getGameEngine().setLastRacePlacing(racerList.size());
-                    getGameEngine().setLastRacePrizeMoney(-20);
-                    getGameEngine().setLastRaceDuration(-1);
-                    getGameEngine().setLastRaceRandomEvents(1);
-                    List<RacerStatus> finalSorted = new ArrayList<>(racerList);
-                    finalSorted.sort(Comparator
-                            .comparingDouble(RacerStatus::getProgress).reversed()
-                            .thenComparingDouble(RacerStatus::getTotalTime));
-
-                    getGameEngine().setLastSortedRacers(finalSorted);
-                    getGameEngine().raceCompletionScreenWanted();
+                    playerNotFinished();
                 }
             });
         });
+    }
+
+    private void playerNotFinished(){
+        getGameEngine().setLastRacePlacing(racerList.size());
+        getGameEngine().setLastRacePrizeMoney(-20);
+        getGameEngine().setLastRaceDuration(-1);
+        getGameEngine().setLastRaceRandomEvents(1);
+        List<RacerStatus> finalSorted = new ArrayList<>(racerList);
+        finalSorted.sort(Comparator
+                .comparingDouble(RacerStatus::getProgress).reversed()
+                .thenComparingDouble(RacerStatus::getTotalTime));
+
+        getGameEngine().setLastSortedRacers(finalSorted);
+        getGameEngine().raceCompletionScreenWanted();
     }
 
     private void playerSpeedModifier(double multiplier, String message){
@@ -642,7 +665,7 @@ public class RaceProgressScreenController extends ScreenController {
                 if (racer.getFuelLevel() <= 0 && !racer.isInPitStop()){
                     eventLabel.setText("You've run out of fuel!");
                     eventLabel.setStyle("-fx-text-fill: red; -fx-font-weight: bold;");
-                    playerDNF();
+                    playerOutOfFuel();
                 }
             }
             if (racer.isInPitStop()) {
