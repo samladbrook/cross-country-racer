@@ -381,8 +381,9 @@ public class RaceProgressScreenController extends ScreenController {
             alert.showAndWait().ifPresent(response -> {
                 if (response == tryFixButton) {
                     Random rand = new Random();
-                    if(rand.nextDouble() <= 0.2) {
-                        playerTimePenalty(5, "Fix successful! Back in race after \n 5 second delay.");
+                    if(rand.nextDouble() <= 0.8) {
+                        raceTimeline.play();
+                        playerTimePenalty(5, "Fix successful! Back in race after 5 second delay.");
                     }
                     else{
                         Alert failAlert = new Alert(Alert.AlertType.INFORMATION);
@@ -455,6 +456,8 @@ public class RaceProgressScreenController extends ScreenController {
     private void playerTimePenalty(double timePenalty, String message){
         racerStatus.startPitStopTime(timePenalty);
         updateGUI(tickCount);
+
+        System.out.println("penalty started");
 
         eventLabel.setStyle("-fx-text-fill: red; -fx-font-weight: bold;");
         eventLabel.setVisible(true);
