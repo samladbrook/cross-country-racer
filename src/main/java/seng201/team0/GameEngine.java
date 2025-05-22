@@ -3,12 +3,12 @@ package seng201.team0;
 import seng201.team0.gui.ScreenNavigator;
 import seng201.team0.models.*;
 import seng201.team0.services.CarService;
+import seng201.team0.services.PartShopService;
 import seng201.team0.services.RaceService;
-import seng201.team0.services.ShopService;
+import seng201.team0.services.CarShopService;
 //import seng201.team0.gui.SetupScreenController;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
@@ -17,7 +17,8 @@ public class GameEngine {
     private List<Race> raceList;
     private Race currentRace;
     private Difficulty difficulty;
-    private ShopService shopService;
+    private CarShopService carShopService;
+    private PartShopService partShopService;
     private RaceService raceService;
     private CarService carService;
     private Route currentRoute;
@@ -40,7 +41,8 @@ public class GameEngine {
         this.navigator = navigator;
         this.raceService = new RaceService();
         this.carService = new CarService();
-        this.shopService = new ShopService(this);
+        this.carShopService = new CarShopService(this);
+        this.partShopService = new PartShopService(this);
         this.raceList = raceService.getRaces();
         this.racesRemaining = this.seasonLength;
         navigator.launchSetupScreen(this);
@@ -154,7 +156,8 @@ public class GameEngine {
         return raceService;
     }
     public CarService getCarService() {return carService;}
-    public ShopService getShopService() {return shopService;}
+    public CarShopService getShopService() {return carShopService;}
+    public PartShopService getPartShopService() {return partShopService;}
 
     public int getSeasonLength() {
         return seasonLength;

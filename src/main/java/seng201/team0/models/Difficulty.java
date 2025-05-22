@@ -1,7 +1,7 @@
 package seng201.team0.models;
 
 public enum Difficulty {
-    ROOKIE(100, 1.0, 0.1),
+    ROOKIE(1000, 1.0, 0.1),
     PRO(70, 0.75, 0.25);
 
     private final int startingBalance;

@@ -1,18 +1,13 @@
 package seng201.team0.services;
 
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.Label;
 import seng201.team0.GameEngine;
 import seng201.team0.models.*;
 
-import java.util.List;
-import java.util.Map;
-
-public class ShopService {
+public class CarShopService {
 
     private final GameEngine gameEngine;
 
-    public ShopService(GameEngine gameEngine) {
+    public CarShopService(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
     }
 
