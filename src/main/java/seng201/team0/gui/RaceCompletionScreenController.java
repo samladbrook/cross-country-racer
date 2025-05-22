@@ -150,6 +150,7 @@ public class RaceCompletionScreenController extends ScreenController {
     public void mainMenuButtonClicked() {
         if (getGameEngine().getLastRacePrizeMoney() >= 0) {
             getGameEngine().getPlayer().updateBalance(getGameEngine().getLastRacePrizeMoney());
+            getGameEngine().setLastRacePrizeMoney(0);
         }
 
         if (getGameEngine().getRacesRemaining() > 0){

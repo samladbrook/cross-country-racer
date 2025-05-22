@@ -121,10 +121,10 @@ public class RaceProgressScreenController extends ScreenController {
             Platform.runLater(() -> drawFuelStopMarkers(fuelStops()));
         });
 
-
         currentRoute = getGameEngine().getCurrentRoute();
         currentRace = getGameEngine().getCurrentRace();
         racerList = getGameEngine().getRacerList();
+        racerList.removeIf(RacerStatus::isPlayer);
         playerCar = getGameEngine().getPlayer().getCurrentSelectedCar();
         racerList.add(new RacerStatus(getGameEngine().getPlayer().getName(), playerCar,
                 0, 0, Double.parseDouble(playerCar.getSpeed()), true));
@@ -158,7 +158,7 @@ public class RaceProgressScreenController extends ScreenController {
         eventLabel.setStyle("-fx-font-weight: bold; -fx-text-fill: green;");
 
         PauseTransition pause = new PauseTransition(Duration.seconds(2));
-        pause.setOnFinished(event -> getGameEngine().raceFinished());
+        pause.setOnFinished(event -> {System.out.println("Pause started"); getGameEngine().raceFinished();});
         pause.play();
         }
 

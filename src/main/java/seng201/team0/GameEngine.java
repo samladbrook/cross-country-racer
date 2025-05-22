@@ -176,7 +176,20 @@ public class GameEngine {
     }
 
     public void raceFinished() {
+        raceCompletionScreenWanted();
+        resetRaceProgressState();
+    }
 
+    public void resetRaceProgressState(){
+        currentRace = null;
+        currentRoute = null;
+        racerList.clear();
+        lastRacePlacing = 0;
+        lastRaceDuration = 0.0;
+        lastRaceRandomEvents = 0;
+        //lastRacePrizeMoney = 0;
+        lastRaceName = null;
+        lastSortedRacers = null;
     }
 
     public String getRacerName(){
