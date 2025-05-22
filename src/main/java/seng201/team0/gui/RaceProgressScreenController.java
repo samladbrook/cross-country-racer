@@ -154,7 +154,10 @@ public class RaceProgressScreenController extends ScreenController {
 
         engine.addPlacing(currentPlacing);
 
-        PauseTransition pause = new PauseTransition(Duration.seconds(5));
+        eventLabel.setText("Congratulations on finishing the race!");
+        eventLabel.setStyle("-fx-font-weight: bold; -fx-text-fill: green;");
+
+        PauseTransition pause = new PauseTransition(Duration.seconds(2));
         pause.setOnFinished(event -> getGameEngine().raceFinished());
         pause.play();
         }
@@ -340,7 +343,7 @@ public class RaceProgressScreenController extends ScreenController {
         raceTimeline.play();
         noButton.setVisible(false);
         yesButton.setVisible(false);
-        eventLabel.setText("Fuel stopped skipped");
+        eventLabel.setText("Fuel stop skipped");
     }
 
     public void pauseForFuelStop() {
@@ -350,6 +353,8 @@ public class RaceProgressScreenController extends ScreenController {
         fuelPercentageLabel.setText("100.0%");
 
         playerTimePenalty(5.0, "Stopped for fuel");
+        updateGUI(tickCount);
+
     }
 
     public void yesButtonClicked() {
@@ -449,6 +454,7 @@ public class RaceProgressScreenController extends ScreenController {
 
     private void playerTimePenalty(double timePenalty, String message){
         racerStatus.startPitStopTime(timePenalty);
+        updateGUI(tickCount);
 
         eventLabel.setStyle("-fx-text-fill: red; -fx-font-weight: bold;");
         eventLabel.setVisible(true);
@@ -460,7 +466,7 @@ public class RaceProgressScreenController extends ScreenController {
             countdownTimeline.getKeyFrames().add(
                     new KeyFrame(Duration.seconds(i), event -> {
                         if (secondsLeft > 0) {
-                            eventLabel.setText(message + " (" + secondsLeft + "s left)");
+                            eventLabel.setText(message + "\n(" + secondsLeft + "s left)");
                         } else{
                             eventLabel.setText("Back in the race!");
                         }
@@ -533,37 +539,11 @@ public class RaceProgressScreenController extends ScreenController {
         }
 
         boostButton.setDisable(!shouldEnableBoost);
-
-        System.out.println(racerStatus.toString());
     }
 
     private void updateRacersProgress(){
         Random random = new Random();
         for (RacerStatus racer : racerList) {
-            if(racer.isInPitStop()){
-                racer.tickPitStopTime(0.1);
-                racer.setTotalTime(racer.getTotalTime() + 0.1);
-                continue;
-            }
-            double baseSpeed = racer.getSpeed();
-            double effectiveSpeed = (baseSpeed*1.2) * racer.getSkillFactor();
-            double smallChange = 0;
-            racer.addTimeSinceLastJitter(0.1);
-
-            if (racer.getTimeSinceLastJitter() >= (3 + Math.random() * 5)){
-                smallChange = random.nextDouble(-0.005, 0.005);
-                racer.resetJitterTimer();
-            }
-            double kmPerTick = ((effectiveSpeed / 36000.0) + smallChange) * 5;
-            racer.consumeFuel(kmPerTick);
-            double currentDistance = racer.getProgress() * currentRoute.getDistanceKm();
-            currentDistance += kmPerTick;
-            if (random.nextDouble() < 0.005) { // 0.5% chance per tick
-                kmPerTick *= 0.8; // simulate minor handling error
-            }
-            if (racer.getFuelLevel() <= 0) {
-                racer.setSpeed(0.2); //limp mode
-            }
             if (racer.isPlayer()){
                 fuelProgressBar.setProgress(racer.getFuelLevel() / racer.getFuelCapacity());
                 fuelPercentageLabel.setText(String.format("%.1f%%",
@@ -582,7 +562,36 @@ public class RaceProgressScreenController extends ScreenController {
 
                 speedLabel.setText(String.format("%.1f km/h", currentDisplayedSpeed));
 
+                if (racer.getFuelLevel() <= 0 && !racer.isInPitStop()){
+                    eventLabel.setText("You've run out of fuel!");
+                    eventLabel.setStyle("-fx-text-fill: red; -fx-font-weight: bold;");
+                    playerDNF();
+                }
             }
+            if (racer.isInPitStop()) {
+                racer.tickPitStopTime(0.05);
+                continue;
+            }
+            double baseSpeed = racer.getSpeed();
+            double effectiveSpeed = (baseSpeed*1.2) * racer.getSkillFactor();
+            double smallChange = 0;
+            racer.addTimeSinceLastJitter(0.05);
+
+            if (racer.getTimeSinceLastJitter() >= (3 + Math.random() * 5)){
+                smallChange = random.nextDouble(-0.005, 0.005);
+                racer.resetJitterTimer();
+            }
+            double kmPerTick = ((effectiveSpeed / 36000.0) + smallChange) * 5;
+            racer.consumeFuel(kmPerTick);
+            double currentDistance = racer.getProgress() * currentRoute.getDistanceKm();
+            currentDistance += kmPerTick;
+            if (random.nextDouble() < 0.005) { // 0.5% chance per tick
+                kmPerTick *= 0.8; // simulate minor handling error
+            }
+            if (racer.getFuelLevel() <= 0) {
+                racer.setSpeed(0.2); //limp mode
+            }
+
             double newProgress = currentDistance / currentRoute.getDistanceKm();
             newProgress = Math.min(1.0, newProgress);
 

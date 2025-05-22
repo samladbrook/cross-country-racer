@@ -84,8 +84,8 @@
                         <RowConstraints maxHeight="282.0" minHeight="1.0" prefHeight="17.0" vgrow="SOMETIMES" />
                         <RowConstraints maxHeight="282.0" minHeight="1.0" prefHeight="28.0" vgrow="SOMETIMES" />
                         <RowConstraints maxHeight="282.0" minHeight="10.0" prefHeight="66.0" vgrow="SOMETIMES" />
-                        <RowConstraints maxHeight="321.0" minHeight="1.0" prefHeight="28.0" vgrow="SOMETIMES" />
-                        <RowConstraints maxHeight="321.0" minHeight="10.0" prefHeight="128.0" vgrow="SOMETIMES" />
+                        <RowConstraints maxHeight="321.0" minHeight="1.0" prefHeight="45.917510986328125" vgrow="SOMETIMES" />
+                        <RowConstraints maxHeight="321.0" minHeight="10.0" prefHeight="110.58248901367188" vgrow="SOMETIMES" />
                      </rowConstraints>
                      <children>
                         <GridPane prefHeight="233.0" prefWidth="600.0" GridPane.rowIndex="4">
@@ -151,7 +151,7 @@
                               <Insets left="110.0" top="10.0" />
                            </GridPane.margin>
                         </Label>
-                        <Label fx:id="eventLabel" GridPane.halignment="CENTER" GridPane.rowIndex="3">
+                        <Label fx:id="eventLabel" prefHeight="40.0" prefWidth="342.0" textAlignment="CENTER" GridPane.halignment="CENTER" GridPane.rowIndex="3">
                            <font>
                               <Font size="16.0" />
                            </font>
