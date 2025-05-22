@@ -230,7 +230,7 @@ public class ShopScreenController extends ScreenController{
 
         for (int i = 0; i < carButtons.size(); i++) {
             int buttonIndex = i;
-            carButtons.get(i).setOnAction(event -> onCarButtonClicked(carButtons, buttonIndex));
+            carButtons.get(i).setOnAction(event -> onCarButtonClicked(buttonIndex));
             carButtons.get(i).setText(String.valueOf(defaultCarsList.get(buttonIndex).getName()));
         }
 
@@ -254,7 +254,7 @@ public class ShopScreenController extends ScreenController{
         updateGarageSpace();
     }
 
-    public void onCarButtonClicked(List<Button> carButtons, int carIndex) {
+    public void onCarButtonClicked(int carIndex) {
         this.selectedCarIndex = carIndex;
         Car car = defaultCarsList.get(carIndex);
         updateStats(car);
@@ -306,23 +306,28 @@ public class ShopScreenController extends ScreenController{
 
         if (!getGameEngine().getShopService().carOwnedCheck(carIndex)) {
             CarActionResult carBuyResult = getGameEngine().getShopService().tryBuyCar(car);
-            if (carBuyResult == CarActionResult.SUCCESS_BUY) {
-                getGameEngine().getPartShopService().setParts(car, partsMappedCheckbox, partsMappedOwnershipLabels, qualities);
-            } else if (carBuyResult == CarActionResult.INSUFFICIENT_FUNDS) {
-                carsErrorLabel.setText("Insufficient funds!");
-            } else if (carBuyResult == CarActionResult.GARAGE_FULL){
-                carsErrorLabel.setText("Garage full!");
-            } else {
-                System.out.println(CarActionResult.UNKNOWN_ERROR);
+            switch (carBuyResult) {
+                case SUCCESS_BUY:
+                    getGameEngine().getPartShopService().setParts(car, partsMappedCheckbox, partsMappedOwnershipLabels, qualities);
+                    carsErrorLabel.setText("");
+                    break;
+                case INSUFFICIENT_FUNDS:
+                    carsErrorLabel.setText("Insufficient funds!");
+                    break;
+                case GARAGE_FULL:
+                    carsErrorLabel.setText("Garage full!");
+                    break;
             }
         } else {
             CarActionResult carSellResult = getGameEngine().getShopService().trySellCar(car);
-            if (carSellResult == CarActionResult.SUCCESS_SELL) {
-                getGameEngine().getPartShopService().setParts(car, partsMappedCheckbox, partsMappedOwnershipLabels, qualities);
-            } else if (carSellResult == CarActionResult.CAR_NOT_OWNED){
-                carsErrorLabel.setText("You must have at least one car owned");
-            } else {
-                System.out.println(CarActionResult.UNKNOWN_ERROR);
+            switch (carSellResult) {
+                case SUCCESS_SELL:
+                    getGameEngine().getPartShopService().setParts(car, partsMappedCheckbox, partsMappedOwnershipLabels, qualities);
+                    carsErrorLabel.setText("");
+                    break;
+                case CAR_NOT_OWNED:
+                    carsErrorLabel.setText("You must have at least one car owned");
+                    break;
             }
         }
         initialize();
