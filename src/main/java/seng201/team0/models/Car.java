@@ -8,18 +8,16 @@ public class Car {
 
     private String name;
     private String speed;
-    private int fuel;
+    private int fuelRange;
     private int cost;
     private List<Part> ownedParts;
-    private int range;
     private Map<PartType, PartQuality> currentPartQualitys;
 
-    public Car(String name , String speed, int fuel, int cost) {
+    public Car(String name, String speed, int fuelRange, int cost) {
         this.name = name;
         this.speed = speed;
-        this.fuel = fuel;
+        this.fuelRange = fuelRange;
         this.cost = cost;
-        this.range = 49;
 
         this.ownedParts = new ArrayList<>();
         this.currentPartQualitys = new HashMap<>(
@@ -59,7 +57,7 @@ public class Car {
     }
 
     public PartQuality getCurrentHandling() {
-        System.out.println("VALUE IS: " +currentPartQualitys.get(PartType.BRAKES).getQualityMeasure());
+        System.out.println("VALUE IS: " + currentPartQualitys.get(PartType.BRAKES).getQualityMeasure());
         return currentPartQualitys.get(PartType.BRAKES);
     }
 
@@ -71,59 +69,27 @@ public class Car {
         currentPartQualitys.put(partType, partQuality);
     }
 
-    public int getRange() {
-        return range;
-    }
-
     public String getName() {
         return name;
     }
+
     public void setName(String name) {
         this.name = name;
     }
+
     public String getSpeed() {
         return speed;
     }
+
     public void setSpeed(String speed) {
         this.speed = speed;
     }
-    public int getFuel() {
-        return fuel;
+
+    public int getRange() {
+        return fuelRange;
     }
-    public void setFuel(int fuel) {
-        this.fuel = fuel;
-    }
+
     public int getCost() {
         return cost;
     }
-    public void setCost(int cost) {
-        this.cost = cost;
-    }
-//    public Part getPart(PartType type) {
-//        return parts.get(type);
-//    }
-//
-//    public PartQuality getHandling() {
-//        return getPart(PartType.BRAKES).getCurrentQuality();
-//    }
-//
-//    public PartQuality getReliability() {
-//        return getPart(PartType.ENGINE).getCurrentQuality();
-//    }
-//
-//    public void addPartQuality(PartType partType, PartQuality partQuality) {
-//        List<PartQuality> currentQualitys = ownedParts.get(partType);
-//        currentQualitys.add(partQuality);
-//        ownedParts.put(partType, currentQualitys);
-//        System.out.println(ownedParts);
-//    }
-//
-//    public List<PartQuality> getQualitys(PartType partType) {
-//        return ownedParts.get(partType);
-//    }
-
-//    @Override
-//    public String toString() {
-//        return name;
-//    }
 }

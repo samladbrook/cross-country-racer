@@ -111,6 +111,7 @@ public class RaceProgressScreenController extends ScreenController {
     private boolean boostOnCooldown = false;
     private double currentDisplayedSpeed = 0.0;
     private final double ACCELERATION_RATE = 2.0;
+    private Random rand = new Random();
 
 
     /**
@@ -143,6 +144,7 @@ public class RaceProgressScreenController extends ScreenController {
                 .filter(RacerStatus::isPlayer)
                 .findFirst()
                 .orElse(null);
+        System.out.println(racerStatus.getFuelCapacity());
         //shuffle the start order
         Collections.shuffle(racerList);
         //update the leader board with the racers
@@ -360,24 +362,33 @@ public class RaceProgressScreenController extends ScreenController {
      * @param currentProgress pass the players current progress through the race
      */
     private void checkFuelStopTriggers(double currentProgress) {
+        //get the list of the fuel stops
         List<Double> stopPoints = fuelStops();
-
+            //loop through the fuel stops
             for (int i = 0; i < stopPoints.size(); i++) {
+                //get the current one
                 double stopPoint = stopPoints.get(i);
+                //check if the player has reached a fuel stop
                 if (currentProgress >= stopPoint && !triggeredStops.contains(i)) {
+                    //add fuel stop to the set
                     triggeredStops.add(i);
+                    //call the method to fill random opponents
                     randomRacerFuelled();
+                    //call the method to ask the player if they need to fill their car
                     askForFuelStop();
                 }
             }
     }
 
+    /**
+     * Method to ensure opponents stop for fuel sometimes
+     */
     public void randomRacerFuelled(){
-        Random rand = new Random();
-
+        //loop through all the racers in the race
         for(RacerStatus racerStatus : racerList) {
+            //ensure the racer isnt a player nor have they refuelled yet
             if(racerStatus.isPlayer() || racerStatus.hasRefueled()) continue;
-
+            //give the racers a 90% of refuelling
             if (rand.nextDouble() < 0.90) {
                 racerStatus.startPitStopTime(5.0);
                 racerStatus.setFuelLevel(racerStatus.getFuelCapacity());
@@ -446,7 +457,6 @@ public class RaceProgressScreenController extends ScreenController {
 
             alert.showAndWait().ifPresent(response -> {
                 if (response == tryFixButton) {
-                    Random rand = new Random();
                     if(rand.nextDouble() <= 0.8) {
                         raceTimeline.play();
                         playerTimePenalty(5, "Fix successful! Back in race after 5 second delay.");
@@ -495,7 +505,6 @@ public class RaceProgressScreenController extends ScreenController {
     private void maybeTriggerRandomEvent() {
         if (!racerStatus.isPlayer()) return;
 
-        Random rand = new Random();
         RaceEventType.roll(rand, (double)(playerCar.getCurrentReliability().getQualityMeasure())/10).ifPresent(type -> {
             eventLabel.setText(type.getMessage());
             System.out.println("Label Changed");
@@ -611,7 +620,6 @@ public class RaceProgressScreenController extends ScreenController {
     }
 
     private void updateRacersProgress(){
-        Random random = new Random();
         for (RacerStatus racer : racerList) {
             if (racer.isPlayer()){
                 fuelProgressBar.setProgress(racer.getFuelLevel() / racer.getFuelCapacity());
@@ -647,14 +655,14 @@ public class RaceProgressScreenController extends ScreenController {
             racer.addTimeSinceLastJitter(0.05);
 
             if (racer.getTimeSinceLastJitter() >= (3 + Math.random() * 5)){
-                smallChange = random.nextDouble(-0.005, 0.005);
+                smallChange = rand.nextDouble(-0.005, 0.005);
                 racer.resetJitterTimer();
             }
             double kmPerTick = ((effectiveSpeed / 36000.0) + smallChange) * 5;
             racer.consumeFuel(kmPerTick);
             double currentDistance = racer.getProgress() * currentRoute.getDistanceKm();
             currentDistance += kmPerTick;
-            if (random.nextDouble() < 0.005) { // 0.5% chance per tick
+            if (rand.nextDouble() < 0.005) { // 0.5% chance per tick
                 kmPerTick *= 0.8; // simulate minor handling error
             }
             if (racer.getFuelLevel() <= 0) {

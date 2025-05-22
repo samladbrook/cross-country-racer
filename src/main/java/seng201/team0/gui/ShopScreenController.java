@@ -388,7 +388,7 @@ public class ShopScreenController extends ScreenController{
         this.speedLabel.setText("Speed: " + car.getSpeed() + "kph");
         this.handlingLabel.setText("Handling: " + car.getCurrentHandling().getName());
         this.reliabilityLabel.setText("Reliability: " + car.getCurrentReliability().getName());
-        this.fuelLabel.setText("Fuel: " + car.getFuel());
+        this.fuelLabel.setText("Fuel: " + car.getRange());
     }
 
 
