@@ -7,7 +7,15 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
 import seng201.team0.GameEngine;
 
+/**
+ * Controller for the Main Menu Screen
+ * Class Displays the menu bar, Shop button, Garage button, Race Selection button
+ */
 public class MainMenuScreenController extends ScreenController {
+    /**
+     * Constructor for GarageScreenController
+     * @param gameEngine gets passed through
+     */
     public MainMenuScreenController(GameEngine gameEngine) {
         super(gameEngine);
     }
@@ -34,7 +42,6 @@ public class MainMenuScreenController extends ScreenController {
 
     @FXML
     private Label bankBalanceLabel;
-    //
 
     @FXML
     private Button shopButton;
@@ -48,40 +55,37 @@ public class MainMenuScreenController extends ScreenController {
     @FXML
     private Pane anchorPane;
 
+    /**
+     * Initialize method
+     * Refreshes menu bar
+     */
     public void initialize() {
 //        So cursor doesn't immediately go to the name text field
         Platform.runLater(() -> anchorPane.requestFocus());
 
         updateMenuBar(getGameEngine(), nameLabel, racesRemainingLabel, seasonLengthLabel, bankBalanceLabel);
-
-        shopButton.setOnAction(event -> shopButtonClicked());
-        garageButton.setOnAction(event -> garageButtonClicked());
-        raceSelectionButton.setOnAction(event -> raceSelectionButtonClicked());
-
     }
 
-    public void shopButtonClicked() {
-        getGameEngine().shopScreenWanted();
-    }
 
-    public void garageButtonClicked() {
-        getGameEngine().garageScreenWanted();
-    }
-
-    public void raceSelectionButtonClicked() {
-        getGameEngine().raceSelectionScreenWanted();
-    }
-
+    /**
+     * Method tells Game Engine to display Shop Screen page
+     */
     @FXML
     public void onShopClicked(){
         getGameEngine().shopScreenWanted();
     }
 
+    /**
+     * Method tells Game Engine to display Garage Screen page
+     */
     @FXML
     public void onGarageClicked(){
         getGameEngine().garageScreenWanted();
     }
 
+    /**
+     * Method tells Game Engine to display Race Selection Screen page
+     */
     @FXML
     public void onRaceSelectionClicked(){
         getGameEngine().raceSelectionScreenWanted();
