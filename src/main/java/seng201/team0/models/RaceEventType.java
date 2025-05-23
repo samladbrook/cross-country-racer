@@ -8,8 +8,17 @@ import java.util.Random;
  * each event has a probability, a message and a effect and optionally a speed modifier and a time penalty
  */
 public enum RaceEventType {
+    /**
+     * Set BREAKDOWN race event with probability, and effect
+     */
     BREAKDOWN(0.05, "Your car broke down. Sorry thats a DNF", EventEffect.DNF),
+    /**
+     * Set STRANDED_TRAVELER race event with probability, effect, and value
+     */
     STRANDED_TRAVELER(0.03, "You stopped to help a stranded traveler! (15 second penalty)", EventEffect.TIME_PENALTY, 15.0),
+    /**
+     * Set WEATHER race event with probability, effect, and value
+     */
     WEATHER(0.08, "Heavy rain is slowing you down!", EventEffect.SPEED_MODIFIER, 0.8);
 
     private final double probability;
@@ -83,22 +92,42 @@ public enum RaceEventType {
         return Optional.empty();
     }
 
+    /**
+     * Getter for speed speedModifier
+     * @return speedModifier
+     */
     public double getSpeedModifier() {
         return speedModifier;
     }
 
+    /**
+     * Getter for probability
+     * @return probability
+     */
     public double getProbability() {
         return probability;
     }
 
+    /**
+     * Getter for message
+     * @return message
+     */
     public String getMessage() {
         return message;
     }
 
+    /**
+     * Getter for effect
+     * @return effect
+     */
     public EventEffect getEffect(){
         return effect;
     }
 
+    /**
+     * Getter for timePenalty
+     * @return timePenalty
+     */
     public double getTimePenalty() {
         return timePenalty;
     }
