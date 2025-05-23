@@ -12,7 +12,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * main class responsible for handling all the game state and transisitions between screens
+ */
 public class GameEngine {
+    //default local variables used throughout the game
     private Player player;
     private List<Race> raceList;
     private Race currentRace;
@@ -24,7 +28,6 @@ public class GameEngine {
     private Route currentRoute;
     private int racesRemaining;
     private int seasonLength = 2;
-    private boolean gameOver = false;
     private final ScreenNavigator navigator;
     private  List<RacerStatus> racerList = new ArrayList<>();
     private int lastRacePlacing;
@@ -33,10 +36,12 @@ public class GameEngine {
     private int lastRacePrizeMoney;
     private String lastRaceName;
     private List<RacerStatus> lastSortedRacers;
-    private int startingBalance;
     private List<Integer> playersPlacings = new ArrayList<>();
     private int totalEarnings;
 
+    /**
+     * Constructor used when the game is being run with GUI, initializes everything and launches the set up screen
+     */
     public GameEngine(ScreenNavigator navigator) {
         this.navigator = navigator;
         this.raceService = new RaceService();
@@ -48,6 +53,10 @@ public class GameEngine {
         navigator.launchSetupScreen(this);
     }
 
+    /**
+     * this is an alternative contructor used for testing, e.i. when the gui is not being ran,
+     * and therefore a screen navigator object isnt required
+     */
     public GameEngine() {
         this.navigator = null;
         this.raceService = new RaceService();
@@ -58,6 +67,7 @@ public class GameEngine {
         this.racesRemaining = this.seasonLength;
     }
 
+    //getters and setters for the last race result
     public int getLastRacePlacing(){ return lastRacePlacing;}
     public double getLastRaceDuration(){ return lastRaceDuration;}
     public int getLastRaceRandomEvents(){ return lastRaceRandomEvents;}
@@ -88,10 +98,17 @@ public class GameEngine {
         this.racesRemaining = racesRemaining;
     }
 
+    /**
+     * this method is used to add earning to the total earning value
+     * @param totalEarnings earning just earnt, to be added
+     */
     public void addToTotalEarnings(int totalEarnings) {
         this.totalEarnings += totalEarnings;
     }
 
+    /**
+     * this method is used to launch the finish screen
+     */
     public void seasonFinished(){
         if (navigator != null) {
             navigator.LaunchFinishScreen(this);
@@ -102,6 +119,10 @@ public class GameEngine {
         return totalEarnings;
     }
 
+    /**
+     * this method is used to add a placing value to the list for the finish screen
+     * @param placing the last placing that the player got
+     */
     public void addPlacing(int placing) {
         playersPlacings.add(placing);
     }
@@ -110,33 +131,50 @@ public class GameEngine {
         return playersPlacings;
     }
 
+    /**
+     * this method is used to call the main menu screen
+     */
     public void mainMenuScreenWanted() {
         if (navigator != null) {
             navigator.launchMainScreen(this);
         }
     }
-
+    /**
+     * this method is used to call the shop screen
+     */
     public void shopScreenWanted() {
         if (navigator != null) {
             navigator.launchShopScreen(this);
         }
     }
+    /**
+     * this method is used to call the garage screen
+     */
     public void garageScreenWanted() {
         if (navigator != null) {
             navigator.launchGarageScreen(this);
         }
     }
+    /**
+     * this method is used to call the race selection screen
+     */
     public void raceSelectionScreenWanted() {
         getRaceService().initRaces();
         if (navigator != null) {
             navigator.launchRaceSelectionScreen(this);
         }
     }
+    /**
+     * this method is used to call the race progress screen
+     */
     public void raceProgressScreenWanted() {
         if (navigator != null) {
             navigator.launchRaceProgressScreen(this);
         }
     }
+    /**
+     * this method is used to call the race completion screen
+     */
     public void raceCompletionScreenWanted() {
         getRaceService().rotateRace(getCurrentRace());
         setRacesRemaining(racesRemaining - 1);
@@ -144,7 +182,6 @@ public class GameEngine {
             navigator.launchRaceCompletionScreen(this);
         }
     }
-
 
     public Route getCurrentRoute() {
         return currentRoute;
@@ -187,6 +224,13 @@ public class GameEngine {
         return seasonLength;
     }
 
+    /**
+     * this method is used to start the game as a whole.
+     * @param name name of the player
+     * @param balance balance of the player depending on difficulty
+     * @param ownedCarsList the players owned cars in a list
+     * @param difficulty the player selected difficulty
+     */
     public void startNewGame(String name, int balance, ArrayList<Car> ownedCarsList, Difficulty difficulty){
         this.difficulty = difficulty;
         Player player = new Player(name, balance, ownedCarsList, difficulty, seasonLength);
@@ -201,11 +245,18 @@ public class GameEngine {
         return racerList;
     }
 
+    /**
+     * thsi method is called when a race is finished and moves onto the race completion screen
+     * then resets all the race data from the last race
+     */
     public void raceFinished() {
         raceCompletionScreenWanted();
         resetRaceProgressState();
     }
 
+    /**
+     * this method resets alll the data from the last race
+     */
     public void resetRaceProgressState(){
         currentRace = null;
         currentRoute = null;
@@ -218,6 +269,10 @@ public class GameEngine {
         lastSortedRacers = null;
     }
 
+    /**
+     * this method holds the base first and last names and generates a new one each time it is called
+     * @return random first and last name
+     */
     public String getRacerName(){
         String[] FIRST_NAMES = {
                 "Max", "Lewis", "Sebastian", "Nico", "Chase", "Hunter", "Jett", "Blaze", "Axel",
@@ -232,20 +287,26 @@ public class GameEngine {
         return first + " " + last;
     }
 
+    /**
+     * this is an important method used to generate the list of the oppoenents in the race
+     * depending on how many each race has. it uses the random names.
+     * Deopending on the difficulty it also determines what level cars should be picked
+     */
     public void generateRacerList() {
         Random rand = new Random();
-
+        //variables
         int numOpponents = currentRace.getNumOpponents();
         List<Car> possibleOppCars = carService.getDefaultCarsList();
         List<Integer> weightedList;
 
+        //update weighted list if the difficulty is rookie or pro
         if (difficulty == Difficulty.ROOKIE){
             weightedList = List.of(3,3,4,4,4,5,5,5,5);
-            //possibleOppCars = possibleOppCars.subList(3, 6); //should be the three slowest cars
         }
         else{
             weightedList = List.of(0,1,1,2,2,3,3,3,4,4,4,5,5,5,5);
         }
+        //loop through the num of opponents and create a new one each time with a random car and name
         for (int i = 0; i < numOpponents; i++){
             String name = getRacerName();
             Car racerCar = possibleOppCars.get(weightedList.get(rand.nextInt(0, weightedList.size())));
@@ -257,6 +318,9 @@ public class GameEngine {
         }
     }
 
+    /**
+     * used to exit application
+     */
     public void onQuitRequested() {
         System.exit(0);
     }
