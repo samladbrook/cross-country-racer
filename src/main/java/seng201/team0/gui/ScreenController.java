@@ -12,7 +12,7 @@ public abstract class ScreenController {
 
     /**
      * initialize the calass and pass game engine
-     * @param gameEngine
+     * @param gameEngine value
      */
     protected ScreenController(final GameEngine gameEngine) {
         this.gameEngine = gameEngine;

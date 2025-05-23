@@ -16,7 +16,7 @@ import java.util.List;
 public class FinishScreenController extends ScreenController {
     /**
      * initialize the class and pass the game engine
-     * @param gameEngine
+     * @param gameEngine value
      */
     public FinishScreenController(GameEngine gameEngine) {
         super(gameEngine);

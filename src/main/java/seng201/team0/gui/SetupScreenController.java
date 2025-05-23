@@ -20,7 +20,7 @@ import java.util.List;
 public class SetupScreenController extends ScreenController {
     /**
      * initialize the class and pass the game engine
-     * @param gameEngine
+     * @param gameEngine value
      */
     public SetupScreenController(GameEngine gameEngine) {
         super(gameEngine);
