@@ -10,14 +10,29 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Handles the logic related to buying and selling parts in the game.
+ */
 public class PartShopService {
 
     private final GameEngine gameEngine;
 
+    /**
+     * Constructs a new CarShopService instance with a reference to the game engine.
+     * @param gameEngine Game Engine
+     */
     public PartShopService(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
     }
 
+    /**
+     * Method sets up all part logic
+     * Gets parts from selected car and sets all checkboxes and labels
+     * @param car selected car
+     * @param partsMappedCheckbox map from PartType to a list of CheckBoxes
+     * @param partsMappedOwnershipLabels map from PartType to a list of Labels
+     * @param qualities list of PartQualities
+     */
     public void setParts(Car car,
                          Map<PartType, List<CheckBox>> partsMappedCheckbox,
                          Map<PartType, List<Label>> partsMappedOwnershipLabels,
@@ -45,6 +60,12 @@ public class PartShopService {
         }
     }
 
+    /**
+     * Method updates the given checkboxes text and tooltip according to the part quality
+     * If checkbox is of quality OK, then will be disabled as you cannot sell/buy it
+     * @param quality the PartQuality to display
+     * @param checkBox the CheckBox to display
+     */
     public void displayCheckBox(PartQuality quality, CheckBox checkBox) {
         if (quality != PartQuality.OK) {
             checkBox.setText(quality.getName() + " ($" + quality.getPrice() + ")");
@@ -55,6 +76,14 @@ public class PartShopService {
         }
     }
 
+    /**
+     * Updates the ownership label for a specific part type and quality for the selected car
+     * @param car the car being checked
+     * @param partType the type of part
+     * @param quality the quality of the part
+     * @param carIsOwned true if the player owns the car
+     * @param partOwnershipLabel partOwnershipLabel
+     */
     public void displayPartOwnership(Car car, PartType partType, PartQuality quality, boolean carIsOwned, Label partOwnershipLabel) {
         if (car.checkPartOwnership(car, partType, quality) != null && carIsOwned) {
             partOwnershipLabel.setText("Owned");
@@ -63,6 +92,17 @@ public class PartShopService {
         }
     }
 
+    /**
+     * Method handles the logic when the user clicks a part action button
+     * Iterates over all part checkboxes, performs buy or sell actions on selected parts,
+     * and collects the results of these actions.
+     *
+     * @param car the subject car
+     * @param buyAction true if buying parts, false otherwise
+     * @param partsMappedCheckbox map from PartType to lists of CheckBoxes
+     * @param qualities list of PartQualities
+     * @return list of PartActionResult values
+     */
     public List<PartActionResult> onPartActionButtonClicked(Car car, Boolean buyAction,
                                                       Map<PartType, List<CheckBox>> partsMappedCheckbox,
                                                       List<PartQuality> qualities) {
@@ -87,6 +127,15 @@ public class PartShopService {
         return resultList;
     }
 
+    /**
+     * Method attempts to buy a part for a certain car
+     * Checks if the part is already owned and if the player can afford it
+     *
+     * @param car the car to add the part to
+     * @param partType the type of the part
+     * @param partQuality the quality of the part
+     * @return PartActionResult indicating success or failure reason
+     */
     public PartActionResult buyPartChecks(Car car, PartType partType, PartQuality partQuality) {
         if (car.checkPartOwnership(car, partType, partQuality) == null) {
             if (gameEngine.getPlayer().canAfford(partQuality.getPrice())) {
@@ -94,27 +143,31 @@ public class PartShopService {
                 car.buyPart(part);
                 gameEngine.getPlayer().updateBalance(-partQuality.getPrice());
                 return PartActionResult.SUCCESS_BUY;
-//                updateMenuBar(gameEngine, nameLabel, racesRemainingLabel, seasonLengthLabel, bankBalanceLabel);
             } else {
-//                partsErrorLabel.setText("Insufficient funds!");
                 return PartActionResult.INSUFFICIENT_FUNDS;
             }
         }
         else {
-//            partsErrorLabel.setText(partType.getPartName() + " " + partQuality.getName() + " quality is already owned");
             return PartActionResult.PART_OWNED;
         }
     }
 
+    /**
+     * Method attempts to buy a sell for a certain car
+     * Checks if the part is owned
+     *
+     * @param car the car to remove the part from
+     * @param partType the type of the part
+     * @param partQuality the quality of the part
+     * @return PartActionResult indicating success or failure reason
+     */
     public PartActionResult sellPartChecks(Car car, PartType partType, PartQuality partQuality) {
         Part part = car.checkPartOwnership(car, partType, partQuality);
         if (part != null) {
             car.sellPart(part);
             gameEngine.getPlayer().updateBalance(partQuality.getPrice());
             return PartActionResult.SUCCESS_SELL;
-//            updateMenuBar(gameEngine, nameLabel, racesRemainingLabel, seasonLengthLabel, bankBalanceLabel);
         } else {
-//            partsErrorLabel.setText(partType.getPartName() + " " + partQuality.getName() + " quality is not owned");
             return PartActionResult.PART_NOT_OWNED;
         }
     }
