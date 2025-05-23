@@ -17,9 +17,16 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Controller class for the Race Selection screen.
+ * Allows the player to choose from three available races
+ */
 public class RaceSelectionScreenController extends ScreenController {
 
-
+    /**
+     * Constructs the controller with reference to the gameengine
+     * @param gameEngine the main game engine state
+     */
     public RaceSelectionScreenController(GameEngine gameEngine) {
         super(gameEngine);
     }
@@ -32,7 +39,7 @@ public class RaceSelectionScreenController extends ScreenController {
         return "Race Selection";
     }
 
-
+    //FXML local variables
     @FXML
     private Label nameLabel;
 
@@ -135,30 +142,31 @@ public class RaceSelectionScreenController extends ScreenController {
     @FXML
     private Label errorMessageLabel;
 
+    //local variables
     private List<ChoiceBox<Route>> raceChoiceBoxes;
     private Race selectedRace;
     private Route selectedRoute;
-    private List<Race> raceList = getGameEngine().getRaceService().getVisibleRaces();
+    private final List<Race> raceList = getGameEngine().getRaceService().getVisibleRaces();
 
-    @FXML
+    /**
+     * Initializes the screen, populating labels and dropdowns,
+     */
     public void initialize() {
+        //get the menu bar
         updateMenuBar(getGameEngine(), nameLabel, racesRemainingLabel, seasonLengthLabel, bankBalanceLabel);
         raceChoiceBoxes = List.of(race1RoutesDropDown, race2RoutesDropDown, race3RoutesDropDown);
         loadGameStats();
-
-
+        //add the listeners for the drop down boxes
         race1RoutesDropDown.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
             routeChoiceBoxChanged(race1RoutesDropDown, distance1Label, fuel1Label, difficulty1Label);
         });
-
         race2RoutesDropDown.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
             routeChoiceBoxChanged(race2RoutesDropDown, distance2Label, fuel2Label, difficulty2Label);
         });
-
         race3RoutesDropDown.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
             routeChoiceBoxChanged(race3RoutesDropDown, distance3Label, fuel3Label, difficulty3Label);
         });
-
+        //set the toggles for the race selection
         raceGroup = new ToggleGroup();
         race1RadioButton.setToggleGroup(raceGroup);
         race2RadioButton.setToggleGroup(raceGroup);
@@ -167,7 +175,7 @@ public class RaceSelectionScreenController extends ScreenController {
     }
 
 
-
+    // Event handlers for when a race radio button is clicked
     @FXML
     public void race1RadioButtonClicked(){
         selectedRace = raceList.get(0);
@@ -189,6 +197,9 @@ public class RaceSelectionScreenController extends ScreenController {
         raceButton.setText("Race "+selectedRace.getName());
     }
 
+    /**
+     * Loads race and route data into the UI labels and dropdowns
+     */
     private void loadGameStats() {
         Player player = getGameEngine().getPlayer();
 
@@ -201,6 +212,10 @@ public class RaceSelectionScreenController extends ScreenController {
 
     }
 
+    /**
+     * Called when the "Race" button is clicked
+     * Validates user selection and proceeds to race progress screen
+     */
     @FXML
     public void raceButtonClicked() {
         if (checkValidInputs()){
@@ -223,6 +238,10 @@ public class RaceSelectionScreenController extends ScreenController {
         return this.selectedRace != null;
     }
 
+    /**
+     * Validates that the user has selected a race before continuing.
+     * @return true if input is valid
+     */
     private boolean checkValidInputs(){
         if(raceSelected()){
             return true;
@@ -232,7 +251,20 @@ public class RaceSelectionScreenController extends ScreenController {
             return false;
         }
     }
-
+    /**
+     * Populates UI components for a specific race details
+     *
+     * @param index the race index
+     * @param race the Race object
+     * @param nameLabel label for the race name
+     * @param hoursLabel label for race duration
+     * @param entriesLabel label for number of opponents
+     * @param prizeLabel label for prize money
+     * @param distanceLabel label for selected route distance
+     * @param fuelLabel label for number of fuel stops
+     * @param difficultyLabel label for difficulty rating
+     * @param routeBox dropdown for selecting a route
+     */
     private void setRaceDetails(
             int index,
             Race race,
@@ -252,15 +284,20 @@ public class RaceSelectionScreenController extends ScreenController {
         entriesLabel.setText(String.valueOf(race.getNumOpponents()));
         prizeLabel.setText(String.valueOf(race.getPrizeMoney()));
         routeBox.getItems().setAll(routes.get(0), routes.get(1));
-        //setting route dependent labels to default to the first route
         distanceLabel.setText(String.valueOf(routes.getFirst().getDistanceKm()) + " km");
         fuelLabel.setText(String.valueOf(routes.getFirst().getFuelStops()));
         difficultyLabel.setText(String.valueOf(routes.getFirst().getDifficultyRating()));
-        //continue
+        //setting route dependent labels to default to the first route
         routeBox.setValue(routes.getFirst());
     }
 
-
+    /**
+     * Updates labels with data if route is changes
+     * @param routeBox the dropdown that triggered the change
+     * @param distanceLabel label for route distance
+     * @param fuelLabel label for fuel stops
+     * @param difficultyLabel label for difficulty rating
+     */
     public void routeChoiceBoxChanged(
             ChoiceBox<Route> routeBox,
             Label distanceLabel,
