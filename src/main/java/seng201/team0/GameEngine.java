@@ -27,7 +27,7 @@ public class GameEngine {
     private CarService carService;
     private Route currentRoute;
     private int racesRemaining;
-    private int seasonLength = 2;
+    private int seasonLength;
     private final ScreenNavigator navigator;
     private  List<RacerStatus> racerList = new ArrayList<>();
     private int lastRacePlacing;

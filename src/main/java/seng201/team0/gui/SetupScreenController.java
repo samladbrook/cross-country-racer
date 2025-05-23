@@ -189,7 +189,8 @@ public class SetupScreenController extends ScreenController {
         proRadioButton.setToggleGroup(difficultyGroup);
 
         errorMessageLabel.setText("");
-
+        //set defualt season length
+        getGameEngine().setSeasonLength(5);
 //        Adding listener to seasonLengthSlider
         seasonLengthSlider.valueProperty().addListener((observable, oldValue, newValue) ->
                 getGameEngine().setSeasonLength(newValue.intValue()));
