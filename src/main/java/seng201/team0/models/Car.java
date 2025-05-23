@@ -10,14 +10,16 @@ public class Car {
     private String speed;
     private int fuelRange;
     private int cost;
+    private String description;
     private List<Part> ownedParts;
     private Map<PartType, PartQuality> currentPartQualitys;
 
-    public Car(String name, String speed, int fuelRange, int cost) {
+    public Car(String name, String speed, int fuelRange, int cost, String description) {
         this.name = name;
         this.speed = speed;
         this.fuelRange = fuelRange;
         this.cost = cost;
+        this.description = description;
 
         this.ownedParts = new ArrayList<>();
         this.currentPartQualitys = new HashMap<>(
@@ -96,4 +98,6 @@ public class Car {
     public int getCost() {
         return cost;
     }
+
+    public String getDescription() {return description;}
 }

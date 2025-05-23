@@ -89,6 +89,9 @@ public class SetupScreenController extends ScreenController {
     private Label costLabel;
 
     @FXML
+    private Label descriptionLabel;
+
+    @FXML
     private Label statisticsLabel;
 
     @FXML
@@ -183,7 +186,8 @@ public class SetupScreenController extends ScreenController {
         this.handlingLabel.setText("Handling: " + car.getCurrentHandling().getQualityMeasure());
         this.reliabilityLabel.setText("Reliability: " + car.getCurrentReliability().getQualityMeasure()*100/8 + "%");
         this.fuelLabel.setText("Fuel range: " + car.getRange() + "km");
-        this.costLabel.setText("Cost: " + car.getCost());
+        this.costLabel.setText("Cost: $" + car.getCost());
+        this.descriptionLabel.setText("Description: " + car.getDescription());
     }
 
     public void onSelectedCarButtonClicked(List<Button> selectedCarButtons, int CarIndex) {

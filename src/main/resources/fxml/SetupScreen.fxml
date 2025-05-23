@@ -202,6 +202,7 @@
                       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="50.0" vgrow="SOMETIMES" />
                     </rowConstraints>
                      <children>
                         <Label fx:id="statisticsLabel" text="Car Statistics:">
@@ -222,6 +223,10 @@
                               <Insets bottom="6.0" />
                            </GridPane.margin>
                         </Label>
+                        <Label fx:id="descriptionLabel" layoutX="10.0" layoutY="213.0" prefWidth="220" text="Description:" wrapText="true" GridPane.rowIndex="7" GridPane.valignment="TOP">
+                           <GridPane.margin>
+                              <Insets top="5.0" />
+                           </GridPane.margin></Label>
                      </children>
                   </GridPane>
                   <Label fx:id="errorMessageLabel" textFill="#cc0000" GridPane.rowIndex="2">

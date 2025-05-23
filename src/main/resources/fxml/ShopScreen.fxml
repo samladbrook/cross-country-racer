@@ -244,7 +244,7 @@
                               <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                             <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                             <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                              <RowConstraints minHeight="10.0" prefHeight="45.0" vgrow="SOMETIMES" />
                           </rowConstraints>
                            <children>
                               <Label fx:id="statisticsLabel" text="Statistics:">
@@ -257,6 +257,10 @@
                               <Label fx:id="handlingLabel" text="Handling:" GridPane.rowIndex="3" />
                               <Label fx:id="reliabilityLabel" text="Reliability:" GridPane.rowIndex="4" />
                               <Label fx:id="fuelLabel" text="Fuel:" GridPane.rowIndex="5" />
+                              <Label fx:id="descriptionLabel" layoutX="10.0" layoutY="138.0" prefWidth="220" text="Description:" wrapText="true" GridPane.rowIndex="6" GridPane.valignment="TOP">
+                                 <GridPane.margin>
+                                    <Insets top="2.0" />
+                                 </GridPane.margin></Label>
                            </children>
                         </GridPane>
                         <GridPane GridPane.rowIndex="1">

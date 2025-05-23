@@ -103,6 +103,9 @@ public class ShopScreenController extends ScreenController{
     private Label fuelLabel;
 
     @FXML
+    private Label descriptionLabel;
+
+    @FXML
     private Label garageSpaceLabel;
 
     @FXML
@@ -350,11 +353,12 @@ public class ShopScreenController extends ScreenController{
 
     public void updateStats(Car car) {
         this.statisticsLabel.setText(car.getName() + " Statistics:");
-        this.priceLabel.setText("Price: " + car.getCost());
+        this.priceLabel.setText("Price: $" + car.getCost());
         this.speedLabel.setText("Speed: " + car.getAdjustedSpeed() + "kph");
         this.handlingLabel.setText("Handling: " + car.getCurrentHandling().getQualityMeasure());
         this.reliabilityLabel.setText("Reliability: " + car.getCurrentReliability().getQualityMeasure()*100/8 + "%");
-        this.fuelLabel.setText("Fuel: " + car.getRange());
+        this.fuelLabel.setText("Fuel: " + car.getRange() + "km");
+        this.descriptionLabel.setText("Description: " + car.getDescription());
     }
 
     public void updateGarageSpace() {
