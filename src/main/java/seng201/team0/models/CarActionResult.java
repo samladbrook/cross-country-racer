@@ -1,5 +1,8 @@
 package seng201.team0.models;
 
+/**
+ * Represents possible outcomes of a car action result
+ */
 public enum CarActionResult {
     SUCCESS_BUY,
     SUCCESS_SELL,
