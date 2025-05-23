@@ -3,8 +3,10 @@ package seng201.team0.models;
 import java.util.ArrayList;
 import java.util.List;
 
-import seng201.team0.gui.ScreenController;
-
+/**
+ * Represents a player in the game, including their cars, balance, difficulty,
+ * and performance metrics.
+ */
 public class Player {
 
     private String name;
@@ -18,6 +20,15 @@ public class Player {
     private PartQuality engineQuality;
     private double playerScore;
 
+    /**
+     * Constructs a new Player object.
+     *
+     * @param name the name of the player
+     * @param balance the initial balance of the player
+     * @param ownedCarsList list of cars the player owns
+     * @param difficulty difficulty level selected by the player
+     * @param racesRemaining how many races remain in the season
+     */
     public Player(String name, int balance, ArrayList<Car> ownedCarsList, Difficulty difficulty, int racesRemaining) {
         this.name = name;
         this.balance = balance;
@@ -35,37 +46,46 @@ public class Player {
         return name;
     }
     public void setBalance(int value) {this.balance = value;}
+
     public int getBalance() {
         return balance;
     }
+    /**
+     * Updates the player's balance by a certain amount
+     * @param value amount to add
+     */
     public void updateBalance(int value) {
         this.balance += value;
         System.out.println("New Balance: " + this.balance);
 
     }
 
+    /**
+     * chcek if the user can afford the item
+     * @param value the value of the item
+     * @return true of false
+     */
     public boolean canAfford(int value) {
         return balance >= value;
     }
     public List<Car> getOwnedCarsList() {
         return ownedCarsList;
     }
-    public int getNumOwnedCars() {return ownedCarsList.size();}
-    public Difficulty getDifficulty() {
-        return difficulty;
-    }
-    public int getRacesRemaining() {
-        return racesRemaining;
-    }
 
-    public void setDifficulty(Difficulty difficulty) {
-        this.difficulty = difficulty;
-    }
+    /**
+     * get the amount of cars the user owns
+     * @return the length
+     */
+    public int getNumOwnedCars() {return ownedCarsList.size();}
 
     public void setCurrentSelectedCar(Car currentSelectedCar) {
         this.currentSelectedCar = currentSelectedCar;
     }
 
+    /**
+     * get the currently selected car
+     * @return get the first one
+     */
     public Car getCurrentSelectedCar() {
         if (ownedCarsList.contains(currentSelectedCar)) {
             return currentSelectedCar;
@@ -73,6 +93,10 @@ public class Player {
         return ownedCarsList.getFirst();
     }
 
+    /**
+     * work out the players score based on their stats and parts
+     * @return the score of the player
+     */
     public double getPlayerScore(){
         //currently the part quality of the tyres is not changing the speed
         //speed is divided by 10 to decrease its impact
