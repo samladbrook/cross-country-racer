@@ -3,8 +3,7 @@ package seng201.team0;
 import seng201.team0.gui.FXAppEntry;
 
 /**
- * Default entry point class
- * @author seng201 teaching team
+ * app class
  */
 public class App {
 
