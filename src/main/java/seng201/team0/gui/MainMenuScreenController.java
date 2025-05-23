@@ -12,6 +12,10 @@ import seng201.team0.GameEngine;
  * Class Displays the menu bar, Shop button, Garage button, Race Selection button
  */
 public class MainMenuScreenController extends ScreenController {
+    /**
+     * Constructor for GarageScreenController
+     * @param gameEngine gets passed through
+     */
     public MainMenuScreenController(GameEngine gameEngine) {
         super(gameEngine);
     }
