@@ -13,6 +13,10 @@ import java.awt.event.ActionEvent;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Controller for the Race Completion Screen
+ * Displays race results, including position, time, random events, prize money
+ */
 public class RaceCompletionScreenController extends ScreenController {
     public RaceCompletionScreenController(GameEngine gameEngine) {
         super(gameEngine);
@@ -22,6 +26,7 @@ public class RaceCompletionScreenController extends ScreenController {
     @Override
     protected String getFxmlFile() {return "/fxml/RaceCompletionScreen.fxml";}
 
+    //local FXML variables
     @FXML
     private Label nameLabel;
 
@@ -50,9 +55,6 @@ public class RaceCompletionScreenController extends ScreenController {
     private Button mainMenuButton;
 
     @FXML
-    private Label raceName;
-
-    @FXML
     private VBox leaderboardVBox;
 
     @FXML
@@ -63,16 +65,19 @@ public class RaceCompletionScreenController extends ScreenController {
 
     private List<RacerStatus> leaderboard;
 
+    /**
+     * Initializes the screen with race result data and leaderboard
+     */
     public void initialize() {
         updateMenuBar(getGameEngine(), nameLabel, racesRemainingLabel, seasonLengthLabel, bankBalanceLabel);
-
+        //check if the season is done
         if(getGameEngine().getRacesRemaining() > 0){
             mainMenuButton.setOnAction(event -> mainMenuButtonClicked());
         }
-
+        //get the leaderboard
         GameEngine engine = getGameEngine();
         leaderboard = engine.getLastSortedRacers();
-
+        //error check
         if(leaderboard == null) {
             System.err.println("Leaderboard is null – probably due to DNF. Initializing empty list.");
             leaderboard = new ArrayList<>();
@@ -83,27 +88,16 @@ public class RaceCompletionScreenController extends ScreenController {
         else{
             durationLabel.setText(String.format("%.1f seconds", engine.getLastRaceDuration()));
         }
+        //set the labels
         positionLabel.setText(String.valueOf(engine.getLastRacePlacing()));
         numRandomEventsLabel.setText("" + engine.getLastRaceRandomEvents());
         prizeMoneyLabel.setText("$" + engine.getLastRacePrizeMoney());
-        //raceName.setText(engine.getLastRaceName());
         populateLeaderboard();
-        //printTopTenRacers();
     }
 
-//    private void printTopTenRacers() {
-//        List<RacerStatus> finalPlacings = getGameEngine().getLastSortedRacers();
-//
-//        System.out.println("=== Top 10 Racers ===");
-//        for(int i = 0; i < Math.min(finalPlacings.size(), 10); i++){
-//            RacerStatus racer = finalPlacings.get(i);
-//            String carName = racer.getCar().getName();
-//            double skill = racer.getSkillFactor();
-//            System.out.printf("%d. %s - Car: %s | Skill: %.3f%n", i + 1, racer.getName(), carName, skill);
-//        }
-//    }
-
-
+    /**
+     * this is used if the player DNFs to change the labels
+     */
     private void handleDNF() {
         durationLabel.setText("DNF");
         DNFLabel.setText("The breakdown cost you $20");
@@ -111,16 +105,20 @@ public class RaceCompletionScreenController extends ScreenController {
         getGameEngine().getPlayer().setBalance(Math.max(getGameEngine().getPlayer().getBalance() - 20, 0));
     }
 
+    /**
+     * Populates the leaderboard VBox with the race results.
+     */
     private void populateLeaderboard() {
         leaderboardVBox.getChildren().clear();
 
         Label playerLabel = null;
-
+        //enter the details into the race results
         for (int i = 0; i < leaderboard.size(); i++) {
             RacerStatus racer = leaderboard.get(i);
             Label entry = new Label((i + 1) + ". " + racer.getName());
-
+            //check if the racer is the current player
             if (racer.isPlayer()){
+                //hihglight the player
                 entry.setStyle(
                         "-fx-font-weight: bold;" +
                                 "-fx-text-fill: black;" +
@@ -130,12 +128,13 @@ public class RaceCompletionScreenController extends ScreenController {
                 );
                 playerLabel = entry;
             }
-
+            //add entry
             leaderboardVBox.getChildren().add(entry);
 
             if(playerLabel != null){
                 final Label target = playerLabel;
-
+                //set the deminsions for the scroll pane and labels
+                //to focus on the player
                 Platform.runLater(() -> {
                     double contentHeight = leaderboardVBox.getHeight();
                     double labelHeight = target.getHeight();
@@ -145,7 +144,9 @@ public class RaceCompletionScreenController extends ScreenController {
                 });
             }
     }}
-
+    /**
+     * Handles user navigation when clicking the Main Menu button.
+     */
     @FXML
     public void mainMenuButtonClicked() {
         if (getGameEngine().getLastRacePrizeMoney() >= 0) {
