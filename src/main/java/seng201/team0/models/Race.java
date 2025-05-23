@@ -29,22 +29,50 @@ public class Race {
         this.numOpponents = numOpponents;
     }
 
-
+    /**
+     * get name
+     * @return value
+     */
     public String getName() {
         return name;
     }
+
+    /**
+     * get duration
+     * @return value
+     */
     public int getDurationHours() {
         return durationHours;
     }
+
+    /**
+     * get prize money
+     * @return value
+     */
     public int getPrizeMoney() {
         return prizeMoney;
     }
+
+    /**
+     * get routes
+     * @return value
+     */
     public List<Route> getRoutes() {
         return routes;
     }
+
+    /**
+     * get default routes
+     * @return value
+     */
     public Route getDefualtRoute(){
         return routes.getFirst();
     }
+
+    /**
+     * get num opponents
+     * @return value
+     */
     public int getNumOpponents() {
         return numOpponents;
     }
