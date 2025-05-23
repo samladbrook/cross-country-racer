@@ -1,15 +1,18 @@
 package seng201.team0.models;
 
+/**
+ * Enum representing the quality of a part and how it affects performance and pricing
+ */
 public enum PartQuality {
     OK(0, "Ok", 0, 2, "0%"),
     GOOD(1, "Good", 25, 4, "20%"),
     GREAT(2, "Great", 40, 6, "40%");
 
     private final int index;
-    private int price;
-    private int qualityMeasure;
-    private String name;
-    private String performanceBoost;
+    private final int price;
+    private final int qualityMeasure;
+    private final String name;
+    private final String performanceBoost;
 
     PartQuality(int index, String name, int price, int qualityMeasure, String performanceBoost) {
         this.index = index;
@@ -17,10 +20,6 @@ public enum PartQuality {
         this.qualityMeasure = qualityMeasure;
         this.name = name;
         this.performanceBoost = performanceBoost;
-    }
-
-    public int getIndex() {
-        return this.index;
     }
 
     public String getName() {
