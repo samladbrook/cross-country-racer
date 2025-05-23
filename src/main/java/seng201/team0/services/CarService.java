@@ -5,10 +5,16 @@ import seng201.team0.models.PartQuality;
 
 import java.util.List;
 
+/**
+ * class responsible for managing the default list of cars
+ */
 public class CarService {
 
     private List<Car> defaultCarsList;
 
+    /**
+     * Constructs the CarService and initializes a list of default car models with preset values
+     */
     public CarService() {
         this.defaultCarsList = List.of(new Car("Porsche 911 GT3RS", "250", 30, 200, "Track-ready speed machine, aggressive styling"),
                 new Car("Ferrari 488 GTB", "200", 80, 150, "Italian elegance with turbo power"),
