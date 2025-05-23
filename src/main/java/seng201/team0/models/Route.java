@@ -1,11 +1,14 @@
 package seng201.team0.models;
 
+/**
+ * Represents a race route with relevant characteristics
+ */
 public class Route {
-    private String routeName;
-    private String description;
-    private int distanceKm;
-    private int fuelStops;
-    private double difficultyRating;
+    private final String routeName;
+    private final String description;
+    private final int distanceKm;
+    private final int fuelStops;
+    private final double difficultyRating;
 
     public Route(String routeName, String description, int distanceKm, int fuelStops, double difficultyRating) {
         this.routeName = routeName;
