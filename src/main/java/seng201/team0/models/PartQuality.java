@@ -4,8 +4,17 @@ package seng201.team0.models;
  * Enum representing the quality of a part and how it affects performance and pricing
  */
 public enum PartQuality {
+    /**
+     * Set OK part quality with index, name, price, quality measure, and performance boost
+     */
     OK(0, "Ok", 0, 2, "0%"),
+    /**
+     * Set GOOD part quality with index, name, price, quality measure, and performance boost
+     */
     GOOD(1, "Good", 25, 4, "20%"),
+    /**
+     * Set GREAT part quality with index, name, price, quality measure, and performance boost
+     */
     GREAT(2, "Great", 40, 6, "40%");
 
     private final int index;
