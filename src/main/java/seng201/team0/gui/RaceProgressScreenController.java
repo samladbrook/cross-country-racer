@@ -138,7 +138,7 @@ public class RaceProgressScreenController extends ScreenController {
         playerCar = getGameEngine().getPlayer().getCurrentSelectedCar();
         //initialize a new racer for the player and add to the list
         racerList.add(new RacerStatus(getGameEngine().getPlayer().getName(), playerCar,
-                0, 0, Double.parseDouble(playerCar.getSpeed()), true));
+                0, 0, Double.parseDouble(playerCar.getSpeed()) * (0.8 + (double) playerCar.getCurrentSpeed().getQualityMeasure()/10), true));
         //set the players racers to a vairable
         racerStatus = racerList.stream()
                 .filter(RacerStatus::isPlayer)
