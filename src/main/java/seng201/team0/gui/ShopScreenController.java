@@ -5,7 +5,6 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
-import javafx.scene.control.Tab;
 import javafx.scene.layout.Pane;
 import seng201.team0.GameEngine;
 import seng201.team0.models.*;
@@ -15,8 +14,17 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+/**
+ * Controller class for the Shop screen in the game's GUI.
+ * Handles buying and selling cars and parts
+ * Also displays car statistics
+ */
 public class ShopScreenController extends ScreenController{
 
+    /**
+     * Constructor for ShopScreenController
+     * @param gameEngine gets passed through
+     */
     public ShopScreenController(GameEngine gameEngine) {
         super(gameEngine);
     }
@@ -43,10 +51,6 @@ public class ShopScreenController extends ScreenController{
 
     @FXML
     private Label bankBalanceLabel;
-    //
-
-    @FXML
-    private Button mainMenuButton;
 
     @FXML
     private Button car1Button;
@@ -107,21 +111,6 @@ public class ShopScreenController extends ScreenController{
 
     @FXML
     private Label garageSpaceLabel;
-
-    @FXML
-    private Button buyPartsButton;
-
-    @FXML
-    private Button sellPartsButton;
-
-    @FXML
-    private Tab tiresTab;
-
-    @FXML
-    private Tab brakesTab;
-
-    @FXML
-    private Tab engineTab;
 
     @FXML
     private CheckBox tiresOkCheckBox;
@@ -186,11 +175,18 @@ public class ShopScreenController extends ScreenController{
     @FXML
     private Label carsErrorLabel;
 
+    /**
+     * Method gets called for the main menus button onAction
+     * Tells game engine that main menu screen is wanted
+     */
     @FXML
     public void onMainMenuClicked() {
         getGameEngine().mainMenuScreenWanted();
     }
 
+    /**
+     * Handles buying selected parts for the currently selected car
+     */
     @FXML
     public void onBuyPartsButtonClicked() {
         Car car = defaultCarsList.get(selectedCarIndex);
@@ -198,6 +194,9 @@ public class ShopScreenController extends ScreenController{
         displayPartActionResult(car, partActionResult);
     }
 
+    /**
+     * Handles selling selected parts for the currently selected car
+     */
     @FXML
     public void onSellPartsButtonClicked() {
         Car car = defaultCarsList.get(selectedCarIndex);
@@ -207,8 +206,7 @@ public class ShopScreenController extends ScreenController{
 
     private int selectedCarIndex = -1;
 
-    private List<Car> defaultCarsList = getGameEngine().getCarService().getDefaultCarsList();
-    private List<Car> ownedCarsList = getGameEngine().getPlayer().getOwnedCarsList();
+    private final List<Car> defaultCarsList = getGameEngine().getCarService().getDefaultCarsList();
 
     private Map<PartType, List<CheckBox>> partsMappedCheckbox;
     private Map<PartType, List<Label>> partsMappedOwnershipLabels;
@@ -223,6 +221,12 @@ public class ShopScreenController extends ScreenController{
     private List<Label> brakesOwnershipLabels;
     private List<Label> engineOwnershipLabels;
 
+    /**
+     * Initialize method
+     * Initializes variables in a use able form
+     * Sets up Car and Car action buttons
+     * Sets up parts labels and checkboxes
+     */
     public void initialize() {
 //        So cursor doesn't immediately go to the name text field
         Platform.runLater(() -> anchorPane.requestFocus());
@@ -233,18 +237,21 @@ public class ShopScreenController extends ScreenController{
         List<Button> carButtons = List.of(car1Button, car2Button, car3Button, car4Button, car5Button, car6Button);
         List<Button> carActionButtons = List.of(car1ActionButton, car2ActionButton, car3ActionButton, car4ActionButton, car5ActionButton, car6ActionButton);
 
+//        Sets text and onAction for each car
         for (int i = 0; i < carButtons.size(); i++) {
             int buttonIndex = i;
             carButtons.get(i).setOnAction(event -> onCarButtonClicked(buttonIndex));
             carButtons.get(i).setText(String.valueOf(defaultCarsList.get(buttonIndex).getName()));
         }
 
+//        Sets text and onAction for each car action button
         for (int i = 0; i < carActionButtons.size(); i++) {
             int ActionButtonIndex = i;
-            carActionButtons.get(i).setOnAction(event -> onCarActionButtonClicked(carActionButtons, ActionButtonIndex));
+            carActionButtons.get(i).setOnAction(event -> onCarActionButtonClicked(ActionButtonIndex));
             actionButtonText(carActionButtons, ActionButtonIndex);
         }
 
+//        Setting up lists
         tiresCheckBoxes = List.of(tiresOkCheckBox, tiresGoodCheckBox, tiresGreatCheckBox);
         brakesCheckBoxes = List.of(brakesOkCheckBox, brakesGoodCheckBox, brakesGreatCheckBox);
         engineCheckBoxes = List.of(engineOkCheckBox, engineGoodCheckBox, engineGreatCheckBox);
@@ -259,6 +266,11 @@ public class ShopScreenController extends ScreenController{
         updateGarageSpace();
     }
 
+    /**
+     * Method handles what happens when a car button is clicked
+     * Stats and available parts are updated
+     * @param carIndex car index of car that was clicked
+     */
     public void onCarButtonClicked(int carIndex) {
         this.selectedCarIndex = carIndex;
         Car car = defaultCarsList.get(carIndex);
@@ -266,6 +278,9 @@ public class ShopScreenController extends ScreenController{
         getGameEngine().getPartShopService().setParts(car, partsMappedCheckbox, partsMappedOwnershipLabels, qualities);
     }
 
+    /**
+     * Constructs mappings between PartTypes and their corresponding checkboxes and labels
+     */
     public void buildPartMaps() {
         partsMappedCheckbox = Map.of(
                 PartType.TIRES, tiresCheckBoxes,
@@ -280,6 +295,12 @@ public class ShopScreenController extends ScreenController{
         );
     }
 
+    /**
+     * Method displays the result of part action
+     * Shows error messages as needed
+     * @param car current selected car
+     * @param partActionResultList list of all results from the action
+     */
     public void displayPartActionResult(Car car, List<PartActionResult> partActionResultList) {
         Set<String> messages = new LinkedHashSet<>();
 
@@ -300,6 +321,7 @@ public class ShopScreenController extends ScreenController{
             }
         }
 
+//        Displaying the error messages
         if (messages.isEmpty()) {
             partsErrorLabel.setText("");
         } else {
@@ -310,7 +332,13 @@ public class ShopScreenController extends ScreenController{
         updateMenuBar(getGameEngine(), nameLabel, racesRemainingLabel, seasonLengthLabel, bankBalanceLabel);
     }
 
-    public void onCarActionButtonClicked(List<Button> carButtons, int carIndex) {
+    /**
+     * Method gets called when a car action button is clicked
+     * Handles a buy or sell of a car
+     * Displays relevant error messages as needed
+     * @param carIndex car trying to action (buy or sell)
+     */
+    public void onCarActionButtonClicked(int carIndex) {
         Car car = defaultCarsList.get(carIndex);
         updateStats(car);
 
@@ -343,6 +371,12 @@ public class ShopScreenController extends ScreenController{
         initialize();
     }
 
+    /**
+     * Updates action button text through if the car can only be bought or sold
+     * Updating text
+     * @param carActionButtons List of action buttons
+     * @param carIndex Car index of action on
+     */
     public void actionButtonText(List<Button> carActionButtons, int carIndex) {
         if (getGameEngine().getShopService().carOwnedCheck(carIndex)) {
             carActionButtons.get(carIndex).setText("Sell $" + defaultCarsList.get(carIndex).getCost());
@@ -351,6 +385,10 @@ public class ShopScreenController extends ScreenController{
         }
     }
 
+    /**
+     * Method updates the labels to show statistics for the selected car
+     * @param car the selected car
+     */
     public void updateStats(Car car) {
         this.statisticsLabel.setText(car.getName() + " Statistics:");
         this.priceLabel.setText("Price: $" + car.getCost());
@@ -361,9 +399,11 @@ public class ShopScreenController extends ScreenController{
         this.descriptionLabel.setText("Description: " + car.getDescription());
     }
 
+    /**
+     * Method updates garage space to show number of cars the player owns
+     */
     public void updateGarageSpace() {
         int numCars = getGameEngine().getPlayer().getNumOwnedCars();
         garageSpaceLabel.setText("Garage Space " + numCars + "/5");
     }
-
 }
