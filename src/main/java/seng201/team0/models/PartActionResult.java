@@ -1,5 +1,8 @@
 package seng201.team0.models;
 
+/**
+ * Represents possible outcomes of a part action result
+ */
 public enum PartActionResult {
     SUCCESS_BUY,
     SUCCESS_SELL,
