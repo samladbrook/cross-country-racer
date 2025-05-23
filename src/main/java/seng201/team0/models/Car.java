@@ -52,7 +52,7 @@ public class Car {
      * @param quality the quality of the part to check
      * @return the matching part
      */
-    public Part checkPartOwnership(Car car, PartType partType, PartQuality quality) {
+    public Part checkPartOwnership(PartType partType, PartQuality quality) {
         for (Part part : ownedParts) {
             if (part.getPartType() == partType && part.getPartQuality() == quality) {
                 return part;

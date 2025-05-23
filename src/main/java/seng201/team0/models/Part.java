@@ -26,4 +26,18 @@ public class Part {
         return partQuality;
     }
 
+    /**
+     * Method for unit test:
+     * testPartsWithSameTypeAndQualityAreEqual()
+     * @param obj object
+     * @return boolean true if they are equal, false if not
+     */
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Part other = (Part) obj;
+        return partType == other.partType && partQuality == other.partQuality;
+    }
+
 }

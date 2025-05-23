@@ -85,7 +85,7 @@ public class PartShopService {
      * @param partOwnershipLabel partOwnershipLabel
      */
     public void displayPartOwnership(Car car, PartType partType, PartQuality quality, boolean carIsOwned, Label partOwnershipLabel) {
-        if (car.checkPartOwnership(car, partType, quality) != null && carIsOwned) {
+        if (car.checkPartOwnership(partType, quality) != null && carIsOwned) {
             partOwnershipLabel.setText("Owned");
         } else {
             partOwnershipLabel.setText("");
@@ -137,7 +137,7 @@ public class PartShopService {
      * @return PartActionResult indicating success or failure reason
      */
     public PartActionResult buyPartChecks(Car car, PartType partType, PartQuality partQuality) {
-        if (car.checkPartOwnership(car, partType, partQuality) == null) {
+        if (car.checkPartOwnership(partType, partQuality) == null) {
             if (gameEngine.getPlayer().canAfford(partQuality.getPrice())) {
                 Part part = new Part(partType, partQuality);
                 car.buyPart(part);
@@ -162,7 +162,7 @@ public class PartShopService {
      * @return PartActionResult indicating success or failure reason
      */
     public PartActionResult sellPartChecks(Car car, PartType partType, PartQuality partQuality) {
-        Part part = car.checkPartOwnership(car, partType, partQuality);
+        Part part = car.checkPartOwnership(partType, partQuality);
         if (part != null) {
             car.sellPart(part);
             gameEngine.getPlayer().updateBalance(partQuality.getPrice());
