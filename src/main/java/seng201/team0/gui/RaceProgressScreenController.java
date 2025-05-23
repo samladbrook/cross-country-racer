@@ -15,6 +15,8 @@ import seng201.team0.GameEngine;
 import seng201.team0.models.*;
 import javafx.scene.paint.Color;
 import javafx.scene.layout.VBox;
+import seng201.team0.services.RaceSimulationService;
+
 import java.util.*;
 import java.util.List;
 
@@ -97,6 +99,7 @@ public class RaceProgressScreenController extends ScreenController {
     private Label speedLabel;
 
     //Declaring base private variables for the opperation of the screen
+    private final RaceSimulationService raceSimulationService = new RaceSimulationService();
     private List<RacerStatus> racerList;
     private int randomEventCounter = 0;
     private Race currentRace;
@@ -126,7 +129,7 @@ public class RaceProgressScreenController extends ScreenController {
         progressStackPane.widthProperty().addListener((obs, oldVal, newVal) -> {
             System.out.println("progress stack pane width: " + newVal);
             //once its safe to update the UI, draw the fuel stop markers
-            Platform.runLater(() -> drawFuelStopMarkers(fuelStops()));
+            Platform.runLater(() -> drawFuelStopMarkers(raceSimulationService.getFuelStopFractions(currentRoute)));
         });
         //set the current route and race
         currentRoute = getGameEngine().getCurrentRoute();
@@ -138,7 +141,7 @@ public class RaceProgressScreenController extends ScreenController {
         playerCar = getGameEngine().getPlayer().getCurrentSelectedCar();
         //initialize a new racer for the player and add to the list
         racerList.add(new RacerStatus(getGameEngine().getPlayer().getName(), playerCar,
-                0, 0, Double.parseDouble(playerCar.getSpeed()) * (0.8 + (double) playerCar.getCurrentSpeed().getQualityMeasure()/10), true));
+                0, 0, playerCar.getAdjustedSpeed(), true));
         //set the players racers to a vairable
         racerStatus = racerList.stream()
                 .filter(RacerStatus::isPlayer)
@@ -151,58 +154,6 @@ public class RaceProgressScreenController extends ScreenController {
         updateLeaderboard(racerList);
         //start the race
         startRace();
-    }
-
-    /**
-     * Function for handling when a race is finished
-     * @param currentPlacing the final placing of the player
-     */
-    private void endRace(int currentPlacing) {
-        //work out the prize money for the position the player finished in
-        int prizeMoney = calculatePrizeMoney(currentPlacing);
-        //set the final placing list
-        List<RacerStatus> finalSorted = new ArrayList<>(racerList);
-        finalSorted.sort(Comparator
-                .comparingDouble(RacerStatus::getProgress).reversed()
-                .thenComparingDouble(RacerStatus::getTotalTime));
-
-        //set the final vairables ready for the Race completion screen
-        GameEngine engine = getGameEngine();
-        engine.setLastSortedRacers(finalSorted);
-        engine.setLastRaceDuration(racerStatus.getTotalTime());
-        engine.setLastRaceName(currentRace.getName());
-        engine.setLastRacePlacing(currentPlacing);
-        engine.setLastRacePrizeMoney(prizeMoney);
-        engine.setLastRaceRandomEvents(randomEventCounter);
-        //add the placing of the current race to the placings list
-        engine.addPlacing(currentPlacing);
-        //update the event label
-        eventLabel.setText("Congratulations on finishing the race!");
-        eventLabel.setStyle("-fx-font-weight: bold; -fx-text-fill: green;");
-        //initialize the pause for the delay when the race finishes
-        PauseTransition pause = new PauseTransition(Duration.seconds(2));
-        pause.setOnFinished(event -> {
-            //call the race finised method in gameEngine
-            getGameEngine().raceFinished();});
-        //play the pause transition
-        pause.play();
-        }
-
-    /**
-     * This method is used to calculate the prize money the player earned depending on where they finished
-      * @param currentPlacing the final placing of the player
-     * @return the prizemoney
-     */
-    private int calculatePrizeMoney(int currentPlacing) {
-        //use a switch to handle what prize money is awarded depending on where the player came
-        return switch (currentPlacing) {
-            case 1 -> currentRace.getPrizeMoney();
-            case 2 -> (int) (currentRace.getPrizeMoney() * 0.8);
-            case 3 -> (int) (currentRace.getPrizeMoney() * 0.6);
-            case 4,5,6,7,8,9,10 -> (int) (currentRace.getPrizeMoney() * 0.2);
-            //participation prize to ensure the game stays intresting if the user isnt doing very well
-            default -> (int) (currentRace.getPrizeMoney() * 0.1);
-        };
     }
 
     /**
@@ -238,6 +189,55 @@ public class RaceProgressScreenController extends ScreenController {
         countdownTimeline.play();
     }
 
+    private void handlePlayerProgress() {
+        if (racerStatus.isInPitStop()) {
+            racerStatus.tickPitStopTime(0.05);
+            return;
+        }
+
+        fuelProgressBar.setProgress(racerStatus.getFuelLevel() / racerStatus.getFuelCapacity());
+        fuelPercentageLabel.setText(String.format("%.1f%%",
+                100 * racerStatus.getFuelLevel() / racerStatus.getFuelCapacity()));
+
+        double targetSpeed = racerStatus.getSpeed() * racerStatus.getSkillFactor();
+        if (racerStatus.isInPitStop()) {
+            targetSpeed = 0.0;
+        }
+
+        if (currentDisplayedSpeed < targetSpeed) {
+            currentDisplayedSpeed = Math.min(currentDisplayedSpeed + ACCELERATION_RATE, targetSpeed);
+        } else if (currentDisplayedSpeed > targetSpeed) {
+            currentDisplayedSpeed = Math.max(currentDisplayedSpeed - ACCELERATION_RATE, targetSpeed);
+        }
+
+        speedLabel.setText(String.format("%.1f km/h", currentDisplayedSpeed));
+
+        if (racerStatus.getFuelLevel() <= 0 && !racerStatus.isInPitStop()) {
+            eventLabel.setText("You've run out of fuel!");
+            eventLabel.setStyle("-fx-text-fill: red; -fx-font-weight: bold;");
+            playerOutOfFuel();
+        }
+
+        if (racerStatus.getProgress() >= 0.99) {
+            raceProgressBar.setProgress(1.0);
+            raceTimeline.stop();
+            int placing = raceSimulationService.getPlacing(racerList, racerStatus);
+
+            eventLabel.setText("Congratulations on finishing the race!");
+            eventLabel.setStyle("-fx-font-weight: bold; -fx-text-fill: green;");
+
+            PauseTransition pause = new PauseTransition(Duration.seconds(2));
+            pause.setOnFinished(event -> {
+            //call the race finised method in gameEngine
+                raceSimulationService.endRace(currentRace, placing, racerList, getGameEngine(), randomEventCounter, racerStatus);
+            });
+            //play the pause transition
+            pause.play();
+            //endRace(placing);
+        }
+    }
+
+
     /**
      * the race simulator is used to set all race variables and start the race
      */
@@ -249,7 +249,9 @@ public class RaceProgressScreenController extends ScreenController {
         raceTimeline = new Timeline(new KeyFrame(Duration.seconds(0.05), e -> {
             //every 0.05 seconds
             //call function to update racers progress
-            updateRacersProgress();
+            //updateRacersProgress();
+            raceSimulationService.updateRacersProgress(racerList, currentRoute, racerStatus, tickCount);
+            handlePlayerProgress();
             //call the function to update the UI
             updateGUI(tickCount);
             //check if the player has reached a fuel stop
@@ -363,7 +365,7 @@ public class RaceProgressScreenController extends ScreenController {
      */
     private void checkFuelStopTriggers(double currentProgress) {
         //get the list of the fuel stops
-        List<Double> stopPoints = fuelStops();
+        List<Double> stopPoints = raceSimulationService.getFuelStopFractions(currentRoute);
             //loop through the fuel stops
             for (int i = 0; i < stopPoints.size(); i++) {
                 //get the current one
@@ -373,32 +375,14 @@ public class RaceProgressScreenController extends ScreenController {
                     //add fuel stop to the set
                     triggeredStops.add(i);
                     //call the method to fill random opponents
-                    randomRacerFuelled();
+                    raceSimulationService.refuelRandomOpponents(racerList);
+                    //randomRacerFuelled();
                     //call the method to ask the player if they need to fill their car
                     askForFuelStop();
                 }
             }
     }
 
-    /**
-     * Method to ensure opponents stop for fuel sometimes
-     */
-    public void randomRacerFuelled(){
-        //loop through all the racers in the race
-        for(RacerStatus racerStatus : racerList) {
-            //ensure the racer isnt a player nor have they refuelled yet
-            if(racerStatus.isPlayer() || racerStatus.hasRefueled()) continue;
-            //give the racers a 90% of refuelling
-            if (rand.nextDouble() < 0.90) {
-                racerStatus.startPitStopTime(5.0);
-                racerStatus.setFuelLevel(racerStatus.getFuelCapacity());
-                racerStatus.setHasRefueled(true);
-            }
-            else{
-                racerStatus.setHasRefueled(true);
-            }
-        }
-    }
 
     private void askForFuelStop() {
         eventLabel.setText("Stop for fuel? (5 second penalty)");
@@ -528,7 +512,7 @@ public class RaceProgressScreenController extends ScreenController {
     private void maybeTriggerRandomEvent() {
         if (!racerStatus.isPlayer()) return;
 
-        RaceEventType.roll(rand, (double)(playerCar.getCurrentReliability().getQualityMeasure())/10).ifPresent(type -> {
+        raceSimulationService.maybeTriggerRandomEvent(playerCar).ifPresent(type -> {
             eventLabel.setText(type.getMessage());
             System.out.println("Label Changed");
             eventLabel.setStyle("-fx-text-fill: red; -fx-font-weight: bold;");
@@ -582,40 +566,6 @@ public class RaceProgressScreenController extends ScreenController {
         countdownTimeline.play();
     }
 
-//    private void playerTimePenalty(double timePenalty, String reasonMessage) {
-//        racerStatus.startPitStopTime(timePenalty);
-//
-//        Platform.runLater(() -> {
-//            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-//            alert.setTitle("Time Penalty");
-//            alert.setHeaderText(reasonMessage);
-//            alert.setContentText(String.format("Penalty: %.2f", timePenalty));
-//
-//            //Button okButton = (Button) alert.getDialogPane().lookupButton(ButtonType.OK);
-//            //okButton.setDisable(true);
-//
-//            alert.show();
-//
-//            //Timeline penaltyTimer = new Timeline(new KeyFrame(Duration.seconds(2), e -> {
-//            //    okButton.setDisable(false);
-//            //    alert.setContentText("Time penalty in progress, click OK to acknowlege");
-//            //}));
-//            //penaltyTimer.play();
-//            //alert.show();
-//        });
-//    }
-
-    private int getPlacing(){
-        List<RacerStatus> sorted = new ArrayList<>(racerList);
-        sorted.sort(Comparator
-                .comparingDouble(RacerStatus::getProgress).reversed()
-                .thenComparingDouble(RacerStatus::getTotalTime));
-/// ///////////////////working from here
-        racerStatus = sorted.stream().filter(RacerStatus::isPlayer).findFirst().orElse(null);
-        int placing = sorted.indexOf(racerStatus) + 1; //add player
-        return placing;
-    }
-
     private void updateGUI(double tickCount) {
         raceProgressBar.setProgress(racerStatus.getProgress());
 
@@ -624,7 +574,7 @@ public class RaceProgressScreenController extends ScreenController {
                 .comparingDouble(RacerStatus::getProgress).reversed()
                 .thenComparingDouble(RacerStatus::getTotalTime));
 
-        int placing = getPlacing();
+        int placing = raceSimulationService.getPlacing(racerList, racerStatus);
         currentPlacingLabel.setText(String.valueOf(placing) + " / " + String.valueOf(racerList.size()));
         double distanceLeft = (1.0 - racerStatus.getProgress()) * currentRoute.getDistanceKm();
         distanceLeftLabel.setText(String.format("%.2f km", distanceLeft));
@@ -641,84 +591,6 @@ public class RaceProgressScreenController extends ScreenController {
 
         boostButton.setDisable(!shouldEnableBoost);
     }
-
-    private void updateRacersProgress(){
-        for (RacerStatus racer : racerList) {
-            if (racer.isPlayer()){
-                fuelProgressBar.setProgress(racer.getFuelLevel() / racer.getFuelCapacity());
-                fuelPercentageLabel.setText(String.format("%.1f%%",
-                        100 * racer.getFuelLevel() / racer.getFuelCapacity()));
-
-                double targetSpeed = racer.getSpeed() * racer.getSkillFactor();
-                if(racer.isInPitStop()){
-                    targetSpeed = 0.0;
-                }
-
-                if (currentDisplayedSpeed < targetSpeed){
-                    currentDisplayedSpeed = Math.min(currentDisplayedSpeed + ACCELERATION_RATE, targetSpeed);
-                } else if (currentDisplayedSpeed > targetSpeed){
-                    currentDisplayedSpeed = Math.max(currentDisplayedSpeed - ACCELERATION_RATE, targetSpeed);
-                }
-
-                speedLabel.setText(String.format("%.1f km/h", currentDisplayedSpeed));
-
-                if (racer.getFuelLevel() <= 0 && !racer.isInPitStop()){
-                    eventLabel.setText("You've run out of fuel!");
-                    eventLabel.setStyle("-fx-text-fill: red; -fx-font-weight: bold;");
-                    playerOutOfFuel();
-                }
-            }
-            if (racer.isInPitStop()) {
-                racer.tickPitStopTime(0.05);
-                continue;
-            }
-            double baseSpeed = racer.getSpeed();
-            double effectiveSpeed = (baseSpeed*1.2) * racer.getSkillFactor();
-            double smallChange = 0;
-            racer.addTimeSinceLastJitter(0.05);
-
-            if (racer.getTimeSinceLastJitter() >= (3 + Math.random() * 5)){
-                smallChange = rand.nextDouble(-0.005, 0.005);
-                racer.resetJitterTimer();
-            }
-            double kmPerTick = ((effectiveSpeed / 36000.0) + smallChange) * 5;
-            racer.consumeFuel(kmPerTick);
-            double currentDistance = racer.getProgress() * currentRoute.getDistanceKm();
-            currentDistance += kmPerTick;
-            if (rand.nextDouble() < 0.005) { // 0.5% chance per tick
-                kmPerTick *= 0.8; // simulate minor handling error
-            }
-            if (racer.getFuelLevel() <= 0) {
-                racer.setSpeed(0.2); //limp mode
-            }
-
-            double newProgress = currentDistance / currentRoute.getDistanceKm();
-            newProgress = Math.min(1.0, newProgress);
-
-            racer.setProgress(newProgress);
-            racer.setTotalTime(racer.getTotalTime() + 0.1);
-            //have to stop at 99% to prevent placing system breaking
-            if (racer.isPlayer() && racer.getProgress() >= 0.99) {
-                raceProgressBar.setProgress(1.0);
-                raceTimeline.stop();
-                int placing = getPlacing();
-                endRace(placing);
-            }
-        }
-    }
-
-    private List<Double> fuelStops(){
-            List<Double> stopPoints = new ArrayList<>();
-            int totalStops = currentRoute.getFuelStops();
-
-            for (int i = 1; i <= totalStops; i++) {
-                double point = (double) i / (totalStops + 1);
-                stopPoints.add(point);
-            }
-
-            return stopPoints;
-        }
-
 
     private void drawFuelStopMarkers(List<Double> fuelStopFractions){
         final double alignmentOffset = 0.04; // shift 5% forward (tweak as needed)
