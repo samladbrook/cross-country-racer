@@ -48,6 +48,16 @@ public class GameEngine {
         navigator.launchSetupScreen(this);
     }
 
+    public GameEngine() {
+        this.navigator = null;
+        this.raceService = new RaceService();
+        this.carService = new CarService();
+        this.carShopService = new CarShopService(this);
+        this.partShopService = new PartShopService(this);
+        this.raceList = raceService.getRaces();
+        this.racesRemaining = this.seasonLength;
+    }
+
     public int getLastRacePlacing(){ return lastRacePlacing;}
     public double getLastRaceDuration(){ return lastRaceDuration;}
     public int getLastRaceRandomEvents(){ return lastRaceRandomEvents;}
@@ -83,7 +93,9 @@ public class GameEngine {
     }
 
     public void seasonFinished(){
-        navigator.LaunchFinishScreen(this);
+        if (navigator != null) {
+            navigator.LaunchFinishScreen(this);
+        }
     }
 
     public int getTotalEarnings() {
@@ -99,26 +111,38 @@ public class GameEngine {
     }
 
     public void mainMenuScreenWanted() {
-        navigator.launchMainScreen(this);
+        if (navigator != null) {
+            navigator.launchMainScreen(this);
+        }
     }
 
     public void shopScreenWanted() {
-        navigator.launchShopScreen(this);
+        if (navigator != null) {
+            navigator.launchShopScreen(this);
+        }
     }
     public void garageScreenWanted() {
-        navigator.launchGarageScreen(this);
+        if (navigator != null) {
+            navigator.launchGarageScreen(this);
+        }
     }
     public void raceSelectionScreenWanted() {
         getRaceService().initRaces();
-        navigator.launchRaceSelectionScreen(this);
+        if (navigator != null) {
+            navigator.launchRaceSelectionScreen(this);
+        }
     }
     public void raceProgressScreenWanted() {
-        navigator.launchRaceProgressScreen(this);
+        if (navigator != null) {
+            navigator.launchRaceProgressScreen(this);
+        }
     }
     public void raceCompletionScreenWanted() {
         getRaceService().rotateRace(getCurrentRace());
         setRacesRemaining(racesRemaining - 1);
-        navigator.launchRaceCompletionScreen(this);
+        if (navigator != null) {
+            navigator.launchRaceCompletionScreen(this);
+        }
     }
 
 
