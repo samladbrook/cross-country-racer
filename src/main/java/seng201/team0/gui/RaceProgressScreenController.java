@@ -157,7 +157,8 @@ public class RaceProgressScreenController extends ScreenController {
     }
 
     /**
-     * This method is used to start the race logic
+     * This method is used to start the race logic, it starts the countdown sets the starting UI elements to
+     * the correct values and then calls the race simulator
      */
     private void startRace() {
         //set the list of the countdown values for the key frame
@@ -189,30 +190,34 @@ public class RaceProgressScreenController extends ScreenController {
         countdownTimeline.play();
     }
 
+    /**
+     * Handles the progression of the player during the race.
+     * Updates fuel gauge, speed display, and checks for race completion or out-of-fuel condition.
+     */
     private void handlePlayerProgress() {
+        //update the fuel guage
         fuelProgressBar.setProgress(racerStatus.getFuelLevel() / racerStatus.getFuelCapacity());
         fuelPercentageLabel.setText(String.format("%.1f%%",
                 100 * racerStatus.getFuelLevel() / racerStatus.getFuelCapacity()));
-
+        //update speed var depending if in pit or not
         double targetSpeed = racerStatus.getSpeed() * racerStatus.getSkillFactor();
         if (racerStatus.isInPitStop()) {
             targetSpeed = 0.0;
         }
-
+        //check the speed is at the max
         if (currentDisplayedSpeed < targetSpeed) {
             currentDisplayedSpeed = Math.min(currentDisplayedSpeed + ACCELERATION_RATE, targetSpeed);
         } else if (currentDisplayedSpeed > targetSpeed) {
             currentDisplayedSpeed = Math.max(currentDisplayedSpeed - ACCELERATION_RATE, targetSpeed);
         }
-
         speedLabel.setText(String.format("%.1f km/h", currentDisplayedSpeed));
-
+        //check if the player is out of fuel
         if (racerStatus.getFuelLevel() <= 0 && !racerStatus.isInPitStop()) {
             eventLabel.setText("You've run out of fuel!");
             eventLabel.setStyle("-fx-text-fill: red; -fx-font-weight: bold;");
             playerOutOfFuel();
         }
-
+        //check if the player is finished
         if (racerStatus.getProgress() >= 0.99) {
             raceProgressBar.setProgress(1.0);
             raceTimeline.stop();
@@ -220,7 +225,7 @@ public class RaceProgressScreenController extends ScreenController {
 
             eventLabel.setText("Congratulations on finishing the race!");
             eventLabel.setStyle("-fx-font-weight: bold; -fx-text-fill: green;");
-
+            //have a short delay
             PauseTransition pause = new PauseTransition(Duration.seconds(2));
             pause.setOnFinished(event -> {
             //call the race finised method in gameEngine
@@ -228,13 +233,13 @@ public class RaceProgressScreenController extends ScreenController {
             });
             //play the pause transition
             pause.play();
-            //endRace(placing);
         }
     }
 
 
     /**
-     * the race simulator is used to set all race variables and start the race
+     * Runs the race loop using a Timeline to update racer progress, GUI elements,
+     * and trigger periodic events such as random race events and fuel stops.
      */
     private void raceSimulator() {
         //set fuel to full
@@ -248,7 +253,7 @@ public class RaceProgressScreenController extends ScreenController {
             raceSimulationService.updateRacersProgress(racerList, currentRoute, racerStatus, tickCount);
             handlePlayerProgress();
             //call the function to update the UI
-            updateGUI(tickCount);
+            updateGUI();
             //check if the player has reached a fuel stop
             checkFuelStopTriggers(raceProgressBar.getProgress());
             //every 20 seconds call the function to have a chance at calling a random event
@@ -265,7 +270,8 @@ public class RaceProgressScreenController extends ScreenController {
     }
 
     /**
-     * FXML method for when the boost button is clicked
+     * Triggered when the player clicks the boost button.
+     * Temporarily increases the player's speed and starts a cooldown timer.
      */
     @FXML
     private void boostButtonClicked() {
@@ -299,8 +305,10 @@ public class RaceProgressScreenController extends ScreenController {
     }
 
     /**
-     * Method for updating the leader board
-     * @param sortedRacers pass the sorted and updated leaderboard list
+     * Updates the leaderboard display based on the current progress of all racers.
+     * Highlights the player's position and centers the view on their name.
+     *
+     * @param sortedRacers List of racers sorted by race progress and total time.
      */
     private void updateLeaderboard(List<RacerStatus> sortedRacers) {
         //clear the leaderboard of previous entries
@@ -371,19 +379,21 @@ public class RaceProgressScreenController extends ScreenController {
                     triggeredStops.add(i);
                     //call the method to fill random opponents
                     raceSimulationService.refuelRandomOpponents(racerList);
-                    //randomRacerFuelled();
                     //call the method to ask the player if they need to fill their car
                     askForFuelStop();
                 }
             }
     }
 
-
+    /**
+     * Ask the user through the GUI if they want to stop for fuel
+     */
     private void askForFuelStop() {
+        //update the UI
         eventLabel.setText("Stop for fuel? (5 second penalty)");
         yesButton.setVisible(true);
         noButton.setVisible(true);
-
+        //set a certain time untill fuel stop is passed
         Timeline timeout = new Timeline(new KeyFrame(Duration.seconds(5), e -> {
             if (yesButton.isVisible() || noButton.isVisible()) {
                 yesButton.setVisible(false);
@@ -395,35 +405,52 @@ public class RaceProgressScreenController extends ScreenController {
         timeout.play();
     }
 
+    /**
+     * Method for if the no button is clicked for the fuelling up
+     */
     public void noButtonClicked() {
+        //skip the fuel stop
         raceTimeline.play();
         noButton.setVisible(false);
         yesButton.setVisible(false);
         eventLabel.setText("Fuel stop skipped");
     }
 
+    /**
+     * This method is used to pause the user if they decidede to stop for fuel
+     */
     public void pauseForFuelStop() {
+        //refuel the user UI-wise
         racerStatus.setHasRefueled(true);
         racerStatus.setFuelLevel(racerStatus.getFuelCapacity());
         fuelProgressBar.setProgress(1.0);
         fuelPercentageLabel.setText("100.0%");
-
+        //call the penalty and pass 5 seconds and the message
         playerTimePenalty(5.0, "Stopped for fuel");
-        updateGUI(tickCount);
-
+        updateGUI();
     }
 
+    /**
+     * This method is called if the yes button is clicked, and the user
+     * does decided to stop for fuel.
+     */
     public void yesButtonClicked() {
+        //initiate the fuel stop
         pauseForFuelStop();
         noButton.setVisible(false);
         yesButton.setVisible(false);
         eventLabel.setText("Refuelled");
     }
 
+    /**
+     * Method for when the player is out of fuel, handle the DNF
+     */
     private void playerOutOfFuel(){
+        //pause the race as it is over
         raceTimeline.pause();
-
+        //have a small delay for the UI
         Platform.runLater(() -> {
+            //Pop up alert to notify them they are out of fuel
             Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
             alert.setTitle("Out of Fuel");
             alert.setHeaderText("Your car is out of fuel");
@@ -434,15 +461,21 @@ public class RaceProgressScreenController extends ScreenController {
             alert.getButtonTypes().setAll(quitButton);
 
             alert.showAndWait();
-
+            //call the method to deal with the player not finishing
             playerNotFinished();
         });
     }
 
+    /**
+     * This method is called when the player DNF's since their car has broken down
+     * or they have run out of fuel
+     */
     private void playerDNF(){
+        //pause race
         raceTimeline.pause();
-
+        //run a little later to ensure UI loaded
         Platform.runLater(() -> {
+            //show the alert to notify them
             Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
             alert.setTitle("Breakdown");
             alert.setHeaderText("Your car has broken down!");
@@ -452,14 +485,16 @@ public class RaceProgressScreenController extends ScreenController {
             ButtonType quitButton = new ButtonType("Quit", ButtonBar.ButtonData.CANCEL_CLOSE);
 
             alert.getButtonTypes().setAll(tryFixButton, quitButton);
-
+            //give them a 20% for the car to be an easy fix
             alert.showAndWait().ifPresent(response -> {
                 if (response == tryFixButton) {
                     if(rand.nextDouble() <= 0.2) {
+                        //if it is fixed continue the game after 5 second penalty
                         raceTimeline.play();
                         playerTimePenalty(5, "Fix successful! Back in race after 5 second delay.");
                     }
                     else{
+                        //otherwise notify they broke down and redirict to the completion page
                         Alert failAlert = new Alert(Alert.AlertType.INFORMATION);
                         failAlert.setTitle("Disqualifed");
                         failAlert.setHeaderText("Repair failed");
@@ -473,14 +508,20 @@ public class RaceProgressScreenController extends ScreenController {
                         getGameEngine().raceCompletionScreenWanted();
                     }
                 } else{
+                    //call the player not finished method
                     playerNotFinished();
                 }
             });
         });
     }
 
+    /**
+     * This method is for when the player is either DNF or out of fuel
+     */
     private void playerNotFinished(){
+        //set all of the details since they came last
         getGameEngine().setLastRacePlacing(racerList.size());
+        //-20 dollars to fix the car
         getGameEngine().setLastRacePrizeMoney(-20);
         getGameEngine().setLastRaceDuration(-1);
         getGameEngine().setLastRaceRandomEvents(1);
@@ -490,27 +531,41 @@ public class RaceProgressScreenController extends ScreenController {
                 .thenComparingDouble(RacerStatus::getTotalTime));
 
         getGameEngine().setLastSortedRacers(finalSorted);
+        //call the race completion screen
         getGameEngine().raceCompletionScreenWanted();
     }
 
+    /**
+     * this method is for when the player hits heacy weather
+     * @param multiplier pass the amount the speed should change
+     * @param message pass the message of why the speed is cahnged
+     */
     private void playerSpeedModifier(double multiplier, String message){
+        //change the speed
         double originalSpeed = racerStatus.getSpeed();
         racerStatus.setSpeed(originalSpeed * multiplier);
-
+        //for 8 seconds then change back to the original
         Timeline restore = new Timeline(new KeyFrame(Duration.seconds(8), event -> {
             racerStatus.setSpeed(originalSpeed);
         }));
+        //play the timer
         restore.setCycleCount(1);
         restore.play();
     }
 
+    /**
+     * This method is used to roll a die and randomly trigger a event if
+     * the user is unlucky enough.
+     */
     private void maybeTriggerRandomEvent() {
+        //check that it is the user
         if (!racerStatus.isPlayer()) return;
-
+        //call the race simulator method to trigger event
         raceSimulationService.maybeTriggerRandomEvent(playerCar).ifPresent(type -> {
+            //if event was triggered change the text
             eventLabel.setText(type.getMessage());
             eventLabel.setStyle("-fx-text-fill: red; -fx-font-weight: bold;");
-
+            //switch to determine what event was picked
             switch (type.getEffect()){
                 case DNF -> {
                     System.out.println("DNF triggered");
@@ -529,21 +584,26 @@ public class RaceProgressScreenController extends ScreenController {
         });
     }
 
+    /**
+     * This method is used when the player gets a penalty, either fueling up or a random
+     * event penalty.
+     * @param timePenalty pass the value of the penalty
+     * @param message pass the message relevant to the penalty
+     */
     private void playerTimePenalty(double timePenalty, String message){
+        //start the penalty timer
         racerStatus.startPitStopTime(timePenalty);
-        updateGUI(tickCount);
-
-        System.out.println("penalty started");
-
+        updateGUI();
         eventLabel.setStyle("-fx-text-fill: red; -fx-font-weight: bold;");
         eventLabel.setVisible(true);
-
+        //new timeline for the penalty text
         Timeline countdownTimeline = new Timeline();
 
         for (int i = 0; i <= (int) timePenalty; i++) {
             final int secondsLeft = (int) (timePenalty - i);
             countdownTimeline.getKeyFrames().add(
                     new KeyFrame(Duration.seconds(i), event -> {
+                        //update the text of the penalty duration left
                         if (secondsLeft > 0) {
                             eventLabel.setText(message + "\n(" + secondsLeft + "s left)");
                         } else{
@@ -552,55 +612,62 @@ public class RaceProgressScreenController extends ScreenController {
                     })
             );
         }
-
         countdownTimeline.setOnFinished(event -> {
             eventLabel.setText("");
         });
-
         countdownTimeline.play();
     }
 
-    private void updateGUI(double tickCount) {
+    /**
+     * this method is used to update the GUI every 0.05 seconds with the updated progress, leaderboard, fuel etc
+     */
+    private void updateGUI() {
+        //update the race progress bar
         raceProgressBar.setProgress(racerStatus.getProgress());
-
+        //sorted the current placings
         List<RacerStatus> sorted = new ArrayList<>(racerList);
         sorted.sort(Comparator
                 .comparingDouble(RacerStatus::getProgress).reversed()
                 .thenComparingDouble(RacerStatus::getTotalTime));
-
+        //get the placing and update the labels on the UI
         int placing = raceSimulationService.getPlacing(racerList, racerStatus);
         currentPlacingLabel.setText(String.valueOf(placing) + " / " + String.valueOf(racerList.size()));
         double distanceLeft = (1.0 - racerStatus.getProgress()) * currentRoute.getDistanceKm();
         distanceLeftLabel.setText(String.format("%.2f km", distanceLeft));
+        //call the update leader board method with the sorted list
         updateLeaderboard(sorted);
-
+        //get the players placing
         int playerIndex = sorted.indexOf(racerStatus);
         boolean shouldEnableBoost = false;
-
+        //check if they are not in front
         if(playerIndex > 0){
+            //set the distance behind gap
             RacerStatus inFront = sorted.get(playerIndex - 1);
             double distanceGap = (inFront.getProgress() - racerStatus.getProgress()) * currentRoute.getDistanceKm();
             shouldEnableBoost = (distanceGap <= 0.05) && !boostOnCooldown;
         }
-
         boostButton.setDisable(!shouldEnableBoost);
     }
 
+    /**
+     * this method is used to draw the fuel stop markers on the progress bar
+     * @param fuelStopFractions
+     */
     private void drawFuelStopMarkers(List<Double> fuelStopFractions){
-        final double alignmentOffset = 0.04; // shift 5% forward (tweak as needed)
-
+        //shift as it wasnt lining up
+        final double alignmentOffset = 0.04;
         fuelStopOverlay.getChildren().clear();
 
+        //get the width and height of the progress bar
         double barWidth = raceProgressBar.getWidth();
         double barHeight = raceProgressBar.getHeight();
-
+        //for each fuel stop
         for (double fraction : fuelStopFractions) {
             double xPosition = (fraction + alignmentOffset) * barWidth;
-
+            //add a new line over the progress bar
             Line marker = new Line(xPosition, 0, xPosition, barHeight);
             marker.setStroke(Color.RED);
             marker.setStrokeWidth(2);
-
             fuelStopOverlay.getChildren().add(marker);
         }
 
