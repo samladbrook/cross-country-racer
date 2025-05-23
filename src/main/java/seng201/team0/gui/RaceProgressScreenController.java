@@ -190,11 +190,6 @@ public class RaceProgressScreenController extends ScreenController {
     }
 
     private void handlePlayerProgress() {
-        if (racerStatus.isInPitStop()) {
-            racerStatus.tickPitStopTime(0.05);
-            return;
-        }
-
         fuelProgressBar.setProgress(racerStatus.getFuelLevel() / racerStatus.getFuelCapacity());
         fuelPercentageLabel.setText(String.format("%.1f%%",
                 100 * racerStatus.getFuelLevel() / racerStatus.getFuelCapacity()));
@@ -514,7 +509,6 @@ public class RaceProgressScreenController extends ScreenController {
 
         raceSimulationService.maybeTriggerRandomEvent(playerCar).ifPresent(type -> {
             eventLabel.setText(type.getMessage());
-            System.out.println("Label Changed");
             eventLabel.setStyle("-fx-text-fill: red; -fx-font-weight: bold;");
 
             switch (type.getEffect()){

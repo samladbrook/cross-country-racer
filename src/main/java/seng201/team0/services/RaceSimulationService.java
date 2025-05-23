@@ -65,6 +65,7 @@ public class RaceSimulationService {
         engine.setLastRacePrizeMoney(prizeMoney);
         engine.setLastRaceRandomEvents(randomEventCounter);
         //add the placing of the current race to the placings list
+        engine.addToTotalEarnings(prizeMoney);
         engine.addPlacing(currentPlacing);
         //initialize the pause for the delay when the race finishes
         engine.raceFinished();
