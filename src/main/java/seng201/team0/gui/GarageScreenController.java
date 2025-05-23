@@ -1,22 +1,16 @@
 package seng201.team0.gui;
 
-import javafx.beans.value.ChangeListener;
 import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import javafx.scene.control.CheckBox;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import seng201.team0.GameEngine;
 import seng201.team0.models.*;
 import seng201.team0.models.Part;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
-import java.util.stream.StreamSupport;
 
 /**
  * Controller for the Garage Screen
