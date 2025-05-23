@@ -189,9 +189,11 @@ public class ShopScreenController extends ScreenController{
      */
     @FXML
     public void onBuyPartsButtonClicked() {
-        Car car = defaultCarsList.get(selectedCarIndex);
-        List<PartActionResult> partActionResult = getGameEngine().getPartShopService().onPartActionButtonClicked(car, true, partsMappedCheckbox, qualities);
-        displayPartActionResult(car, partActionResult);
+        if (selectedCarIndex != -1) {
+            Car car = defaultCarsList.get(selectedCarIndex);
+            List<PartActionResult> partActionResult = getGameEngine().getPartShopService().onPartActionButtonClicked(car, true, partsMappedCheckbox, qualities);
+            displayPartActionResult(car, partActionResult);
+        }
     }
 
     /**
@@ -199,9 +201,11 @@ public class ShopScreenController extends ScreenController{
      */
     @FXML
     public void onSellPartsButtonClicked() {
-        Car car = defaultCarsList.get(selectedCarIndex);
-        List<PartActionResult> partActionResult = getGameEngine().getPartShopService().onPartActionButtonClicked(car, false, partsMappedCheckbox, qualities);
-        displayPartActionResult(car, partActionResult);
+        if (selectedCarIndex != -1) {
+            Car car = defaultCarsList.get(selectedCarIndex);
+            List<PartActionResult> partActionResult = getGameEngine().getPartShopService().onPartActionButtonClicked(car, false, partsMappedCheckbox, qualities);
+            displayPartActionResult(car, partActionResult);
+        }
     }
 
     private int selectedCarIndex = -1;
