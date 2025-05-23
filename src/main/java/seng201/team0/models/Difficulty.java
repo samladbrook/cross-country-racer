@@ -5,11 +5,11 @@ package seng201.team0.models;
  */
 public enum Difficulty {
     /**
-     * Set rookie type balance, reward multiplier, random event chance
+     * Set ROOKIE type balance, reward multiplier, random event chance
      */
     ROOKIE(100, 1.0, 0.1),
     /**
-     * Set pro type balance, reward multiplier, random event chance
+     * Set PRO type balance, reward multiplier, random event chance
      */
     PRO(70, 0.75, 0.25);
 
