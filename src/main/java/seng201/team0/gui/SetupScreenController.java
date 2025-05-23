@@ -118,8 +118,6 @@ public class SetupScreenController extends ScreenController {
 
             initialize();
         }
-
-
     }
 
     private Difficulty selectedDifficulty;

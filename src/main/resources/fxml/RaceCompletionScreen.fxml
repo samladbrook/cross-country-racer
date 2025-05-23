@@ -75,6 +75,9 @@
                      <font>
                         <Font size="18.0" />
                      </font>
+                     <GridPane.margin>
+                        <Insets top="10.0" />
+                     </GridPane.margin>
                   </Label>
                   <Button fx:id="mainMenuButton" mnemonicParsing="false" onAction="#mainMenuButtonClicked" prefHeight="52.0" prefWidth="286.0" text="Main menu" GridPane.halignment="CENTER" GridPane.rowIndex="1">
                      <font>
