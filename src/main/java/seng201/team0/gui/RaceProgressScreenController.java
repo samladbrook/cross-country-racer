@@ -38,7 +38,7 @@ public class RaceProgressScreenController extends ScreenController {
     protected String getTitle() {return "Race Progress Screen";}
 
     @Override
-    protected String getFxmlFile(){return "/fxml/raceProgreeBackup.fxml";}//"/fxml/RaceProgressScreen.fxml";}
+    protected String getFxmlFile(){return "/fxml/RaceProgressScreen.fxml";}//"/fxml/RaceProgressScreen.fxml";}
 
     //Declaring the FXML variables
     @FXML

@@ -5,13 +5,20 @@ import seng201.team0.models.Route;
 
 import java.util.*;
 
+/**
+ * Service class responsible for managing the list of races,
+ * including shuffling visible races during
+ */
 public class RaceService {
-    //private List<Race> raceList;
     private final List<Race> raceList = new ArrayList<>();
     private List<Race> visibleRaces = new ArrayList<>();
     private Race hiddenRace;
 
+    /**
+     * Constructs the RaceService and initializes all races and routes
+     */
     public RaceService() {
+        //declare and add all routes
         List<Route> race1Routes = List.of(
                 new Route("Super Oval","NASCAR-style super oval – pure speed.", 30, 1, 5.0),
                 new Route("Speedway","Speedway with infield shortcut – risky but rewarding.", 20, 1, 7.5)
@@ -28,6 +35,7 @@ public class RaceService {
                 new Route("Mountain Pass", "Alpine switchbacks – icy patches and altitude.", 60, 2, 6.5),
                 new Route("Glacier Tunnel", "A long frozen tunnel with unpredictable grip.", 40, 2, 7.8)
         );
+        //declare and add all races to the racelist
         raceList.addAll(List.of(
                 new Race("Piston Cup", 2, 80, race1Routes, 20),
                 new Race("World Grand Prix", 4, 70, race2Routes, 100),
@@ -39,6 +47,9 @@ public class RaceService {
         return raceList;
     }
 
+    /**
+     * used to shuffle the shown races
+     */
     public void initRaces() {
         Collections.shuffle(raceList);
         visibleRaces = new ArrayList<>(raceList.subList(0, 3));
@@ -49,6 +60,10 @@ public class RaceService {
         return visibleRaces;
     }
 
+    /**
+     * rotate the races shown
+     * @param completedRace the race that was just done
+     */
     public void rotateRace(Race completedRace) {
         visibleRaces.remove(completedRace);
         visibleRaces.add(hiddenRace);
