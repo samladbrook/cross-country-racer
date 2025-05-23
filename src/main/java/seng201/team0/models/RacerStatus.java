@@ -92,21 +92,42 @@ public class RacerStatus {
         return pitStopTimeRemaining > 0;
     }
 
+    /**
+     * Getter for name
+     * @return name
+     */
     public String getName() {
         return name;
     }
+
+    /**
+     * Setter for name
+     * @param name
+     */
     public void setName(String name) {
         this.name = name;
     }
 
+    /**
+     * Method checks if there has been a refuel
+     * @return hasRefueled
+     */
     public boolean hasRefueled() {
         return hasRefueled;
     }
 
+    /**
+     * Setter for boolean hasRefueled
+     * @param hasRefueled gets set as hasRefueled
+     */
     public void setHasRefueled(boolean hasRefueled) {
         this.hasRefueled = hasRefueled;
     }
 
+    /**
+     * Getter for timeSinceLastJitter
+     * @return timeSinceLastJitter
+     */
     public double getTimeSinceLastJitter() {
         return timeSinceLastJitter;
     }
@@ -125,30 +146,67 @@ public class RacerStatus {
         this.timeSinceLastJitter = 0;
     }
 
+    /**
+     * Getter for skillFactor
+     * @return skillFactor
+     */
     public double getSkillFactor(){
         return skillFactor;
     }
 
+    /**
+     * Method checks isPlayer
+     * @return isPlayer
+     */
     public boolean isPlayer() {
         return isPlayer;
     }
 
+    /**
+     * Getter for progress
+     * @return progress
+     */
     public double getProgress() {
         return progress;
     }
+
+    /**
+     * Getter for speed
+     * @return speed
+     */
     public double getSpeed() {
         return speed;
     }
+
+    /**
+     * Getter for totalTime
+     * @return totalTime
+     */
     public double getTotalTime() {
         return totalTime;
     }
+
+    /**
+     * Setter for progress
+     * @param progress gets set as progress
+     */
     public void setProgress(double progress) {
         this.progress = progress;
     }
+
+    /**
+     * Setter for speed
+     * @param speed gets passed through to the setSpeed() method
+     */
     public void setSpeed(double speed) {
         this.speed = speed;
         this.car.setSpeed(String.valueOf(speed));
     }
+
+    /**
+     * Setter for totalTime
+     * @param totalTime gets set as totalTime
+     */
     public void setTotalTime(double totalTime) {
         this.totalTime = totalTime;
     }
@@ -161,12 +219,28 @@ public class RacerStatus {
         this.fuelLevel = Math.max(0, fuelLevel - amount);
     }
 
+    /**
+     * Getter for fuelLevel
+     * @return fuelLevel
+     */
     public double getFuelLevel() { return fuelLevel; }
 
+    /**
+     * Setter for fuelLevel
+     * @param fuelLevel gets set as fuelLevel
+     */
     public void setFuelLevel(double fuelLevel) { this.fuelLevel = fuelLevel; }
 
+    /**
+     * Getter for fuelCapacity
+     * @return fuelCapacity
+     */
     public double getFuelCapacity() { return fuelCapacity; }
 
+    /**
+     * toString() method car, total time, progress, and speed
+     * @return "car totalTime progress speed" all concatenated
+     */
     @Override
     public String toString() {
         return car.toString() + " " + totalTime + " " + progress + " " + speed;
