@@ -11,6 +11,12 @@ import java.util.*;
  */
 public class RaceSimulationService {
 
+    /**
+     * contructor
+     */
+    public RaceSimulationService(){
+
+    }
     private final Random rand = new Random();
 
     /**
