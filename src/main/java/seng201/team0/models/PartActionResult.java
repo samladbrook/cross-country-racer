@@ -5,6 +5,5 @@ public enum PartActionResult {
     SUCCESS_SELL,
     INSUFFICIENT_FUNDS,
     PART_OWNED,
-    PART_NOT_OWNED,
-    NO_PART_SELECTED;
+    PART_NOT_OWNED;
 }

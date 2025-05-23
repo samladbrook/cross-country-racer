@@ -179,10 +179,10 @@ public class SetupScreenController extends ScreenController {
 
     public void updateStats(Car car) {
         this.statisticsLabel.setText(car.getName() + " Statistics:");
-        this.speedLabel.setText("Speed: " + car.getSpeed() + "kph");
-        this.handlingLabel.setText("Handling: " + car.getCurrentHandling().getName());
-        this.reliabilityLabel.setText("Reliability: " + car.getCurrentReliability().getName());
-        this.fuelLabel.setText("Fuel: " + car.getRange());
+        this.speedLabel.setText("Speed: " + car.getAdjustedSpeed() + "kph");
+        this.handlingLabel.setText("Handling: " + car.getCurrentHandling().getQualityMeasure());
+        this.reliabilityLabel.setText("Reliability: " + car.getCurrentReliability().getQualityMeasure()*100/8 + "%");
+        this.fuelLabel.setText("Fuel range: " + car.getRange() + "km");
         this.costLabel.setText("Cost: " + car.getCost());
     }
 

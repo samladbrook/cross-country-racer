@@ -10,8 +10,10 @@ import javafx.scene.layout.Pane;
 import seng201.team0.GameEngine;
 import seng201.team0.models.*;
 
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public class ShopScreenController extends ScreenController{
 
@@ -276,24 +278,29 @@ public class ShopScreenController extends ScreenController{
     }
 
     public void displayPartActionResult(Car car, List<PartActionResult> partActionResultList) {
+        Set<String> messages = new LinkedHashSet<>();
+
         for (PartActionResult partActionResult : partActionResultList) {
             switch (partActionResult) {
-                case SUCCESS_BUY, SUCCESS_SELL:
-                    partsErrorLabel.setText("");
-                    break;
                 case INSUFFICIENT_FUNDS:
-                    partsErrorLabel.setText("Insufficient funds!");
+                    messages.add("Insufficient funds!");
                     break;
                 case PART_OWNED:
-                    partsErrorLabel.setText("Part is already owned!");
+                    messages.add("Part is already owned!");
                     break;
                 case PART_NOT_OWNED:
-                    partsErrorLabel.setText("Part is not owned");
+                    messages.add("Part is not owned");
                     break;
-                case NO_PART_SELECTED:
-                    partsErrorLabel.setText("No parts selected");
+                default:
+                    {}
                     break;
             }
+        }
+
+        if (messages.isEmpty()) {
+            partsErrorLabel.setText("");
+        } else {
+            partsErrorLabel.setText(String.join("\n", messages));
         }
 
         getGameEngine().getPartShopService().setParts(car, partsMappedCheckbox, partsMappedOwnershipLabels, qualities);
@@ -344,9 +351,9 @@ public class ShopScreenController extends ScreenController{
     public void updateStats(Car car) {
         this.statisticsLabel.setText(car.getName() + " Statistics:");
         this.priceLabel.setText("Price: " + car.getCost());
-        this.speedLabel.setText("Speed: " + car.getSpeed() + "kph");
-        this.handlingLabel.setText("Handling: " + car.getCurrentHandling().getName());
-        this.reliabilityLabel.setText("Reliability: " + car.getCurrentReliability().getName());
+        this.speedLabel.setText("Speed: " + car.getAdjustedSpeed() + "kph");
+        this.handlingLabel.setText("Handling: " + car.getCurrentHandling().getQualityMeasure());
+        this.reliabilityLabel.setText("Reliability: " + car.getCurrentReliability().getQualityMeasure()*100/8 + "%");
         this.fuelLabel.setText("Fuel: " + car.getRange());
     }
 

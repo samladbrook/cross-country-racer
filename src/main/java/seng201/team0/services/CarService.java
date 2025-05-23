@@ -22,6 +22,4 @@ public class CarService {
         return this.defaultCarsList;
     }
 
-
-
 }

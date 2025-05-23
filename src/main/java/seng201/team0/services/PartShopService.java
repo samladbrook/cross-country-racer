@@ -66,7 +66,6 @@ public class PartShopService {
                                                       List<PartQuality> qualities) {
 
         List<PartActionResult> resultList = new ArrayList<>();
-        resultList.add(PartActionResult.NO_PART_SELECTED);
 
         for (Map.Entry<PartType, List<CheckBox>> entry : partsMappedCheckbox.entrySet()) {
             List<CheckBox> checkBoxes = entry.getValue();

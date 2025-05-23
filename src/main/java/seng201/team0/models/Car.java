@@ -85,6 +85,10 @@ public class Car {
         this.speed = speed;
     }
 
+    public double getAdjustedSpeed() {
+        return Math.round(Double.parseDouble(speed) * (0.8 + (double) getCurrentSpeed().getQualityMeasure() /10));
+    }
+
     public int getRange() {
         return fuelRange;
     }
