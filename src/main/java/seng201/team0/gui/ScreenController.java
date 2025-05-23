@@ -4,6 +4,9 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import seng201.team0.GameEngine;
 
+/**
+ * Abstract base class for all screen controllers in the game.
+ */
 public abstract class ScreenController {
     private final GameEngine gameEngine;
 
@@ -24,20 +27,28 @@ public abstract class ScreenController {
      */
     protected abstract String getTitle();
     /**
-     * Gets the rocket manager associated with this screen controller.
-     * @return The rocket manager for this controller
+     * Gets the game engine associated with this screen controller.
+     * @return The game engine for this controller
      */
     protected GameEngine getGameEngine() {
         return gameEngine;
     }
 
+    /**
+     * Updates the menu bar labels with the current game state, including
+     * player name, races remaining, season length, and bank balance
+     *
+     * @param engine the GameEngine to fetch current state
+     * @param nameLabel label to show player name
+     * @param racesRemainingLabel label to show number of races left
+     * @param seasonLengthLabel label to show total season length
+     * @param bankBalanceLabel label to show player's current balance
+     */
     protected void updateMenuBar(GameEngine engine,
                                  Label nameLabel,
                                  Label racesRemainingLabel,
                                  Label seasonLengthLabel,
                                  Label bankBalanceLabel) {
-        //System.out.println(engine.getPlayer().getName());
-        //System.out.println(nameLabel);
         if (nameLabel != null) nameLabel.setText(engine.getPlayer().getName());
         if (racesRemainingLabel != null) racesRemainingLabel.setText("Races Left: " + engine.getRacesRemaining());
         if (seasonLengthLabel != null) seasonLengthLabel.setText("Season Length: " + engine.getSeasonLength());
