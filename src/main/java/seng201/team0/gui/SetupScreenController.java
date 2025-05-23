@@ -18,6 +18,10 @@ import java.util.List;
  * Sets cars and input functionality for the user to complete prior to starting the game
  */
 public class SetupScreenController extends ScreenController {
+    /**
+     * initialize the class and pass the game engine
+     * @param gameEngine
+     */
     public SetupScreenController(GameEngine gameEngine) {
         super(gameEngine);
     }
@@ -216,7 +220,10 @@ public class SetupScreenController extends ScreenController {
         }
     }
 
-
+    /**
+     * get the selected diff
+     * @return value
+     */
     public Difficulty getSelectedDifficulty() {
         return selectedDifficulty;
     }
@@ -279,6 +286,10 @@ public class SetupScreenController extends ScreenController {
     }
 
 
+    /**
+     * set selected diff
+     * @param difficulty value
+     */
     public void setDifficulty(Difficulty difficulty) {
 //        Checking if difficulty hasn't been set before
         if (this.selectedDifficulty != null) {

@@ -41,6 +41,7 @@ public class GameEngine {
 
     /**
      * Constructor used when the game is being run with GUI, initializes everything and launches the set up screen
+     * @param navigator value
      */
     public GameEngine(ScreenNavigator navigator) {
         this.navigator = navigator;

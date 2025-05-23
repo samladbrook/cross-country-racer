@@ -102,7 +102,7 @@ public class RacerStatus {
 
     /**
      * Setter for name
-     * @param name
+     * @param name value
      */
     public void setName(String name) {
         this.name = name;

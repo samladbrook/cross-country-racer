@@ -175,18 +175,26 @@ public class RaceSelectionScreenController extends ScreenController {
     }
 
 
-    // Event handlers for when a race radio button is clicked
+    /**
+     * radio button clicked
+     */
     @FXML
     public void race1RadioButtonClicked(){
         selectedRace = raceList.get(0);
         raceButton.setText("Race "+selectedRace.getName());
     }
+    /**
+     * radio button clicked
+     */
     @FXML
     public void race2RadioButtonClicked(){
         selectedRace = raceList.get(1);
 
         raceButton.setText("Race "+selectedRace.getName());
     }
+    /**
+     * radio button clicked
+     */
     @FXML
     public void race3RadioButtonClicked(){
         selectedRace = raceList.get(2);

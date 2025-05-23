@@ -18,6 +18,10 @@ import java.util.List;
  * Displays race results, including position, time, random events, prize money
  */
 public class RaceCompletionScreenController extends ScreenController {
+    /**
+     * initialize the class and pass the game engine
+     * @param gameEngine
+     */
     public RaceCompletionScreenController(GameEngine gameEngine) {
         super(gameEngine);
     }

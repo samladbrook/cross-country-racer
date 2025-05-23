@@ -63,7 +63,7 @@ public class Car {
 
     /**
      * adds the part to the list
-     * @param part
+     * @param part value
      */
     public void buyPart(Part part) {
         ownedParts.add(part);
@@ -71,7 +71,7 @@ public class Car {
 
     /**
      * removes the part from the list
-     * @param part
+     * @param part value
      */
     public void sellPart(Part part) {
         ownedParts.remove(part);
@@ -144,7 +144,7 @@ public class Car {
 
     /**
      * set speed
-     * @return value
+     * @param speed value
      */
     public void setSpeed(String speed) {
         this.speed = speed;

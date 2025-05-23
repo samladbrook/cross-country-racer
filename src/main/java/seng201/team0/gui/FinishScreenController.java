@@ -14,6 +14,10 @@ import java.util.List;
  * This class handles the calculating and the displaying of the final season results
  */
 public class FinishScreenController extends ScreenController {
+    /**
+     * initialize the class and pass the game engine
+     * @param gameEngine
+     */
     public FinishScreenController(GameEngine gameEngine) {
         super(gameEngine);
     }

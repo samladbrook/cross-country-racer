@@ -160,8 +160,8 @@ public class RaceSimulationService {
 
     /**
      * this method is used when the player should roll the die to get a random event or not
-     * @param car
-     * @return
+     * @param car valueb
+     * @return value
      */
     public Optional<RaceEventType> maybeTriggerRandomEvent(Car car) {
         //call the roll method and pass the propability of the event

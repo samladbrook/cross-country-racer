@@ -31,18 +31,34 @@ public enum PartQuality {
         this.performanceBoost = performanceBoost;
     }
 
+    /**
+     * get name
+     * @return value
+     */
     public String getName() {
         return this.name;
     }
 
+    /**
+     * get price
+     * @return value
+     */
     public int getPrice () {
         return this.price;
     }
 
+    /**
+     * get quality
+     * @return value
+     */
     public int getQualityMeasure() {
         return this.qualityMeasure;
     }
 
+    /**
+     * get performance boost
+     * @return value
+     */
     public String getPerformanceBoost() {
         return this.performanceBoost;
     }

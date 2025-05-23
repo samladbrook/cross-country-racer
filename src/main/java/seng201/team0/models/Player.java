@@ -79,6 +79,11 @@ public class Player {
     public boolean canAfford(int value) {
         return balance >= value;
     }
+
+    /**
+     * get owned cars
+     * @return value
+     */
     public List<Car> getOwnedCarsList() {
         return ownedCarsList;
     }

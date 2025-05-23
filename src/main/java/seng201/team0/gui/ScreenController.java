@@ -10,6 +10,10 @@ import seng201.team0.GameEngine;
 public abstract class ScreenController {
     private final GameEngine gameEngine;
 
+    /**
+     * initialize the calass and pass game engine
+     * @param gameEngine
+     */
     protected ScreenController(final GameEngine gameEngine) {
         this.gameEngine = gameEngine;
     }
