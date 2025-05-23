@@ -2,6 +2,7 @@ package seng201.team0.services;
 
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.Tooltip;
 import seng201.team0.GameEngine;
 import seng201.team0.models.*;
 
@@ -47,6 +48,7 @@ public class PartShopService {
     public void displayCheckBox(PartQuality quality, CheckBox checkBox) {
         if (quality != PartQuality.OK) {
             checkBox.setText(quality.getName() + " ($" + quality.getPrice() + ")");
+            checkBox.setTooltip(new Tooltip("+" + quality.getPerformanceBoost() + " Performance"));
         } else {
             checkBox.setText(quality.getName());
             checkBox.setDisable(true);
