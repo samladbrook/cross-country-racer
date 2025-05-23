@@ -24,6 +24,10 @@ public class CarService {
                 new Car("Lamborghini Aventador", "100", 80, 40, "Loud, bold, raging V12 beast"));
     }
 
+    /**
+     * get default cars
+     * @return value
+     */
     public List<Car> getDefaultCarsList() {
         return this.defaultCarsList;
     }

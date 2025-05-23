@@ -43,6 +43,10 @@ public class RaceService {
                 new Race("Arctic Apex", 5, 90, race4Routes, 75)
         ));    }
 
+    /**
+     * get races
+     * @return vslue
+     */
     public List<Race> getRaces() {
         return raceList;
     }
@@ -56,6 +60,10 @@ public class RaceService {
         hiddenRace = raceList.get(3);
     }
 
+    /**
+     * get races
+     * @return value
+     */
     public List<Race> getVisibleRaces() {
         return visibleRaces;
     }

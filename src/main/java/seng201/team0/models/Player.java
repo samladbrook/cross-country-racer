@@ -42,11 +42,24 @@ public class Player {
         this.playerScore = getPlayerScore();
     }
 
+    /**
+     * get name
+     * @return value
+     */
     public String getName() {
         return name;
     }
+
+    /**
+     * set balance
+     * @param value value
+     */
     public void setBalance(int value) {this.balance = value;}
 
+    /**
+     * get balance
+     * @return value
+     */
     public int getBalance() {
         return balance;
     }
@@ -76,6 +89,10 @@ public class Player {
      */
     public int getNumOwnedCars() {return ownedCarsList.size();}
 
+    /**
+     * set current car
+     * @param currentSelectedCar value
+     */
     public void setCurrentSelectedCar(Car currentSelectedCar) {
         this.currentSelectedCar = currentSelectedCar;
     }
@@ -106,11 +123,19 @@ public class Player {
         return playerScore;
     }
 
+    /**
+     * add the purchsed car to the list of owned cars
+     * @param purchasedCar value
+     */
     public void addPurchasedCar(Car purchasedCar) {
         ownedCarsList.add(purchasedCar);
         updateBalance(-purchasedCar.getCost());
     }
 
+    /**
+     * remove the current car from owned cars and update balance
+     * @param soldCar value
+     */
     public void removeSoldCar(Car soldCar) {
         ownedCarsList.remove(soldCar);
         updateBalance(soldCar.getCost());

@@ -18,10 +18,18 @@ public class Part {
         this.partQuality = partQuality;
     }
 
+    /**
+     * get part type
+     * @return value
+     */
     public PartType getPartType() {
         return partType;
     }
 
+    /**
+     * get quality
+     * @return value
+     */
     public PartQuality getPartQuality() {
         return partQuality;
     }
