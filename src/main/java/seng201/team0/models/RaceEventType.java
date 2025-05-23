@@ -3,6 +3,10 @@ package seng201.team0.models;
 import java.util.Optional;
 import java.util.Random;
 
+/**
+ * Enum representing the different types of random events that can occur
+ * each event has a probability, a message and a effect and optionally a speed modifier and a time penalty
+ */
 public enum RaceEventType {
     BREAKDOWN(0.05, "Your car broke down. Sorry thats a DNF", EventEffect.DNF),
     STRANDED_TRAVELER(0.3, "You stopped to help a stranded traveler! (15 second penalty)", EventEffect.TIME_PENALTY, 15.0),
@@ -14,14 +18,30 @@ public enum RaceEventType {
     private final double timePenalty;
     private final double speedModifier;
 
+    /**
+     * Constructor for events that dont have a time penalty or speed modifier.
+     *
+     * @param probability the probability of the event occurring
+     * @param message the message shown to the player
+     * @param effect the type of effect this event has
+     */
     RaceEventType(double probability, String message, EventEffect effect) {
         this(probability, message, effect, 0.0);
     }
 
+    /**
+     * Constructor for events with either a time penalty or speed modifier.
+     *
+     * @param probability the probability of the event occurring
+     * @param message the message shown to the player
+     * @param effect the type of effect this event has
+     * @param value the time penalty in seconds or speed modifier, depending on effect type
+     */
     RaceEventType(double probability, String message, EventEffect effect, double value){
         this.probability = probability;
         this.message = message;
         this.effect = effect;
+        //assign the correct time penalty and speed modifier
         if (effect == EventEffect.TIME_PENALTY) {
             this.timePenalty = value;
         }
@@ -36,21 +56,30 @@ public enum RaceEventType {
         }
     }
 
+    /**
+     * Performs a probability-based roll to determine whether to occur
+     *
+     * @param rand the random number generator to use
+     * @param reliability the car reliability
+     * @return an Optional containing the triggered event type
+     */
     public static Optional<RaceEventType> roll(Random rand, double reliability){
         double roll = rand.nextDouble();
         double totalProbability = 0.0;
 
+        //loop through the event types
         for (RaceEventType type : values()) {
             double probability = type.probability;
             if (type == RaceEventType.BREAKDOWN) {
                 probability *= (1-reliability);
             }
-
+            //check if the event should be triggered
             totalProbability += probability;
             if (roll <= totalProbability) {
                 return Optional.of(type);
             }
         }
+        //return empty if nothing was triggered
         return Optional.empty();
     }
 
