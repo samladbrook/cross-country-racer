@@ -3,6 +3,9 @@ package seng201.team0.services;
 import seng201.team0.GameEngine;
 import seng201.team0.models.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class CarShopService {
 
     private final GameEngine gameEngine;
@@ -28,10 +31,26 @@ public class CarShopService {
 
     public CarActionResult trySellCar(Car car) {
         if (gameEngine.getPlayer().getNumOwnedCars() > 1) {
+
             gameEngine.getPlayer().removeSoldCar(car);
+            removeOwnedParts(car);
+
             return CarActionResult.SUCCESS_SELL;
         } else {
             return CarActionResult.CAR_NOT_OWNED;
         }
+    }
+
+    public void removeOwnedParts(Car car) {
+        List<Part> carParts = car.getOwnedParts();
+        List<Part> partsToRemove = new ArrayList<>();
+
+        for (Part part : carParts) {
+            if (part.getPartQuality() != PartQuality.OK) {
+                gameEngine.getPlayer().updateBalance(part.getPartQuality().getPrice());
+                partsToRemove.add(part);
+            }
+        }
+        carParts.removeAll(partsToRemove);
     }
 }
