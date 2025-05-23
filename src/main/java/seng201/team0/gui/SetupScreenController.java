@@ -183,7 +183,7 @@ public class SetupScreenController extends ScreenController {
                     onSelectedCarButtonClicked(selectedCarButtons, buttonIndex));
         }
 
-//        Setting up toggle group difficultys
+//        Setting up toggle group difficulty's
         difficultyGroup = new ToggleGroup();
         rookieRadioButton.setToggleGroup(difficultyGroup);
         proRadioButton.setToggleGroup(difficultyGroup);
@@ -239,7 +239,7 @@ public class SetupScreenController extends ScreenController {
 
     /**
      * Method sets text for all the stats of a car
-     * @param car gets passed thorugh
+     * @param car gets passed through
      */
     public void updateStats(Car car) {
         this.statisticsLabel.setText(car.getName() + " Statistics:");
