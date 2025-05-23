@@ -8,6 +8,11 @@ import seng201.team0.GameEngine;
 
 import java.util.List;
 
+/**
+ * Controller for the Final screen
+ *
+ * This class handles the calculating and the displaying of the final season results
+ */
 public class FinishScreenController extends ScreenController {
     public FinishScreenController(GameEngine gameEngine) {
         super(gameEngine);
@@ -17,6 +22,7 @@ public class FinishScreenController extends ScreenController {
     @Override
     protected String getFxmlFile() {return "/fxml/FinishScreen.fxml";}
 
+    //FXML vairables
     @FXML Label congratsLabel;
 
     @FXML
@@ -43,32 +49,24 @@ public class FinishScreenController extends ScreenController {
     @FXML
     private Label totalPrizeMoneyLabel;
 
-    @FXML
-    private Button quitButton;
-
-    @FXML
-    private ProgressBar raceProgressBar;
-
-    @FXML
-    private Label eventLabel;
-
-    @FXML
-    private Button yesButton;
-
-    @FXML
-    private Button noButton;
-
+    /**
+     * This method quits the application
+     */
     @FXML
     public void onQuitButtonClicked() {
         getGameEngine().onQuitRequested();
     }
 
+    /**
+     * this method is called imediatly to set the text boxs on the screen
+     * with the correct values
+     */
     public void initialize() {
-
+        //call the method to get placing
         double averagePlacing = averagePlacing();
-
+        //update the menu bar at the top of the page
         updateMenuBar(getGameEngine(), nameLabel, racesRemainingLabel, seasonLengthLabel, bankBalanceLabel);
-
+        //update the labels
         congratsLabel.setText("Congrats " + getGameEngine().getPlayer().getName() + " on finishing the season!");
         seasonLengthLabel.setText(" " + getGameEngine().getSeasonLength());
         racesLabel.setText(" " + getGameEngine().getSeasonLength());
@@ -77,6 +75,10 @@ public class FinishScreenController extends ScreenController {
 
     }
 
+    /**
+     * this method is used to calculate the average placing over the length of the season
+     * @return return the placing value
+     */
     public double averagePlacing() {
         List<Integer> playersPlacings = getGameEngine().getPlayersPlacings();
         return playersPlacings.stream()
