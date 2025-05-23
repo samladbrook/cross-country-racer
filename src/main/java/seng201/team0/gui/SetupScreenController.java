@@ -110,12 +110,16 @@ public class SetupScreenController extends ScreenController {
 
     @FXML
     public void onClearCarsClicked() {
-        removeSelectedCars();
+        if (selectedDifficulty != null) {
+            removeSelectedCars();
 
-        this.balance = getSelectedDifficulty().getStartingBalance();
-        updateBalanceLabel();
+            this.balance = getSelectedDifficulty().getStartingBalance();
+            updateBalanceLabel();
 
-        initialize();
+            initialize();
+        }
+
+
     }
 
     private Difficulty selectedDifficulty;
