@@ -1,20 +1,26 @@
 package seng201.team0.services;
 
-import javafx.animation.KeyFrame;
-import javafx.animation.PauseTransition;
-import javafx.animation.Timeline;
-import javafx.application.Platform;
-import javafx.util.Duration;
 import seng201.team0.GameEngine;
 import seng201.team0.models.*;
-
 import java.util.*;
 
+/**
+ * This class runs the main race logic.
+ * It updates the racers progress, ends the race, gets players placing and prize money,
+ * gets fuel stops, refuels opponents and triggers random events.
+ */
 public class RaceSimulationService {
 
     private final Random rand = new Random();
 
-    public void updateRacersProgress(List<RacerStatus> racers, Route route, RacerStatus player, double tickCount) {
+    /**
+     * This method is the main method regarding the race logic
+     * it handles speed updates, jitters to simulate a realistic race,
+     * and the distance left in the race
+     * @param racers the list of the racers
+     * @param route the current route of the race
+     */
+    public void updateRacersProgress(List<RacerStatus> racers, Route route) {
         for (RacerStatus racer : racers) {
             if (racer.isInPitStop()) {
                 racer.tickPitStopTime(0.05);

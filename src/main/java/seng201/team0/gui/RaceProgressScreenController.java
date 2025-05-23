@@ -250,7 +250,7 @@ public class RaceProgressScreenController extends ScreenController {
             //every 0.05 seconds
             //call function to update racers progress
             //updateRacersProgress();
-            raceSimulationService.updateRacersProgress(racerList, currentRoute, racerStatus, tickCount);
+            raceSimulationService.updateRacersProgress(racerList, currentRoute);
             handlePlayerProgress();
             //call the function to update the UI
             updateGUI();
