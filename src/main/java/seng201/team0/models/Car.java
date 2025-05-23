@@ -86,7 +86,6 @@ public class Car {
     }
 
     public PartQuality getCurrentHandling() {
-        System.out.println("VALUE IS: " + currentPartQualitys.get(PartType.BRAKES).getQualityMeasure());
         return currentPartQualitys.get(PartType.BRAKES);
     }
 

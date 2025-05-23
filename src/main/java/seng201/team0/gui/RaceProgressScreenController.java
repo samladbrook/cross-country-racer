@@ -127,7 +127,6 @@ public class RaceProgressScreenController extends ScreenController {
         fuelStopOverlay.prefWidthProperty().bind(raceProgressBar.widthProperty());
         fuelProgressBar.prefHeightProperty().bind(raceProgressBar.heightProperty());
         progressStackPane.widthProperty().addListener((obs, oldVal, newVal) -> {
-            System.out.println("progress stack pane width: " + newVal);
             //once its safe to update the UI, draw the fuel stop markers
             Platform.runLater(() -> drawFuelStopMarkers(raceSimulationService.getFuelStopFractions(currentRoute)));
         });
@@ -147,7 +146,6 @@ public class RaceProgressScreenController extends ScreenController {
                 .filter(RacerStatus::isPlayer)
                 .findFirst()
                 .orElse(null);
-        System.out.println(racerStatus.getFuelCapacity());
         //shuffle the start order
         Collections.shuffle(racerList);
         //update the leader board with the racers
@@ -568,7 +566,6 @@ public class RaceProgressScreenController extends ScreenController {
             //switch to determine what event was picked
             switch (type.getEffect()){
                 case DNF -> {
-                    System.out.println("DNF triggered");
                     playerDNF();
                     randomEventCounter++;
                 }

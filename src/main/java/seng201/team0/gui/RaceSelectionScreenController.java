@@ -179,20 +179,17 @@ public class RaceSelectionScreenController extends ScreenController {
     @FXML
     public void race1RadioButtonClicked(){
         selectedRace = raceList.get(0);
-        System.out.println(selectedRace);
         raceButton.setText("Race "+selectedRace.getName());
     }
     @FXML
     public void race2RadioButtonClicked(){
         selectedRace = raceList.get(1);
-        System.out.println(selectedRace);
 
         raceButton.setText("Race "+selectedRace.getName());
     }
     @FXML
     public void race3RadioButtonClicked(){
         selectedRace = raceList.get(2);
-        System.out.println(selectedRace);
 
         raceButton.setText("Race "+selectedRace.getName());
     }

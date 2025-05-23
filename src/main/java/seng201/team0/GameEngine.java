@@ -165,7 +165,6 @@ public class GameEngine {
 
     public void startNewGame(String name, int balance, ArrayList<Car> ownedCarsList, Difficulty difficulty){
         this.difficulty = difficulty;
-        System.out.println(seasonLength + " " + racesRemaining);
         Player player = new Player(name, balance, ownedCarsList, difficulty, seasonLength);
         this.seasonLength = getSeasonLength();
         this.racesRemaining = seasonLength;
@@ -219,7 +218,6 @@ public class GameEngine {
         if (difficulty == Difficulty.ROOKIE){
             weightedList = List.of(3,3,4,4,4,5,5,5,5);
             //possibleOppCars = possibleOppCars.subList(3, 6); //should be the three slowest cars
-            //System.out.println(possibleOppCars);
         }
         else{
             weightedList = List.of(0,1,1,2,2,3,3,3,4,4,4,5,5,5,5);
