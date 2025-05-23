@@ -69,11 +69,11 @@ public class FinishScreenController extends ScreenController {
 
         updateMenuBar(getGameEngine(), nameLabel, racesRemainingLabel, seasonLengthLabel, bankBalanceLabel);
 
-        congratsLabel.setText(" " + getGameEngine().getPlayer().getName() + " on finishing the season!");
+        congratsLabel.setText("Congrats " + getGameEngine().getPlayer().getName() + " on finishing the season!");
         seasonLengthLabel.setText(" " + getGameEngine().getSeasonLength());
         racesLabel.setText(" " + getGameEngine().getSeasonLength());
         averagePlacingLabel.setText(" " + averagePlacing);
-        totalPrizeMoneyLabel.setText(" " + getGameEngine().getTotalEarnings());
+        totalPrizeMoneyLabel.setText(" $" + getGameEngine().getTotalEarnings());
 
     }
 
