@@ -77,18 +77,34 @@ public class Car {
         ownedParts.remove(part);
     }
 
+    /**
+     * get owned parts
+     * @return value
+     */
     public List<Part> getOwnedParts() {
         return ownedParts;
     }
 
+    /**
+     * get current speed
+     * @return current speed
+     */
     public PartQuality getCurrentSpeed() {
         return currentPartQualitys.get(PartType.TIRES);
     }
 
+    /**
+     * get curret handling
+     * @return value
+     */
     public PartQuality getCurrentHandling() {
         return currentPartQualitys.get(PartType.BRAKES);
     }
 
+    /**
+     * get current reliability
+     * @return value
+     */
     public PartQuality getCurrentReliability() {
         return currentPartQualitys.get(PartType.ENGINE);
     }
@@ -102,18 +118,34 @@ public class Car {
         currentPartQualitys.put(partType, partQuality);
     }
 
+    /**
+     * get name
+     * @return name
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * set name
+     * @param name value
+     */
     public void setName(String name) {
         this.name = name;
     }
 
+    /**
+     * get speed
+     * @return value
+     */
     public String getSpeed() {
         return speed;
     }
 
+    /**
+     * set speed
+     * @return value
+     */
     public void setSpeed(String speed) {
         this.speed = speed;
     }
@@ -126,13 +158,25 @@ public class Car {
         return Math.round(Double.parseDouble(speed) * (0.8 + (double) getCurrentSpeed().getQualityMeasure() /10));
     }
 
+    /**
+     * get range
+     * @return vsalue
+     */
     public int getRange() {
         return fuelRange;
     }
 
+    /**
+     * get cost
+     * @return value
+     */
     public int getCost() {
         return cost;
     }
 
+    /** get description
+     *
+     * @return value
+     */
     public String getDescription() {return description;}
 }
