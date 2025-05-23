@@ -68,32 +68,91 @@ public class GameEngine {
     }
 
     //getters and setters for the last race result
+
+    /**
+     * get last race placing
+     * @return placing
+     */
     public int getLastRacePlacing(){ return lastRacePlacing;}
+
+    /**
+     * get last race duration
+     * @return duration
+     */
     public double getLastRaceDuration(){ return lastRaceDuration;}
+
+    /**
+     * get last random events count
+     * @return value
+     */
     public int getLastRaceRandomEvents(){ return lastRaceRandomEvents;}
+
+    /**
+     * get last prize money value
+     * @return value
+     */
     public int getLastRacePrizeMoney(){ return lastRacePrizeMoney;}
-    public String getLastRaceName() {return lastRaceName;}
+
+    /**
+     * set last race placing
+     * @param lastRacePlacing value
+     */
     public void setLastRacePlacing(int lastRacePlacing) {
         this.lastRacePlacing = lastRacePlacing;
     }
+
+    /**
+     * set last race duration
+     * @param lastRaceDuration duration
+     */
     public void setLastRaceDuration(double lastRaceDuration) {
         this.lastRaceDuration = lastRaceDuration;
     }
+
+    /**
+     * set last race num of random events
+     * @param lastRaceRandomEvents value
+     */
     public void setLastRaceRandomEvents(int lastRaceRandomEvents) {
         this.lastRaceRandomEvents = lastRaceRandomEvents;
     }
+
+    /**
+     * last race prize money
+     * @param lastRacePrizeMoney value
+     */
     public void setLastRacePrizeMoney(int lastRacePrizeMoney) {
         this.lastRacePrizeMoney = lastRacePrizeMoney;
     }
+
+    /**
+     * set lsat race name
+     * @param lastRaceName value
+     */
     public void setLastRaceName(String lastRaceName) {
         this.lastRaceName = lastRaceName;
     }
+
+    /**
+     * set last race list
+     * @param sortedRacers value
+     */
     public void setLastSortedRacers(List<RacerStatus> sortedRacers) {
         this.lastSortedRacers = new ArrayList<>(sortedRacers);
     }
+
+    /**
+     * get last race list
+     * @return value
+     */
     public List<RacerStatus> getLastSortedRacers(){
         return lastSortedRacers;
     }
+
+    /**
+     * set last race remainging
+     * @param racesRemaining value
+     */
     public void setRacesRemaining(int racesRemaining) {
         this.racesRemaining = racesRemaining;
     }
@@ -115,6 +174,10 @@ public class GameEngine {
         }
     }
 
+    /**
+     * get total earnings
+     * @return value
+     */
     public int getTotalEarnings() {
         return totalEarnings;
     }
@@ -127,6 +190,10 @@ public class GameEngine {
         playersPlacings.add(placing);
     }
 
+    /**
+     * get player placings
+     * @return value
+     */
     public List<Integer> getPlayersPlacings() {
         return playersPlacings;
     }
@@ -183,43 +250,98 @@ public class GameEngine {
         }
     }
 
+    /**
+     * get current route
+     * @return value
+     */
     public Route getCurrentRoute() {
         return currentRoute;
     }
 
+    /**
+     * get set curren route
+     * @param currentRoute value
+     */
     public void setCurrentRoute(Route currentRoute) {
         this.currentRoute = currentRoute;
     }
 
+    /**
+     * get player
+     * @return value
+     */
     public Player getPlayer() {
         return player;
     }
 
+    /**
+     * set player
+     * @param player value
+     */
     public void setPlayer(Player player) {
         this.player = player;
     }
 
+    /**
+     * get race remaining
+     * @return value
+     */
     public int getRacesRemaining() {return racesRemaining;}
 
+    /**
+     * get current race
+     * @return value
+     */
     public Race getCurrentRace() {
         return currentRace;
     }
 
+    /**
+     * set current race
+     * @param currentRace value
+     */
     public void setCurrentRace(Race currentRace) {
         this.currentRace = currentRace;
     }
 
+    /**
+     * set season lenght
+     * @param seasonLength value
+     */
     public void setSeasonLength(int seasonLength) {
         this.seasonLength = seasonLength;
     }
 
+    /**
+     * get race service
+     * @return value
+     */
     public RaceService getRaceService() {
         return raceService;
     }
+
+    /**
+     * get car service
+     * @return value
+     */
     public CarService getCarService() {return carService;}
+
+    /**
+     * get shop service
+     * @return value
+     */
     public CarShopService getShopService() {return carShopService;}
+
+    /**
+     * get part shop service
+     * @return value
+     */
     public PartShopService getPartShopService() {return partShopService;}
 
+    /**
+     * get season lenght
+     * @return value
+     */
     public int getSeasonLength() {
         return seasonLength;
     }
@@ -241,6 +363,10 @@ public class GameEngine {
 
     }
 
+    /**
+     * get racer list
+     * @return racerlist
+     */
     public List<RacerStatus> getRacerList() {
         return racerList;
     }
